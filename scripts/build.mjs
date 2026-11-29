@@ -152,13 +152,13 @@ async function fetchLatestMetadata(local) {
   for (const [name, conf] of Object.entries(local.platforms)) {
     if (local.mobile_release && (name === "android" || name === "ios")) continue;
     const asset = name !== "ios" && conf.asset_name ? assets.find(a => a.name === conf.asset_name) : null;
-    if (asset) {
-      platforms[name] = { ...conf, status: "released", url: asset.browser_download_url };
-      if (name === "windows") {
-        platforms[name].installer_url = assets.find(
-          item => item.name === windowsInstallerName && item.browser_download_url === windowsInstallerUrl(release.tag_name)
-        )?.browser_download_url;
-      }
+    const installer = name === "windows" ? assets.find(
+      item => item.name === windowsInstallerName && item.browser_download_url === windowsInstallerUrl(release.tag_name)
+    ) : null;
+    const availableAsset = asset ?? installer;
+    if (availableAsset) {
+      platforms[name] = { ...conf, status: "released", asset_name: availableAsset.name, url: availableAsset.browser_download_url };
+      if (name === "windows") platforms[name].installer_url = asset ? installer?.browser_download_url : undefined;
     } else {
       platforms[name] = { ...conf, status: "planned", url: undefined, channel: undefined };
     }
@@ -210,25 +210,102 @@ async function loadMetadata() {
   }
 }
 
-// 每个平台的下载卡片令牌:released 出固定版本链接,其余指向构建指南。
-const tokenFor = (metadata, name) => {
-  const p = metadata.platforms[name];
-  const released = p.status === "released";
-  const version = `${p.version ?? metadata.version}${p.family === "rn" ? " RN" : ""}`;
-  const label = {
-    macos: "下载 macOS DMG",
-    windows: p.asset_name?.endsWith(".zip") ? "下载便携 ZIP" : "下载安装包",
+const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+const downloadCopy = {
+  zh: {
+    available: "可下载",
+    channelOpen: "渠道已开放",
+    pending: "安装包待发布",
+    noIosChannel: "目前没有可直接安装的公开版本。",
+    macos: "下载 Mac 版",
+    windows: "下载安装包",
+    zip: "下载便携 ZIP",
+    installer: "下载安装器",
     android: "下载 Android APK",
-    ios: p.channel === "testflight" ? "加入 TestFlight" : "前往 App Store",
-  }[name];
-  return {
-    badge: released ? version + (name === "ios" ? " 渠道已开放" : " 可下载") : p.family === "rn" ? version + " · 安装包待发布" : "安装包待发布",
-    href: released ? p.url : "#build-guide",
-    label: released ? label : "查看构建指南",
-  };
+    testflight: "加入 TestFlight",
+    appStore: "前往 App Store",
+    install: { macos: "macOS 安装说明", windows: "Windows 安装说明", android: "Android 安装说明", ios: "查看 iOS 分发说明" },
+    unavailable: { macos: "查看 macOS 安装说明", windows: "查看 Windows 安装说明", android: "查看 Android 安装说明", ios: "查看 iOS 分发说明" },
+    installNote: { macos: "打开 DMG，拖入「应用程序」。", windows: "运行安装器，按提示安装。", zip: "完整解压 ZIP 后打开 Clarora。" },
+    analytics: "本站使用 Umami 统计页面访问和下载入口点击。",
+  },
+  es: {
+    available: "Disponible",
+    channelOpen: "Canal abierto",
+    pending: "Pendiente",
+    noIosChannel: "Aún no hay una versión pública que puedas instalar directamente.",
+    macos: "Descargar para Mac",
+    windows: "Descargar paquete",
+    zip: "Descargar ZIP portátil",
+    installer: "Descargar instalador",
+    android: "Descargar APK de Android",
+    testflight: "Unirse a TestFlight",
+    appStore: "Ir a App Store",
+    install: { macos: "Instalación en macOS", windows: "Instalación en Windows", android: "Instalación en Android", ios: "Ver distribución de iOS" },
+    unavailable: { macos: "Ver instalación en macOS", windows: "Ver instalación en Windows", android: "Ver instalación en Android", ios: "Ver distribución de iOS" },
+    installNote: { macos: "Abre el DMG y arrastra Clarora a Aplicaciones.", windows: "Ejecuta el instalador y sigue las instrucciones.", zip: "Descomprime el ZIP por completo y abre Clarora." },
+    analytics: "Este sitio usa Umami para contar visitas y clics en las descargas.",
+  },
 };
 
+function renderDownload(name, platform, lang, trackDownloads) {
+  const copy = downloadCopy[lang];
+  const released = platform.status === "released";
+  const guide = lang === "es" ? "./guide.es.html" : "./guide.html";
+  const help = `${guide}#install-${name}`;
+  const version = `${platform.version}${platform.family === "rn" ? " RN" : ""}`;
+  const badge = released
+    ? `${version} ${name === "ios" ? copy.channelOpen : copy.available}`
+    : copy.pending;
+  if (!released) {
+    const notice = name === "ios" ? `<p class="download-option-note">${copy.noIosChannel}</p>` : "";
+    return { badge, actions: `${notice}<a class="text-link" data-download="${name}" href="${help}">${copy.unavailable[name]}</a>` };
+  }
+
+  const link = (url, label, kind, { secondary = false, installer = false } = {}) => {
+    const event = trackDownloads ? ` data-umami-event="download-${kind}"` : "";
+    const attribute = installer ? "data-windows-installer" : `data-download="${name}"`;
+    const classes = secondary ? "text-link download-extra" : "button primary platform-download";
+    return `<a class="${classes}" ${attribute} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${event}>${label}</a>`;
+  };
+
+  const zip = name === "windows" && platform.asset_name?.endsWith(".zip");
+  const installer = zip && platform.installer_url;
+  const installerOnly = name === "windows" && platform.asset_name === windowsInstallerName;
+  const label = name === "ios"
+    ? (platform.channel === "testflight" ? copy.testflight : copy.appStore)
+    : (installerOnly ? copy.installer : zip ? copy.zip : copy[name]);
+  const primary = installer
+    ? link(installer, copy.installer, "windows-installer", { installer: true })
+    : link(platform.url, label, installerOnly ? "windows-installer" : name);
+  const additional = installer ? link(platform.url, copy.zip, name, { secondary: true }) : "";
+  const note = installer ? copy.installNote.windows : (zip ? copy.installNote.zip : copy.installNote[name]);
+  const instructions = note ? `<p class="download-option-note">${note}</p>` : "";
+  const helpLink = `<a class="text-link download-help" href="${help}">${copy.install[name]}</a>`;
+  return { badge, actions: [primary, instructions, additional, helpLink].filter(Boolean).join("\n              ") };
+}
+
+function analyticsMarkup() {
+  const websiteId = process.env.CLARORA_UMAMI_WEBSITE_ID?.trim();
+  if (!websiteId) return "";
+  if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(websiteId)) {
+    throw new Error("CLARORA_UMAMI_WEBSITE_ID 必须是 Umami 的网站 UUID");
+  }
+  const scriptUrl = process.env.CLARORA_UMAMI_SCRIPT_URL?.trim();
+  if (!validUrl(scriptUrl)) {
+    throw new Error("CLARORA_UMAMI_SCRIPT_URL 必须是 HTTPS 跟踪脚本地址");
+  }
+  return '<script defer src="' + escapeHtml(new URL(scriptUrl).href) + '" referrerpolicy="no-referrer"\n' +
+    '      data-website-id="' + websiteId + '" data-domains="a49a.github.io" data-exclude-search="true"\n' +
+    '      data-exclude-hash="true" data-do-not-track="true"></script>';
+}
+
 export async function buildSite() {
+  const analytics = analyticsMarkup();
+  const analyticsNotice = lang => analytics
+    ? `<div class="wrap"><p class="analytics-notice">${downloadCopy[lang].analytics}</p></div>`
+    : "";
   const metadata = await loadMetadata();
   const guide = JSON.parse(await readFile(new URL("guide-meta.json", root), "utf8"));
   if (!/^\d+\.\d+\.\d+$/.test(guide.version ?? "")) {
@@ -268,7 +345,7 @@ export async function buildSite() {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await cp(new URL("media/", root), new URL("media/", out), { recursive: true });
-  for (const file of ["styles.css", "site.js", "guide.css", "guide.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png"]) {
+  for (const file of ["styles.css", "site.js", "site.es.js", "guide.css", "guide.js", "guide.es.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png"]) {
     await copyFile(new URL(file, root), new URL(file, out));
   }
 
@@ -279,30 +356,39 @@ export async function buildSite() {
     latestUrl: metadata.latest_url, version: metadata.version, downloads}, null, 2) + ";\n";
   await writeFile(new URL("config.js", out), configJs);
 
-  // dist/index.html:填充下载卡片令牌;无 JS 也呈现准确版本与链接
-  const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-  let html = await readFile(new URL("index.html", root), "utf8");
-  for (const name of ["macos", "windows", "android", "ios"]) {
-    const t = tokenFor(metadata, name);
-    html = html.replaceAll("__" + name.toUpperCase() + "_BADGE__", t.badge);
-    html = html.replaceAll("__" + name.toUpperCase() + "_HREF__", escapeHtml(t.href));
-    html = html.replaceAll("__" + name.toUpperCase() + "_LABEL__", t.label);
+  async function renderIndex(source) {
+    const lang = source.endsWith(".es.html") ? "es" : "zh";
+    let html = await readFile(new URL(source, root), "utf8");
+    for (const [name, platform] of Object.entries(metadata.platforms)) {
+      const prefix = name.toUpperCase();
+      const { badge, actions } = renderDownload(name, platform, lang, Boolean(analytics));
+      html = html.replaceAll(`__${prefix}_BADGE__`, () => escapeHtml(badge));
+      html = html.replaceAll(`__${prefix}_ACTIONS__`, () => actions);
+    }
+    return html
+      .replaceAll("__REPOSITORY__", () => escapeHtml(metadata.repository))
+      .replaceAll("__SITE_VERSION__", metadata.version)
+      .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
+      .replace("__UMAMI_SCRIPT__", () => analytics)
+      .replace("__UMAMI_NOTICE__", () => analyticsNotice(lang));
   }
-  const installer = metadata.platforms.windows.installer_url;
-  html = html.replaceAll("__WINDOWS_INSTALLER__", installer
-    ? `<a class="platform-download" data-windows-installer href="${escapeHtml(installer)}" target="_blank" rel="noopener noreferrer">下载安装器</a><p class="download-option-note">运行安装器，按提示安装。</p>`
-    : "");
-  const windows = metadata.platforms.windows;
-  html = html.replaceAll("__WINDOWS_ZIP_NOTE__", windows.status === "released" && windows.asset_name?.endsWith(".zip")
-    ? '<p class="download-option-note">下载 ZIP 后完整解压，再打开 Clarora。</p>' : "");
-  html = html.replaceAll("__SITE_VERSION__", metadata.version);
-  html = html.replaceAll("__LATEST_URL__", escapeHtml(metadata.latest_url));
-  await writeFile(new URL("index.html", out), html);
-  const handbook = (await readFile(new URL("guide.html", root), "utf8"))
-    .replaceAll("__SITE_VERSION__", escapeHtml(metadata.version))
-    .replaceAll("__GUIDE_VERSION__", escapeHtml(guide.version))
-    .replaceAll("__GUIDE_REVIEWED__", escapeHtml(guide.reviewed));
-  await writeFile(new URL("guide.html", out), handbook);
+  for (const file of ["index.html", "index.es.html"]) {
+    await writeFile(new URL(file, out), await renderIndex(file));
+  }
+  for (const file of ["guide.html", "guide.es.html"]) {
+    const lang = file.endsWith(".es.html") ? "es" : "zh";
+    const mobileTag = metadata.mobile_release?.tag;
+    const mobileRelease = mobileTag ? `${metadata.repository}/releases/tag/${mobileTag}` : `${metadata.repository}/releases`;
+    const handbook = (await readFile(new URL(file, root), "utf8"))
+      .replaceAll("__SITE_VERSION__", escapeHtml(metadata.version))
+      .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
+      .replaceAll("__MOBILE_RELEASE_URL__", () => escapeHtml(mobileRelease))
+      .replaceAll("__GUIDE_VERSION__", escapeHtml(guide.version))
+      .replaceAll("__GUIDE_REVIEWED__", escapeHtml(guide.reviewed))
+      .replace("__UMAMI_SCRIPT__", () => analytics)
+      .replace("__UMAMI_NOTICE__", () => analyticsNotice(lang));
+    await writeFile(new URL(file, out), handbook);
+  }
 
   // dist/release-metadata.json:构建实际使用的解析结果,postbuild 的 --dist
   // 校验以这份为准,避免"构建用新版本、检查读本地旧元数据"的错位。

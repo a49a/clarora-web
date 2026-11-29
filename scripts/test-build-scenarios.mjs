@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const inputs = ["index.html", "guide.html", "guide-meta.json", "guide.css", "guide.js", "styles.css", "site.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media", "release-metadata.json", "package.json", "scripts"];
+const inputs = ["index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media", "release-metadata.json", "package.json", "scripts"];
 
 let failures = 0;
 const pass = name => console.log(`✓ ${name}`);
@@ -46,12 +46,12 @@ function buildMetadataFile(dir, platforms) {
 
 const MACOS_RELEASE = { status: "released", arch: "arm64", asset_name: "Clarora-macos-arm64.dmg", url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-macos-arm64.dmg" };
 
-async function buildWithMetadataFile(dir, platforms) {
+async function buildWithMetadataFile(dir, platforms, env = {}) {
   const file = buildMetadataFile(dir, platforms);
   return spawnSync(process.execPath, ["scripts/build.mjs"], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, CLARORA_RELEASE_METADATA: file },
+    env: { ...process.env, CLARORA_UMAMI_WEBSITE_ID: "", CLARORA_UMAMI_SCRIPT_URL: "", ...env, CLARORA_RELEASE_METADATA: file },
   });
 }
 
@@ -62,9 +62,12 @@ const ALL = [
   { name: "Clarora-windows-x64.zip", browser_download_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64.zip" },
 ];
 const mode = process.env.FIX_ASSETS;
+const installer = { name: "Clarora-windows-x64-setup-unsigned.exe", browser_download_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64-setup-unsigned.exe" };
 if (mode === "channel" || mode === "bad-source") ALL.push({name: "release-metadata.json", browser_download_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/release-metadata.json"});
 if (mode === "mobile") ALL.push({name: "Clarora-android.apk", browser_download_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-android.apk"});
-const assets = mode === "macos-only" ? ALL.slice(0, 1) : mode === "windows-only" ? ALL.slice(1) : mode === "none" ? [] : ALL;
+const assets = mode === "installer-only" ? [ALL[0], installer]
+  : mode === "installer-and-zip" ? [...ALL, installer]
+  : mode === "macos-only" ? ALL.slice(0, 1) : mode === "windows-only" ? ALL.slice(1) : mode === "none" ? [] : ALL;
 const commitsFail = process.env.FIX_COMMITS_FAIL === "1";
 globalThis.fetch = async url => {
   const u = String(url);
@@ -108,12 +111,58 @@ const distIndex = dir => fs.readFileSync(path.join(dir, "dist", "index.html"), "
 
 // ── 场景执行 ──
 async function main() {
+  // Exercise all static pages deployed by GitHub Pages.
+  {
+    const dir = await makeWorkspace();
+    try {
+      const websiteId = "abcd1234-0000-4000-8000-123456789abc";
+      const scriptUrl = "https://analytics.example.test/script.js";
+      const platforms = {
+        macos: MACOS_RELEASE,
+        windows: {
+          status: "released",
+          asset_name: "Clarora-windows-x64.zip",
+          url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64.zip",
+          installer_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64-setup-unsigned.exe",
+        },
+      };
+      const pages = () => ["index.html", "index.es.html", "guide.html", "guide.es.html"]
+        .map(file => fs.readFileSync(path.join(dir, "dist", file), "utf8"));
+      const disabled = await buildWithMetadataFile(dir, platforms, { CLARORA_UMAMI_SCRIPT_URL: scriptUrl });
+      if (disabled.status === 0 && pages().every(page => !/UMAMI_|data-umami-event|data-website-id|analytics-notice/.test(page))) {
+        pass("访问统计未启用时，首页与手册不加载统计脚本");
+      } else fail("访问统计未启用时仍有统计标记", disabled.stderr);
+
+      const enabled = await buildWithMetadataFile(dir, platforms, {
+        CLARORA_UMAMI_WEBSITE_ID: websiteId, CLARORA_UMAMI_SCRIPT_URL: scriptUrl,
+      });
+      if (enabled.status === 0) {
+        const bothPagesTracked = pages().every(page => page.includes('src="' + scriptUrl + '"') &&
+          page.includes('data-website-id="' + websiteId + '"') && page.includes('data-exclude-search="true"') &&
+          page.includes('data-exclude-hash="true"') && page.includes('data-do-not-track="true"') &&
+          page.includes('data-domains="a49a.github.io"') && page.includes('class="analytics-notice"'));
+        const sameEvents = pages().slice(0, 2).every(page =>
+          [...page.matchAll(/data-umami-event="([^"]+)"/g)].map(match => match[1]).join(",")
+            === "download-macos,download-windows-installer,download-windows");
+        if (bothPagesTracked && sameEvents) {
+          pass("访问统计启用后，首页、手册与实际下载入口均已接入");
+        } else fail("访问统计页面或下载事件配置不完整");
+      } else fail("启用访问统计构建失败", enabled.stderr);
+
+      const invalid = await buildWithMetadataFile(dir, platforms, {
+        CLARORA_UMAMI_WEBSITE_ID: websiteId, CLARORA_UMAMI_SCRIPT_URL: "javascript:alert(1)",
+      });
+      if (invalid.status !== 0 && invalid.stderr.includes("CLARORA_UMAMI_SCRIPT_URL")) pass("非法统计脚本地址被拒绝");
+      else fail("非法统计脚本地址未被拒绝", invalid.stderr);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+
   // Mobile failures are defined in the release plan: missing asset, invalid URL,
   // IPA masquerading as a channel, unavailable channel, and channel success.
   for (const scenario of [
     {name: "Android APK", platforms: {android: {status: "released", asset_name: "Clarora-android.apk", url: "https://example.com/Clarora-android.apk"}}, android: "released", ios: "planned"},
-    {name: "TestFlight", platforms: {ios: {status: "released", channel: "testflight", url: "https://testflight.apple.com/join/AbCd1234"}}, android: "planned", ios: "released", label: "加入 TestFlight"},
-    {name: "App Store", platforms: {ios: {status: "released", channel: "app-store", url: "https://apps.apple.com/cn/app/clarora/id123456789"}}, android: "planned", ios: "released", label: "前往 App Store"},
+    {name: "TestFlight", platforms: {ios: {status: "released", channel: "testflight", url: "https://testflight.apple.com/join/AbCd1234"}}, android: "planned", ios: "released", label: "加入 TestFlight", spanishLabel: "Unirse a TestFlight"},
+    {name: "App Store", platforms: {ios: {status: "released", channel: "app-store", url: "https://apps.apple.com/cn/app/clarora/id123456789"}}, android: "planned", ios: "released", label: "前往 App Store", spanishLabel: "Ir a App Store"},
     {name: "invalid APK URL", platforms: {android: {status: "released", url: "javascript:alert(1)"}}, android: "planned", ios: "planned"},
     {name: "IPA is not a public channel", platforms: {ios: {status: "released", url: "https://example.com/Clarora.ipa"}}, android: "planned", ios: "planned"},
     {name: "channel missing URL", platforms: {ios: {status: "released", channel: "testflight"}}, android: "planned", ios: "planned"},
@@ -125,8 +174,9 @@ async function main() {
       const check = checkDist(dir);
       const meta = distMetadata(dir);
       const html = distIndex(dir);
+      const spanishHtml = fs.readFileSync(path.join(dir, "dist", "index.es.html"), "utf8");
       const ok = build.status === 0 && check.status === 0 && meta.platforms.android.status === scenario.android
-        && meta.platforms.ios.status === scenario.ios && (!scenario.label || html.includes(scenario.label));
+        && meta.platforms.ios.status === scenario.ios && (!scenario.label || (html.includes(scenario.label) && spanishHtml.includes(scenario.spanishLabel)));
       ok ? pass(`Mobile: ${scenario.name}`) : fail(`Mobile: ${scenario.name}`, build.stderr + check.stderr);
     } finally { await rm(dir, {recursive: true, force: true}); }
   }
@@ -210,6 +260,28 @@ async function main() {
       : fail(`GitHub API: ${mode}`, `build=${build.status} check=${check.status}`);
     await rm(dir, { recursive: true, force: true });
   }
+  for (const mode of ["installer-only", "installer-and-zip"]) {
+    const dir = await makeWorkspace();
+    try {
+      const build = buildWithApiFixture(dir, mode);
+      const check = checkDist(dir);
+      const windows = distMetadata(dir).platforms.windows;
+      const zh = distIndex(dir);
+      const es = await readFile(path.join(dir, "dist", "index.es.html"), "utf8");
+      const installerUrl = "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64-setup-unsigned.exe";
+      const zipUrl = "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64.zip";
+      const withZip = mode === "installer-and-zip";
+      const routes = withZip
+        ? windows.installer_url === installerUrl && windows.url === zipUrl
+        : !windows.installer_url && windows.url === installerUrl;
+      const ok = build.status === 0 && check.status === 0 && windows.status === "released" && routes
+        && zh.includes(`href="${installerUrl}"`) && zh.includes("下载安装器")
+        && es.includes(`href="${installerUrl}"`) && es.includes("Descargar instalador")
+        && zh.includes(`href="${zipUrl}"`) === withZip && es.includes(`href="${zipUrl}"`) === withZip;
+      ok ? pass(`GitHub API: ${mode} 构建 + 双语入口通过`)
+        : fail(`GitHub API: ${mode}`, `build=${build.status} check=${check.status} windows=${windows.status}`);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
   {
     const dir = await makeWorkspace();
     const local = JSON.parse(await readFile(path.join(dir, "release-metadata.json"), "utf8"));
@@ -253,9 +325,15 @@ async function main() {
       const html = await (await fetch(`http://127.0.0.1:${port}/`)).text();
       const expectedVersion = JSON.parse(fs.readFileSync(path.join(dir, "release-metadata.json"), "utf8")).version;
       const noTokens = !html.includes("__MACOS_BADGE__") && !html.includes("__SITE_VERSION__");
-      noTokens && html.includes(`${expectedVersion} 可下载`)
-        ? pass(`开发预览:正式渲染无令牌残留(本地版本 ${expectedVersion})`)
-        : fail("开发预览:页面内容异常");
+      const resources = await Promise.all([
+        "/index.es.html", "/guide.html", "/guide.es.html", "/site.js", "/site.es.js", "/guide.js", "/guide.es.js",
+        "/media/first-listen.es.srt", "/media/audio-demo.es.vtt",
+      ].map(file => fetch(`http://127.0.0.1:${port}${file}`)));
+      const spanishHome = await resources[0].text();
+      if (noTokens && html.includes(`${expectedVersion} 可下载`) && resources.every(response => response.ok) &&
+        spanishHome.includes(`${expectedVersion} Disponible`) && !/可下载|安装包待发布/.test(spanishHome)) {
+        pass(`开发预览:四个页面和双语脚本均可访问 (v${expectedVersion})`);
+      } else fail("开发预览:双语页面或资源异常");
     }
     proc.kill();
     await rm(dir, { recursive: true, force: true }).catch(() => {});

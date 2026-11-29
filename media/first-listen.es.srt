@@ -1,0 +1,14 @@
+1
+00:00:00,500 --> 00:00:02,497
+I thought the talk started at nine.
+Pensaba que la charla empezaba a las nueve.
+
+2
+00:00:03,297 --> 00:00:05,921
+It turns out it starts at half past nine.
+Resulta que empieza a las nueve y media.
+
+3
+00:00:06,721 --> 00:00:08,880
+Let's go over the notes while we wait.
+Repasemos las notas mientras esperamos.

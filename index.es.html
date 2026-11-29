@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f2" />
+    <meta
+      name="description"
+      content="Clarora es un cliente de aprendizaje de inglés de código abierto y local-first. Importa tus propios audios, videos y textos para practicar escucha intensiva con subtítulos bilingües, repaso con tarjetas, expresión oral y escritura."
+    />
+    <meta property="og:title" content="Clarora — Practica inglés con tu propio material" />
+    <meta
+      property="og:description"
+      content="Escucha intensiva frase por frase, práctica oral, escritura y tarjetas de repaso. Aprende inglés con tus propios audios, videos y textos."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://a49a.github.io/clarora-web/media/clarora-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Escucha intensiva frase por frase en Clarora: escucha a ciegas de audio a la izquierda y subtítulos bilingües de video a la derecha" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clarora — Practica inglés con tu propio material" />
+    <meta
+      name="twitter:description"
+      content="Escucha intensiva frase por frase, práctica oral, escritura y tarjetas de repaso. Aprende inglés con tus propios audios, videos y textos."
+    />
+    <meta
+      property="og:url"
+      content="https://a49a.github.io/clarora-web/index.es.html"
+    />
+    <link
+      rel="canonical"
+      href="https://a49a.github.io/clarora-web/index.es.html"
+    />
+    <title>Clarora — Practica inglés con tu propio material</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./apple-touch-icon.png"
+    />
+    <link rel="alternate" hreflang="zh-CN" href="https://a49a.github.io/clarora-web/index.html" />
+    <link rel="alternate" hreflang="es" href="https://a49a.github.io/clarora-web/index.es.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./site.es.js"></script>
+    __UMAMI_SCRIPT__
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido principal</a>
+    <header class="header home-header wrap">
+      <a class="brand" href="#" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a>
+      <nav aria-label="Navegación principal">
+        <a href="./guide.es.html" data-guide-entry>Guía de uso</a>
+        <a href="#download">Descargas</a>
+        <details class="header-more">
+          <summary>Más</summary>
+          <div><a href="#features">Cómo practicar</a><a href="#faq">Preguntas frecuentes</a></div>
+        </details>
+      </nav>
+      <a class="locale-link" data-language-switch href="./index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-label">App de aprendizaje de código abierto</p>
+          <h1 id="hero-title">Practica inglés <em>frase a frase</em> con tu material.</h1>
+          <p class="hero-description">Importa un audio o video. Escucha sin subtítulos, comprueba lo que oíste y guarda las frases difíciles para repasarlas.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#download">Elegir dispositivo</a>
+            <a class="text-link" href="./guide.es.html#quick-start">Hacer la primera práctica</a>
+          </div>
+          <p class="hero-notes">Sin registro · El material se guarda en tu dispositivo</p>
+        </div>
+
+        <div class="app-window" id="demo" role="group" aria-label="Demostración del cliente Clarora">
+          <div class="window-bar">
+            <strong>Clarora en acción</strong>
+            <span>Escritorio macOS</span>
+          </div>
+          <div class="app-main">
+            <div class="demo-tabs" role="tablist" aria-label="Elegir demostración de escucha intensiva">
+              <button type="button" role="tab" id="tab-listen" aria-controls="panel-listen" aria-selected="true" data-demo="listen">Escucha de audio</button>
+              <button type="button" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" data-demo="video">Escucha de video</button>
+            </div>
+            <div class="demo-panel" id="panel-listen" role="tabpanel" aria-labelledby="tab-listen">
+              <video src="./media/audio-demo.mp4" poster="./media/audio-demo.jpg" controls playsinline preload="none" aria-label="Demostración real de escucha intensiva con audio">
+                <track kind="captions" src="./media/audio-demo.es.vtt" srclang="es" label="Indicaciones de práctica" default />
+                <a href="./media/audio-demo.mp4">Ver demostración de escucha con audio</a>
+              </video>
+              <p>Escucha a ciegas · Revelado frase por frase · 3 repeticiones por frase</p>
+            </div>
+            <div class="demo-panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+              <video src="./media/video-demo.mp4" poster="./media/video-demo.jpg" controls playsinline preload="none" aria-label="Demostración real de escucha intensiva con video">
+                <track kind="captions" src="./media/video-demo.es.vtt" srclang="es" label="Indicaciones de práctica" default />
+                <a href="./media/video-demo.mp4">Ver demostración de escucha con video</a>
+              </video>
+              <p>Salta haciendo clic en el subtítulo · 4 repeticiones · Subtítulos visibles en la segunda mitad</p>
+            </div>
+            <noscript><p><a href="./media/video-demo.mp4">Ver demostración de escucha con video</a></p></noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-section" id="download" aria-labelledby="download-title">
+        <div class="wrap">
+          <div class="download-heading">
+            <h2 id="download-title">Descargar Clarora</h2>
+            <p>Escritorio <strong>v__SITE_VERSION__</strong> · <a class="text-link" href="__LATEST_URL__">Notas de versión y sumas de escritorio</a></p>
+          </div>
+          <div class="download-grid">
+            <article class="download-card" id="download-macos">
+              <h3>macOS</h3>
+              <p>macOS 14+ · Apple Silicon</p>
+              <span class="release-status" data-status="macos">__MACOS_BADGE__</span>
+              __MACOS_ACTIONS__
+            </article>
+            <article class="download-card" id="download-windows">
+              <h3>Windows</h3>
+              <p>Windows 10 1809+ · x64</p>
+              <span class="release-status" data-status="windows">__WINDOWS_BADGE__</span>
+              __WINDOWS_ACTIONS__
+            </article>
+            <article class="download-card" id="download-android">
+              <h3>Android</h3>
+              <p>Android 8+ · APK</p>
+              <span class="release-status" data-status="android">__ANDROID_BADGE__</span>
+              __ANDROID_ACTIONS__
+            </article>
+            <article class="download-card" id="download-ios">
+              <h3>iOS</h3>
+              <p>TestFlight o App Store</p>
+              <span class="release-status" data-status="ios">__IOS_BADGE__</span>
+              __IOS_ACTIONS__
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="first-practice wrap" id="guide" aria-labelledby="guide-title">
+        <img src="./media/audio-demo.jpg" width="1280" height="917" loading="lazy" alt="Escucha sin subtítulos en Clarora para escritorio" />
+        <div>
+          <h2 id="guide-title">¿A qué hora empieza realmente la charla?</h2>
+          <p>Practica en Clarora con un audio y sus subtítulos. Puedes empezar sin configurar IA.</p>
+          <div class="practice-links">
+            <a class="text-link" href="./guide.es.html#quick-start-desktop">Primera práctica en escritorio</a>
+            <a class="text-link" href="./guide.es.html#quick-start-android">Primera práctica en Android</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features section wrap" id="features" aria-labelledby="tutorial-title">
+        <h2 id="tutorial-title">Más formas de practicar</h2>
+        <div class="feature-grid practice-grid" id="tutorial">
+          <article class="feature-card" id="audio-learning"><div><h3>Escucha con audio</h3><p>Escucha sin subtítulos y comprueba frase a frase.</p><a class="text-link" href="./guide.es.html#audio">Ver los pasos<span class="sr-only"> · Escucha con audio</span></a></div></article>
+          <article class="feature-card" id="video-learning"><div><h3>Escucha con video</h3><p>Escucha cada frase dos veces sin subtítulos y dos con ellos.</p><a class="text-link" href="./guide.es.html#video">Ver los pasos<span class="sr-only"> · Escucha con video</span></a></div></article>
+          <article class="feature-card" id="feature-speaking"><div><h3>Expresión oral</h3><p>Graba una respuesta y revísala con la transcripción.</p><a class="text-link" href="./guide.es.html#speaking">Ver los pasos<span class="sr-only"> · Expresión oral</span></a></div></article>
+          <article class="feature-card" id="feature-writing"><div><h3>Escritura</h3><p>Escribe un borrador y revísalo con comentarios puntuales.</p><a class="text-link" href="./guide.es.html#writing">Ver los pasos<span class="sr-only"> · Escritura</span></a></div></article>
+        </div>
+        <p class="feature-scope">Estos pasos corresponden a la versión de escritorio. <a href="./guide.es.html#install">Consultar las plataformas</a></p>
+      </section>
+
+      <section class="features wrap" aria-labelledby="other-features-title">
+        <div class="section-heading other-features">
+          <h2 id="other-features-title">Lectura, repaso y herramientas de estudio</h2>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card" href="./guide.es.html#pattern-search" aria-labelledby="feature-pattern" aria-describedby="feature-pattern-details">
+            <span class="feature-icon" aria-hidden="true">⌕</span>
+            <div>
+              <h3 id="feature-pattern">Búsqueda de patrones</h3>
+              <p id="feature-pattern-details">Busca inicios como When o Why did y escucha seguidas todas las frases similares de tu biblioteca de audio y video.</p>
+            </div>
+          </a>
+          <a class="feature-card" href="./guide.es.html#cards" aria-labelledby="feature-cards" aria-describedby="feature-cards-details">
+            <span class="feature-icon" aria-hidden="true">▤</span>
+            <div>
+              <h3 id="feature-cards">Repaso con tarjetas</h3>
+              <p id="feature-cards-details">Guarda vocabulario, fragmentos de escucha y consultas de IA como tarjetas y repásalas según tu plan.</p>
+            </div>
+          </a>
+          <a class="feature-card" href="./guide.es.html#reading" aria-labelledby="feature-reading" aria-describedby="feature-reading-details">
+            <span class="feature-icon" aria-hidden="true">文</span>
+            <div>
+              <h3 id="feature-reading">Lectura de documentos</h3>
+              <p id="feature-reading-details">Lee PDF, EPUB y texto plano, guarda tu progreso y cita el texto original para preguntar a la IA.</p>
+            </div>
+          </a>
+          <a class="feature-card" href="./guide.es.html#ai-setup" aria-labelledby="feature-ai" aria-describedby="feature-ai-details">
+            <span class="feature-icon" aria-hidden="true">✦</span>
+            <div>
+              <h3 id="feature-ai">Consulta a la IA con contexto</h3>
+              <p id="feature-ai-details">Conecta tu propio servicio de IA, cita subtítulos o documentos y profundiza en gramática y expresiones.</p>
+            </div>
+          </a>
+          <a class="feature-card" id="focus-mode" href="./guide.es.html#focus">
+            <div><h3>Temporizador de concentración</h3><p>Fija una meta de tiempo. En macOS también puedes activar el modo de concentración del equipo.</p></div>
+          </a>
+        </div>
+        <p class="feature-scope">Las funciones anteriores corresponden a la versión principal de escritorio para macOS y Windows. <a href="./guide.es.html#install">Ver detalles de plataformas y versiones</a></p>
+      </section>
+
+      <section class="faq section wrap" id="faq" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Datos y preguntas frecuentes</h2>
+          <p><a class="text-link" href="./guide.es.html#backup">Copias y migración</a> · <a class="text-link" href="./guide.es.html#troubleshooting">Solucionar problemas</a></p>
+        </div>
+        <div class="faq-items">
+          <details open>
+            <summary>
+              ¿Necesito registrarme o pagar una suscripción?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              No necesitas cuenta de Clarora: las funciones locales se pueden usar de inmediato. Las funciones de IA requieren configurar tu propio proveedor de modelos, cuyo coste depende del servicio que elijas.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puedo estudiar sin conexión?<span aria-hidden="true">+</span></summary>
+            <p>
+              Los materiales ya importados pueden estudiarse en local. Tras descargar y activar los modelos, la transcripción local de subtítulos y la síntesis de voz funcionan sin conexión; la IA remota, las traducciones, la descarga de modelos y la copia en la nube sí requieren internet.
+            </p>
+          </details>
+          <details>
+            <summary>
+              ¿Cómo sincronizo entre dispositivos?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Configura el mismo almacenamiento compatible con S3 o Alibaba Cloud OSS en cada dispositivo. Sube una copia manual desde uno y carga y fusiona esa versión desde el otro. Por ahora no es sincronización automática en tiempo real ni propaga eliminaciones; el contenido local existente tiene prioridad y el progreso de repaso conserva la calificación más reciente.
+            </p>
+          </details>
+          <details>
+            <summary>
+              ¿Dónde se guardan mis datos y mis claves?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Los materiales de estudio se guardan en tu dispositivo y, al hacer copia de seguridad, se suben al almacenamiento de objetos que configures. Las consultas de IA envían el contenido correspondiente al proveedor de modelos que elijas. El almacenamiento de claves depende del cliente y la versión: las compilaciones recientes de escritorio usan por defecto la base de datos local con protección opcional mediante el llavero del sistema; para RN consulta la documentación de plataforma. Las copias exportadas no incluyen claves, y el transporte HTTPS no equivale a cifrado de extremo a extremo.
+            </p>
+          </details>
+          <details>
+            <summary>
+              ¿Las cuatro plataformas tienen exactamente las mismas funciones?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              La versión principal de escritorio y la móvil RN difieren en módulos, métodos de importación y capacidades nativas. Elige primero la versión de tu dispositivo y sigue las indicaciones de compatibilidad en la guía; las funciones recientes de escritorio pueden no estar en paquetes antiguos o en móvil.
+            </p>
+          </details>
+          <details>
+            <summary>
+              ¿Existe una aplicación web para estudiar?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Actualmente nos centramos en los clientes nativos para macOS, Windows, Android e iOS. Este sitio sirve de presentación y guía; los videos superiores muestran la versión de escritorio y el sitio web no almacena tus datos de estudio.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap developer-guide" id="build-guide" aria-labelledby="build-title">
+        <h2 id="build-title">Compilar desde el código fuente</h2>
+        <details id="build-macos">
+          <summary id="build-tab-macos">macOS</summary>
+          <div>
+            <p><a class="text-link" href="__REPOSITORY__/blob/HEAD/clarora-gpui/README.md">Consultar los requisitos y pasos de macOS</a></p>
+            <div class="code-box">
+              <pre><code id="build-command-macos">brew install mpv ffmpeg yt-dlp
+sh clarora-gpui/scripts/package-macos.sh
+python3 clarora-gpui/scripts/install-pdfium.py clarora-gpui/target/Clarora.app/Contents/MacOS
+codesign --force --deep --sign - clarora-gpui/target/Clarora.app
+open clarora-gpui/target/Clarora.app</code></pre>
+              <button type="button" data-copy-code="build-command-macos" hidden>Copiar comandos</button>
+            </div>
+          </div>
+        </details>
+        <details id="build-windows">
+          <summary id="build-tab-windows">Windows</summary>
+          <div>
+            <p><a class="text-link" href="__REPOSITORY__/blob/HEAD/clarora-gpui/README.md">Consultar los requisitos y pasos de Windows</a></p>
+            <div class="code-box">
+              <pre><code id="build-command-windows">cd clarora-gpui
+./scripts/prepare-windows-runtime.ps1
+./scripts/build-windows.ps1 -Distribution -RuntimeDir ./target/windows-runtime -Installer</code></pre>
+              <button type="button" data-copy-code="build-command-windows" hidden>Copiar comandos</button>
+            </div>
+          </div>
+        </details>
+        <details id="build-android">
+          <summary id="build-tab-android">Android</summary>
+          <div>
+            <p><a class="text-link" href="__REPOSITORY__/blob/HEAD/docs/platform-builds.md#android">Consultar los requisitos y pasos de Android</a></p>
+            <div class="code-box">
+              <pre><code id="build-command-android">npm run setup
+npm start
+# En otra terminal
+npm run android</code></pre>
+              <button type="button" data-copy-code="build-command-android" hidden>Copiar comandos</button>
+            </div>
+          </div>
+        </details>
+        <details id="build-ios">
+          <summary id="build-tab-ios">iOS</summary>
+          <div>
+            <p><a class="text-link" href="__REPOSITORY__/blob/HEAD/docs/platform-builds.md#ios">Consultar los requisitos y pasos de iOS</a></p>
+            <div class="code-box">
+              <pre><code id="build-command-ios">npm run setup
+cd clarora-app
+LC_ALL=en_US.UTF-8 npm run ios:pods
+npm start
+# Abre otra terminal en clarora-app
+npm run ios</code></pre>
+              <button type="button" data-copy-code="build-command-ios" hidden>Copiar comandos</button>
+            </div>
+          </div>
+        </details>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </section>
+
+      <section class="closing wrap">
+        <h2>Enviar comentarios</h2>
+        <a class="text-link" href="https://github.com/a49a/clarora/issues">Abrir GitHub Issues</a>
+      </section>
+    </main>
+    <footer class="footer wrap">
+      <a class="brand" href="#" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a>
+      <div>
+        <a
+          class="repo-link"
+          href="https://github.com/a49a/clarora"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub ↗</a
+        ><a href="./guide.es.html">Guía de uso</a
+        ><span>© <span id="year">2026</span> Clarora</span>
+      </div>
+    </footer>
+    __UMAMI_NOTICE__
+  </body>
+</html>

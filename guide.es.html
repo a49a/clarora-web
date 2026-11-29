@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Guía completa de Clarora: desde la instalación y configuración inicial hasta escucha intensiva con audio y video, corrección de escritura, banco oral, traducción de subtítulos, tarjetas, libros electrónicos, shadowing y copias de seguridad." />
+    <meta property="og:title" content="Guía de uso — Clarora" />
+    <meta property="og:description" content="Guía paso a paso de Clarora: audio intensivo, video frase por frase, corrección de escritura, banco oral, tarjetas, lectura y copias de seguridad." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://a49a.github.io/clarora-web/guide.es.html" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Guía de uso — Clarora" />
+    <meta name="twitter:description" content="Guía paso a paso de Clarora para crear tu flujo de estudio con tus propios audios, videos y textos." />
+    <meta name="theme-color" content="#f7f8f2" />
+    <link rel="canonical" href="https://a49a.github.io/clarora-web/guide.es.html" />
+    <title>Guía de uso — Clarora</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="alternate" hreflang="zh-CN" href="https://a49a.github.io/clarora-web/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://a49a.github.io/clarora-web/guide.es.html" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./guide.css" />
+    <script type="module" src="./guide.es.js"></script>
+    __UMAMI_SCRIPT__
+  </head>
+  <body class="guide-page">
+    <a class="skip-link" href="#guide-main">Saltar al contenido de la guía</a>
+    <header class="header wrap">
+      <a class="brand" href="./index.es.html" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a>
+      <nav aria-label="Navegación principal"><a href="./index.es.html#features">Conoce Clarora</a><a href="./guide.es.html" aria-current="page">Guía de uso</a><a href="#troubleshooting">Solución de problemas</a></nav>
+      <a class="locale-link" data-language-switch href="./guide.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="nav-cta" href="./index.es.html#download">Descargar <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="guide-main" class="wrap">
+      <section class="guide-hero" aria-labelledby="guide-title">
+        <p class="eyebrow">GUÍA DE USUARIO DE CLARORA</p>
+        <h1 id="guide-title">Pon Clarora <em>en marcha.</em></h1>
+        <p class="guide-lead">Desde tu primer audio hasta construir tu propia biblioteca de estudio.<br />Cuatro pilares —audio, video, escritura y expresión oral— para encontrar lo que necesitas, completarlo paso a paso y volver a tu práctica diaria.</p>
+        <div class="guide-meta"><span>13 temas</span><span>Enfocada en escritorio · Diferencias RN señaladas</span><span>Revisada para v__GUIDE_VERSION__ · __GUIDE_REVIEWED__</span></div>
+        <div class="guide-hero-actions"><a class="button primary" href="#quick-start">Completa tu primera escucha <span aria-hidden="true">↓</span></a><a class="text-link" href="./index.es.html#download">Ver descargas y versiones ↗</a></div>
+        <div class="guide-version-note"><strong>Comprueba primero tu versión</strong><p>Esta guía ha sido revisada para <strong>v__GUIDE_VERSION__</strong>; la versión principal mostrada actualmente en la página de descargas es <strong>v__SITE_VERSION__</strong>. Los pasos siguientes corresponden a la versión principal de escritorio para macOS / Windows. Android e iOS se distribuyen aparte; consulta las notas de la versión RN correspondiente para verificar funciones y accesos.</p></div>
+      </section>
+      <div class="guide-layout">
+        <aside class="guide-sidebar">
+          <details id="guide-contents" open>
+            <summary>Índice de contenidos <span aria-hidden="true">⌄</span></summary>
+            <nav aria-label="Índice de la guía de uso">
+              <a href="#quick-start" aria-current="location"><span>01</span>Primer uso</a>
+              <a href="#install"><span>02</span>Descarga, instalación y versiones</a>
+              <a href="#ai-setup"><span>03</span>IA y modelos locales</a>
+              <a href="#audio"><span>04</span>Estudio con audio y escucha a ciegas</a>
+              <a href="#subtitles"><span>05</span>Subtítulos y traducción</a>
+              <a href="#video"><span>06</span>Video y escucha frase por frase</a>
+              <a href="#cards"><span>07</span>Tarjetas y repaso de fragmentos</a>
+              <a href="#writing"><span>08</span>Escritura y corrección con IA</a>
+              <a href="#reading"><span>09</span>PDF y libros electrónicos</a>
+              <a href="#speaking"><span>10</span>Práctica oral y banco de preguntas</a>
+              <a href="#focus"><span>11</span>Enfoque y meditación</a>
+              <a href="#backup"><span>12</span>Copias, cambio de equipo y fusión</a>
+              <a href="#troubleshooting"><span>13</span>Solución de problemas frecuentes</a>
+            </nav>
+          </details>
+          <a class="guide-back-home" href="./index.es.html">← Volver al inicio</a>
+        </aside>
+        <div class="guide-content">
+          <div class="guide-search-tools" role="search" aria-label="Buscar en la guía de uso" hidden>
+            <label for="guide-search">Buscar una acción o problema</label>
+            <div class="guide-search-row"><input id="guide-search" type="search" placeholder="Prueba «3 veces», «copia de seguridad», «API Key»" autocomplete="off" /><button id="guide-clear" type="button" disabled>Limpiar</button></div>
+            <p id="guide-search-status" role="status" aria-live="polite">13 temas en total</p>
+            <ul id="guide-search-results" class="guide-search-results" hidden></ul>
+          </div>
+          <div id="guide-no-results" class="guide-no-results" hidden><strong>No se encontraron resultados</strong><p>Prueba con palabras más cortas como «subtítulos», «bilibili», «modelo» o «copia», o limpia la búsqueda para navegar por el índice.</p></div>
+
+          <section class="guide-chapter" id="quick-start" data-guide-chapter data-keywords="inicio rápido primeros pasos principiante first start ejemplo" aria-labelledby="quick-start-title">
+            <p class="chapter-number">01 / PRIMEROS PASOS</p><h2 id="quick-start-title">Completa primero una práctica breve</h2>
+            <p class="chapter-intro">¿A qué hora empieza realmente la charla? Escucha el audio de muestra sin subtítulos y úsalos después para comprobar tu respuesta. No necesitas configurar IA.</p>
+            <p>¿Aún no tienes Clarora? <a href="./index.es.html#download">Elige tu dispositivo</a></p>
+            <div class="guide-jump-links">
+              <a href="#quick-start-desktop">Practicar en el ordenador</a>
+              <a href="#quick-start-android">Practicar en Android</a>
+            </div>
+            <section class="guide-task" data-guide-result aria-labelledby="quick-start-desktop">
+              <h3 id="quick-start-desktop">Primera práctica en escritorio</h3>
+              <p class="guide-platform">macOS / Windows · Versión comprobada v0.3.1</p>
+              <p>El MP3 contiene el audio y el SRT los subtítulos para comprobarlo.</p>
+                <ul class="starter-downloads">
+                  <li><a href="./media/first-listen.mp3" download>Descargar audio de muestra MP3</a></li>
+                  <li><a href="./media/first-listen.es.srt" download>Descargar subtítulos inglés–español (SRT)</a></li>
+                </ul>
+              <ol class="guide-steps">
+                <li>En Gestión de audio («<span lang="zh-CN">音频管理</span>»), crea un grupo e importa el MP3. Abre Estudio con audio («<span lang="zh-CN">音频学习</span>»), selecciona la muestra e importa el SRT desde la barra de subtítulos.</li>
+                <li>Activa la escucha a ciegas («<span lang="zh-CN">盲听</span>») y reproduce el audio. Vuelve a Subtítulos («<span lang="zh-CN">字幕</span>») y lee la segunda frase para comprobar la hora. Puedes volver a escucharla y guardarla como tarjeta.</li>
+              </ol>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="quick-start-android">
+              <h3 id="quick-start-android">Primera práctica en Android e importación de subtítulos</h3>
+              <p class="guide-platform">Android RN v0.2.1</p>
+              <p>El MP3 contiene el audio y el SRT los subtítulos para comprobarlo.</p>
+                <ul class="starter-downloads">
+                  <li><a href="./media/first-listen.mp3" download>Descargar audio de muestra MP3</a></li>
+                  <li><a href="./media/first-listen.es.srt" download>Descargar subtítulos inglés–español (SRT)</a></li>
+                </ul>
+              <ol class="guide-steps">
+                <li>Abre Gestión de audio («<span lang="zh-CN">音频管理</span>»), crea un grupo y pulsa Importar audio («<span lang="zh-CN">导入音频</span>») para elegir el MP3. Selecciona el audio y usa Importar subtítulos («<span lang="zh-CN">导入字幕</span>») para abrir el SRT.</li>
+                <li>Vuelve a la pantalla de estudio y activa la escucha a ciegas («<span lang="zh-CN">盲听</span>»). Tras escuchar, pulsa Ver texto completo («<span lang="zh-CN">查看全文</span>») y comprueba la segunda frase.</li>
+              </ol>
+            </section>
+            <div class="guide-faq">
+              <details><summary>Comprobar la respuesta</summary><p><strong>A las nueve y media.</strong> La primera frase dice que pensaba que empezaba a las nueve. La segunda da la hora real. <span lang="en">“It turns out it starts at half past nine.”</span></p></details>
+              <details><summary>¿Prefieres practicar con video?</summary><p>En Estudio con video para escritorio, importa el <a href="./media/first-listen.mp4" download>MP4 de muestra</a> y el mismo SRT. Selecciona la segunda frase y repítela cuatro veces. Las primeras dos se escuchan sin subtítulos.</p></details>
+            </div>
+            <p class="guide-result"><a href="#audio">Practicar con tu propio audio</a></p>
+          </section>
+
+          <section class="guide-chapter" id="install" data-guide-chapter data-keywords="instalar descargar actualizar RN Windows macOS Android iOS DMG ZIP APK TestFlight" aria-labelledby="install-title">
+            <p class="chapter-number">02 / INSTALACIÓN</p><h2 id="install-title">Elige la versión e instálala</h2>
+            <section class="guide-task" data-guide-result aria-labelledby="install-macos">
+              <h3 id="install-macos">Instalación en macOS</h3>
+              <p>En «Acerca de este Mac», comprueba que el equipo tenga Apple Silicon y macOS 14 o posterior. Abre el DMG, arrastra Clarora a Aplicaciones y ábrela desde allí.</p>
+              <p><a href="#macos-blocked">El Mac bloquea la primera apertura</a> · <a href="__LATEST_URL__">Notas de versión y archivos SHA256</a> · <a href="#quick-start-desktop">Ya está instalada: empezar la primera práctica</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-windows">
+              <h3 id="install-windows">Instalación en Windows</h3>
+              <p>Windows 10 1809 o posterior, x64. Sigue las indicaciones del instalador. Si prefieres el ZIP portátil, descomprímelo por completo, conserva las bibliotecas y la carpeta tools y abre Clarora. El instalador sin firma puede activar SmartScreen.</p>
+              <p><a href="__LATEST_URL__">Notas de versión y archivos SHA256</a> · <a href="#quick-start-desktop">Ya está instalada: empezar la primera práctica</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-android">
+              <h3 id="install-android">Instalación en Android</h3>
+              <p>Usa el paquete RN de Android. Cuando haya un APK disponible, ábrelo y permite la instalación desde ese origen si Android te lo solicita.</p>
+              <p><a href="__MOBILE_RELEASE_URL__">Notas de versión de la app móvil y archivos SHA256</a> · <a href="#quick-start-android">Ya está instalada: empezar la primera práctica</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-ios">
+              <h3 id="install-ios">Distribución de iOS</h3>
+              <p>Consulta el canal en Descargas y sigue las indicaciones de TestFlight o App Store. Si el canal sigue pendiente, aún no hay una versión pública que puedas instalar directamente.</p>
+              <p><a href="./index.es.html#build-ios">Compilación de iOS desde el código fuente</a></p>
+            </section>
+            <ol class="guide-steps">
+              <li><strong>Toma como referencia el estado de la página de descargas.</strong> Si aparece «Pendiente», consulta la guía de compilación o espera a que se abra el canal; no sustituyas la versión principal de escritorio por un paquete de otra plataforma o RN.</li>
+              <li><strong>Exporta una copia de seguridad antes de actualizar.</strong> Cierra Clarora si está abierto y luego reemplaza la app o instala la nueva versión. Revisa que el Dock, la barra de tareas y los accesos directos no apunten a la ruta antigua.</li>
+              <li><strong>Ejecuta solo descargas de origen verificado.</strong> Las compilaciones sin firmar pueden mostrar avisos del sistema. En macOS revisa el motivo del bloqueo en «Privacidad y seguridad»; en Windows comprueba primero el origen y la integridad del archivo antes de continuar.</li>
+            </ol>
+            <p class="guide-note"><strong>Compilaciones RN de escritorio:</strong> las versiones RN de escritorio para macOS y Windows están obsoletas; usa la versión principal de escritorio indicada arriba. Android e iOS RN siguen en mantenimiento.</p>
+            <p class="guide-note">La versión principal de escritorio y RN usan directorios de datos independientes y no comparten cambios automáticamente al instalar una nueva versión. Para migrar utiliza el <a href="#backup">flujo de copia / importación</a>. Si necesitas compilar desde el código fuente, consulta las <a href="https://github.com/a49a/clarora/blob/HEAD/clarora-gpui/README.md" target="_blank" rel="noopener noreferrer">notas de escritorio ↗</a> o las <a href="https://github.com/a49a/clarora/blob/HEAD/docs/platform-builds.md" target="_blank" rel="noopener noreferrer">notas de plataforma RN ↗</a>.</p>
+          </section>
+
+          <section class="guide-chapter" id="ai-setup" data-guide-chapter data-keywords="ajustes IA AI API Key Base URL local modelo Whisper SenseVoice Kokoro sin conexión offline 401 404 OCR imagen a texto foto modelo visión 30MB" aria-labelledby="ai-setup-title">
+            <p class="chapter-number">03 / CONFIGURAR IA</p><h2 id="ai-setup-title">Distingue entre modelos locales e IA remota</h2>
+            <p class="chapter-intro">La lectura, reproducción y repaso de materiales ya importados funcionan sin conexión. Para transcribir subtítulos puedes elegir un modelo local; el chat, la traducción, la corrección de escritura y el OCR desde imágenes llaman al servicio de modelos que configures.</p>
+            <h3>Configurar chat, traducción y corrección</h3>
+            <ol class="guide-steps">
+              <li><strong>Abre «Ajustes → Servicio de IA».</strong> Al usar un servicio personalizado, introduce el Base URL, el ID del modelo y la API Key de tu proveedor. Una dirección tipo <code>https://api.example.com/v1</code> es solo un ejemplo de formato y debes sustituirla por la de tu proveedor.</li>
+              <li><strong>Guarda y haz una prueba breve.</strong> Pulsa «Guardar servicio de IA», abre el «Asistente de estudio» y haz una pregunta corta. Cuando recibas una respuesta completa, pasa a correcciones largas o traducciones por lotes.</li>
+              <li><strong>Asigna la capacidad adecuada a cada tarea.</strong> Imagen a texto requiere capacidad de visión y permite indicar un modelo de visión aparte. La transcripción remota exige soporte de endpoint de audio; un modelo solo de chat no sirve directamente como modelo de transcripción.</li>
+            </ol>
+            <h3>Elegir un modelo local de subtítulos</h3>
+            <ol class="guide-steps">
+              <li><strong>Primero descarga, luego activa.</strong> Descarga un modelo en «Modelos locales de reconocimiento de voz · ASR». Para inglés puro puedes empezar con un modelo Whisper .en ligero; SenseVoice está orientado a varios idiomas y el resultado depende del audio y del modelo.</li>
+              <li><strong>Al activarlo surte efecto al instante.</strong> Pulsa «Usar» junto al modelo descargado para cambiar a transcripción local y guardar. La etiqueta «Activo» indica el modelo en uso.</li>
+              <li><strong>Valida con un audio corto.</strong> Genera un tramo breve de subtítulos para comprobar el texto y los tiempos. Los paquetes completos incluyen los binarios auxiliares; si compilas por tu cuenta y falta FFmpeg o una biblioteca de inferencia, revisa el detalle en «Entorno de ejecución».</li>
+            </ol>
+            <p class="guide-note"><strong>Cómo elegir modelo:</strong> para inglés, Small.en suele bastar para la mayoría de subtítulos; Medium.en es más preciso pero más lento, útil para retranscribir solo los audios con errores claros. Para chino o varios idiomas usa Small, SenseVoice o large-v3-turbo, nunca un modelo .en.</p>
+            <p class="guide-note"><strong>Red y claves:</strong> con transcripción local el audio no se sube; la transcripción remota, la traducción y las consultas de IA sí envían el material correspondiente. En compilaciones recientes de escritorio las claves se guardan por defecto en la base de datos local y puedes activar la protección con el llavero del sistema en «Almacenamiento de claves»; en versiones anteriores o RN el mecanismo puede variar. Las copias de seguridad exportadas no incluyen claves, por lo que deberás volver a configurarlas al cambiar de equipo.</p>
+            <h3>Imagen a texto (OCR)</h3>
+            <p>En la versión principal de escritorio esta sección se llama «Imagen a texto», y en Android / iOS RN se llama «Texto desde foto». Ambas envían la imagen al modelo de visión configurado en «Ajustes → Servicio de IA» y devuelven texto copiable; el reconocimiento requiere conexión y no forma parte del modo offline de los modelos locales de subtítulos.</p>
+            <div class="guide-table-wrap"><table><caption>Acceso según tu dispositivo</caption><thead><tr><th scope="col">Dispositivo</th><th scope="col">Acceso y uso</th><th scope="col">Límites</th></tr></thead><tbody>
+              <tr><th scope="row">Escritorio macOS / Windows</th><td>Abre «Imagen a texto», pulsa «Importar imagen y reconocer» y elige un archivo. El resultado aparece en pantalla, se guarda en el historial local para copiar o borrar y queda disponible como material actual para el asistente.</td><td>Sin cámara directa; solo JPG, PNG y WebP de hasta 30 MB por imagen.</td></tr>
+              <tr><th scope="row">Android RN</th><td>Abre «Texto desde foto» para tomar una foto o elegir una imagen de la galería. El historial puede desplegarse, copiarse y eliminarse.</td><td>Tomar fotos requiere permiso de cámara; usa una configuración de modelo de visión independiente.</td></tr>
+              <tr><th scope="row">iOS RN</th><td>Abre «Texto desde foto» e importa una imagen desde «Archivos». El historial puede desplegarse, copiarse y eliminarse.</td><td>No incluye captura directa con cámara; usa una configuración de modelo de visión independiente.</td></tr>
+            </tbody></table></div>
+            <ol class="guide-steps">
+              <li><strong>Configura primero el modelo de visión.</strong> En «Ajustes → Servicio de IA» rellena Base URL, API Key y modelo de visión. En escritorio, si lo dejas vacío recurre al modelo de chat común; en RN debes indicarlo aparte porque un modelo solo de chat no reconoce imágenes.</li>
+              <li><strong>Revisa el texto tras reconocerlo.</strong> El resultado refleja el contenido original de la imagen sin traducirlo automáticamente. Comprueba párrafos, nombres propios y posibles omisiones antes de copiarlo a tus notas o preguntar al asistente.</li>
+              <li><strong>Ten claro qué se sincroniza.</strong> El texto reconocido y el historial OCR se fusionan en las copias de seguridad, pero las imágenes originales no se incluyen. Al cambiar de dispositivo podrás ver el texto, pero no restaurar la imagen original desde la copia.</li>
+            </ol>
+            <p class="guide-note">El reconocimiento remoto envía la imagen al servicio configurado; si escaneas páginas con información sensible, revisa primero los términos del proveedor. El OCR de páginas en PDF escaneados usa exactamente la misma ruta del modelo de visión y no se ejecuta sin conexión solo porque el documento esté en local.</p>
+          </section>
+
+          <section class="guide-chapter" id="audio" data-guide-chapter data-keywords="audio gestión importar carpeta estrella notas de grupo grupo renombrar eliminar Kokoro texto a audio escucha intensiva a ciegas bucle frase 3 veces 5 veces recortar fragmento seguir velocidad búsqueda de patrones subtítulos en lote segundo plano" aria-labelledby="audio-title">
+            <p class="chapter-number">04 / ESTUDIO CON AUDIO</p><h2 id="audio-title">Estudio con audio: detecta las frases que se te escapan</h2>
+            <p class="chapter-intro">El audio es la forma más rápida de empezar: no necesitas descargar video ni entenderlo todo a la primera. Prepara primero un material con subtítulos, escúchalo con tres niveles de detalle —pasaje completo, frase y fragmento— y guarda lo que merezca la pena recordar.</p>
+            <h3>Preparación: crea un grupo y alinea los subtítulos</h3>
+            <ol class="guide-steps">
+              <li><strong>Crea grupos según el propósito.</strong> En «Gestión de audio» crea o selecciona un grupo por curso, fecha, examen o tema. Conviene guardar un solo tipo de material por grupo para que la generación por lotes y la reproducción continua no se mezclen.</li>
+              <li><strong>Importa audios y revisa los nombres.</strong> Pulsa «Importar audio» para elegir archivos MP3, M4A, WAV u otros compatibles. La lista permite buscar por nombre y filtrar por «Todos / Con subtítulos / Sin subtítulos»; haz doble clic en un nombre para renombrarlo en el sitio (Enter guarda, Esc cancela).</li>
+              <li><strong>Añade los subtítulos correctos.</strong> Selecciona el audio, entra en la vista de estudio desde «Ver / gestionar subtítulos» e importa SRT / VTT o genera los subtítulos en inglés siguiendo el <a href="#subtitles">capítulo de subtítulos</a>. Escucha el principio y el final para comprobar que corresponden a ese audio.</li>
+              <li><strong>Escucha una vez completa antes de afinar.</strong> En «Estudio con audio» reproduce primero todo el archivo para captar la idea general. Después ajusta velocidad, bucles y visibilidad de subtítulos en lugar de detenerte palabra por palabra desde el primer segundo.</li>
+            </ol>
+            <h3>Escucha intensiva: ajusta la dificultad por nivel</h3>
+            <div class="guide-table-wrap"><table><caption>Cambia el modo de reproducción según el obstáculo</caption><thead><tr><th scope="col">Problema actual</th><th scope="col">Acción recomendada</th><th scope="col">Resultado</th></tr></thead><tbody>
+              <tr><th scope="row">Hablan demasiado rápido</th><td>Abre el menú de velocidad inferior, empieza en 0.75× y sube poco a poco hasta la velocidad original.</td><td>Reduce la velocidad sin alterar el tono, ideal para captar la estructura de la frase.</td></tr>
+              <tr><th scope="row">Una frase siempre se me resiste</th><td>Haz clic en esa línea de subtítulo y selecciona «Bucle de frase» en el menú de modo de reproducción.</td><td>Repite solo la frase actual hasta que cambies manualmente a otra.</td></tr>
+              <tr><th scope="row">Quiero avanzar automáticamente</th><td>Elige «3 veces por frase» o «5 veces por frase». Tras repetirla 3 o 5 veces pasa sola a la siguiente frase válida y se pausa al terminar la última.</td><td>Evita pulsar reproducir una y otra vez; ideal para seguir todo el audio.</td></tr>
+              <tr><th scope="row">Solo quiero practicar un tramo</th><td>Activa A–B en el modo de reproducción o en ajustes y marca inicio y fin (B debe ser posterior a A).</td><td>Repite en bucle dentro del rango y muestra los límites en la barra de progreso.</td></tr>
+              <tr><th scope="row">No puedo evitar mirar los subtítulos</th><td>Cambia a «Escucha a ciegas» en la parte superior; haz clic derecho en una línea o pulsa «Ver» para revelarla temporalmente.</td><td>Captas primero el sentido de oído y compruebas antes de seguir.</td></tr>
+            </tbody></table></div>
+            <p>Con «Seguir» activado, la frase en reproducción se desplaza automáticamente al centro de la lista; desactívalo si prefieres explorar por tu cuenta. Hacer clic en una palabra o frase sigue sirviendo para saltar en la reproducción; solo al activar «Recortar fragmento» el clic y Shift + clic pasan a marcar límites del recorte.</p>
+            <h3>Retener: de la escucha al repaso</h3>
+            <ol class="guide-steps">
+              <li><strong>Recorta una frase realmente útil.</strong> Al activar «Recortar fragmento», A y B toman por defecto el inicio y fin de la frase actual; haz clic en una palabra para fijar A, Shift + clic para ampliar o arrastra los bordes en la onda para afinar. También puedes arrastrar las líneas verticales A/B directamente sobre los subtítulos. Al confirmar se guarda como tarjeta con su origen y rango de tiempo.</li>
+              <li><strong>Localiza tus frases guardadas en los subtítulos.</strong> Los fragmentos guardados aparecen subrayados en verde. El clic izquierdo sigue posicionando la reproducción; el clic derecho sobre el subrayado permite abrir la tarjeta o quitarla del repaso sin borrar el audio ni los subtítulos.</li>
+              <li><strong>Repasa frases clave sin salir del episodio.</strong> Cuando hayas guardado fragmentos, la barra mostrará «Frases clave N». Al pulsar, reproduce seguidos tus fragmentos A/B en orden de guardado con una barra superior para ir a la anterior, siguiente o salir y volver al audio completo.</li>
+              <li><strong>Vuelve a las tarjetas al día siguiente.</strong> Abre «Repaso con tarjetas», elige las tarjetas de fragmentos de audio, escucha antes de revelar el texto y califica con sinceridad para programar el siguiente repaso.</li>
+              <li id="pattern-search"><strong>Encuentra patrones similares en tu biblioteca.</strong> Abre «Búsqueda de patrones», escribe inicios como <code>When</code> o <code>Why did</code> y busca frases originales en todos tus audios y videos descargados. Puedes escuchar una sola coincidencia o reproducirlas seguidas desde la primera.</li>
+            </ol>
+            <div class="guide-callout"><h3><span class="guide-badge">Escritorio v0.3.1</span> Subtítulos por grupo y tareas en segundo plano</h3><p>Bajo el título del grupo actual en Gestión de audio o en la página de estudio puedes pulsar «Generar subtítulos en inglés para el grupo» o «Traducir grupo». La generación omite audios que ya tienen subtítulos válidos; la traducción solo envía las frases sin traducción y transcribe antes los audios que aún no tengan inglés. Si falla un elemento, el resto continúa; si cancelas, se conserva lo ya completado.</p><p>Las tareas de subtítulos corren en segundo plano para que puedas cambiar de audio, de grupo o de sección. La tarjeta superior muestra el nombre original del audio o grupo y su progreso, y al terminar guarda el resultado en el material correcto sin sacarte de donde estás. Regenerar sustituye los subtítulos y tiempos anteriores del audio actual: verifica antes qué material tienes seleccionado.</p></div>
+            <h3>Organización e importación por lotes</h3>
+            <p>En «Gestión de audio» selecciona «Importar carpeta»: en el diálogo puedes importar al grupo actual o crear uno nuevo (con el nombre de la carpeta prellenado y editable; si ya existe uno con ese nombre, se reutiliza). Se importan los audios directos de la carpeta junto con archivos SRT / VTT / TXT del mismo nombre, omitiendo subcarpetas, archivos ocultos y archivos que no sean de audio. En «Estudio con audio» puedes cambiar de grupo o archivo desde la barra superior. Los grupos se eliminan en «Ajustes del grupo» con doble confirmación: se borran los registros del grupo, pero los archivos originales de audio y subtítulos se conservan.</p>
+            <p>Marca con estrella los audios más difíciles y usa «Repasar destacados» para moverte entre ellos dentro del grupo. Pulsa «Notas del grupo» para abrir el panel lateral y anotar enlaces fonéticos o expresiones recurrentes.</p>
+            <p>Con «Selección múltiple» puedes seleccionar todo el filtro actual, mover elementos a otro grupo, combinarlos en una versión de estudio o quitar registros. Al combinar se unen los audios y subtítulos bilingües según el orden de la lista conservando los archivos originales; la página de estudio usa por defecto la versión combinada para evitar duplicados.</p>
+            <p>Si quieres convertir texto en material de escucha, usa «Texto a audio · Kokoro ONNX»: descarga el modelo, pega el texto, elige voz y velocidad, y genera un audio con marcas de tiempo frase por frase. Solo la primera descarga necesita internet; la síntesis y reproducción son locales y el texto no se envía a servidores remotos.</p>
+            <p class="guide-note"><strong>Error habitual:</strong> «Repetición frase por frase» reproduce exactamente según los tiempos existentes del subtítulo y no corrige desajustes automáticamente. Si el inicio o el final salen cortados, escucha primero el original, guarda una copia del subtítulo antiguo y vuelve a generar los subtítulos del audio actual. La herramienta A–B sirve para ajustar un fragmento puntual, no para editar toda la línea de tiempo.</p>
+          </section>
+
+          <section class="guide-chapter" id="subtitles" data-guide-chapter data-keywords="SRT VTT TXT subtítulos inglés traducción generar grupo omitir tiempos alineación" aria-labelledby="subtitles-title">
+            <p class="chapter-number">05 / SUBTÍTULOS</p><h2 id="subtitles-title">Primero el inglés, después la traducción</h2>
+            <ol class="guide-steps">
+              <li><strong>Si ya tienes subtítulos, impórtalos directamente.</strong> Selecciona el audio e importa SRT / VTT; TXT estima tiempos por línea, pero para escucha intensiva conviene usar subtítulos con marcas de tiempo reales.</li>
+              <li><strong>Si no tienes subtítulos, genera el inglés.</strong> Guarda primero tus <a href="#ai-setup">ajustes de transcripción</a> y pulsa «Generar subtítulos» en la barra de estudio o en Gestión de audio. Espera a que termine y revisa el texto resultante.</li>
+              <li><strong>Añade después la traducción.</strong> Pulsa «Traducir» para generar subtítulos bilingües mediante tu IA de chat, actualizando solo la traducción. Si ya existe traducción aparecerá «Volver a traducir» y te pedirá confirmación antes de sobrescribirla.</li>
+              <li><strong>Comprueba los cortes de tiempo.</strong> Escucha el principio y el final de una frase para asegurarte de que no se corte antes ni mezcle la siguiente. La transcripción automática puede cometer errores; si los tiempos antiguos fallan, conserva el archivo original y vuelve a generar y traducir ese material.</li>
+            </ol>
+            <div class="guide-code-box"><div><strong>Ejemplo mínimo de SRT</strong><button type="button" class="guide-copy" data-copy-code="subtitle-example" hidden>Copiar ejemplo</button></div><pre><code id="subtitle-example">1
+00:00:00,000 --&gt; 00:00:03,000
+I learn a little every day.
+
+2
+00:00:03,000 --&gt; 00:00:06,000
+Small steps make a difference.</code></pre></div>
+            <p>Guarda este ejemplo en codificación UTF-8 como <code>lesson.srt</code> para familiarizarte con la importación. Los tiempos de ejemplo no coinciden con tus grabaciones reales; sustitúyelo por los subtítulos de tu material.</p>
+            <div class="guide-callout"><h3><span class="guide-badge">Escritorio v0.3.1</span> Procesamiento por lotes en grupos de audio</h3><p>Selecciona un grupo en «Gestión de audio» y pulsa generar inglés o traducir para todo el grupo. El proceso omite los resultados ya existentes y completa solo las traducciones faltantes. Si ocurre un error continúa con los demás audios y resume los fallos; al cancelar se conservan los resultados completados.</p><p>Esta regla difiere de «Traducir todas las P» en video: en video, si una parte P ya tiene al menos una frase traducida, se omite <strong>esa parte P completa</strong> para no sobrescribir traducciones existentes.</p></div>
+          </section>
+
+          <section class="guide-chapter" id="video" data-guide-chapter data-keywords="video bilibili YouTube Douyin Weibo X Twitter enlace video único grupos de video BV partes P episodios bucle 3 veces 4 veces 5 veces 6 veces escucha a ciegas cola de audio atajos cambiar frase transcripción velocidad progreso siguiente P automático tamaño fuente seguir guardar exportar SRT todas las P" aria-labelledby="video-title">
+            <p class="chapter-number">06 / ESTUDIO CON VIDEO</p><h2 id="video-title">Estudio con video: primero a ciegas, luego con subtítulos</h2>
+            <p class="chapter-intro">El video añade fuentes externas, episodios multiparte (partes P de bilibili) e imagen, pero el método de escucha intensiva es el mismo: prepara primero el episodio que vas a estudiar y deja que los subtítulos guíen la práctica.</p>
+            <h3>Preparación: elige la fuente y el episodio</h3>
+            <div class="guide-table-wrap"><table><caption>Fuentes de video e importación en escritorio</caption><thead><tr><th scope="col">Fuente</th><th scope="col">Cómo importar</th><th scope="col">A tener en cuenta</th></tr></thead><tbody>
+              <tr><th scope="row">Video local</th><td>En «Estudio con video → Mis videos» selecciona archivos del equipo (admite varios a la vez).</td><td>Si mueves o borras el archivo tendrás que reubicarlo; la copia local en ZIP conserva los archivos originales disponibles.</td></tr>
+              <tr><th scope="row">bilibili</th><td>Abre «Importar video» e introduce el código BV, av o el enlace completo; si incluye <code>?p=</code> importa directamente ese episodio.</td><td>La descarga depende de la red y de la disponibilidad de la fuente. La copia en la nube guarda el enlace y los subtítulos; al restaurar habrá que volver a descargar el video.</td></tr>
+              <tr><th scope="row">YouTube</th><td>Introduce un enlace <code>watch?v=</code>, <code>youtu.be</code>, Shorts, Live o embed y pulsa «Descargar e importar». Un enlace watch con parámetros de lista se trata como un solo video.</td><td>YouTube se gestiona como video único sin partes P; el archivo descargado se guarda como video local y la copia en la nube sube el archivo. Se rechazan listas puras, canales o IDs inválidos. Live se refiere a emisiones ya grabadas; un directo activo puede seguir descargándose.</td></tr>
+              <tr><th scope="row">Douyin</th><td>Introduce <code>www.douyin.com/video/&lt;id&gt;</code>, un enlace corto <code>v.douyin.com</code> o el texto compartido y pulsa «Descargar e importar»; también reconoce enlaces con <code>modal_id</code>.</td><td>Video único; no admite publicaciones de fotos, perfiles ni canales. Se guarda como video local y la copia en la nube sube el archivo. La primera descarga puede requerir cookies del navegador.</td></tr>
+              <tr><th scope="row">Weibo</th><td>Pega una publicación con video, la página del video o un enlace corto t.cn que apunte al contenido.</td><td>Importa videos públicos y los guarda como video único.</td></tr>
+              <tr><th scope="row">X (Twitter)</th><td>Pega una publicación de x.com o twitter.com o un enlace corto t.co hacia ella.</td><td>Si la publicación contiene varios videos, importa el primero por defecto. Puedes indicar uno concreto con <code>/video/&lt;n&gt;</code>.</td></tr>
+            </tbody></table></div>
+            <p>Todos estos enlaces comparten el botón «Descargar e importar»; en videos multiparte de bilibili puedes pulsar «Leer episodios de bilibili» para elegir antes la parte. La importación por enlace es exclusiva de la versión principal de escritorio y depende de la red y la disponibilidad del video.</p>
+            <ol class="guide-steps">
+              <li><strong>Guarda el video en tu colección.</strong> Al importarlo aparece en «Mis videos» con su fuente; bilibili muestra además el total de partes P y cuántas están descargadas. Importar el mismo archivo se deduplica, archivos con igual nombre en rutas distintas se conservan aparte, y volver a importar un enlace reutiliza el archivo descargado si sigue disponible.</li>
+              <li><strong>Elige la parte P correcta antes de preparar el material.</strong> Cambia de episodio desde el indicador P de la barra o en «Episodios» a la derecha. Cada parte P guarda sus propios subtítulos y tiempos: no apliques los de otra parte.</li>
+              <li><strong>Activa «Siguiente P automático» si quieres ver varios seguidos.</strong> Al terminar por completo un episodio, reproduce el siguiente si ya está descargado o lo descarga antes; se detiene al terminar el último. El bucle de episodio o el bucle A–B tienen prioridad y evitan el cambio automático.</li>
+              <li><strong>Organiza por cursos con grupos.</strong> Usa el menú «Grupos» de la barra superior para cambiar entre «Todos / un grupo / Sin grupo» o «Nuevo grupo»; con un grupo elegido usa «Gestionar grupos» para renombrar o eliminar. La etiqueta junto al título de cada tarjeta muestra su grupo y «Mover a grupo» permite reorganizar. Lo que importes dentro de un grupo entra directamente en él; al eliminar un grupo con videos puedes elegir borrar solo el grupo (los videos pasan a «Sin grupo») o quitar también sus entradas guardadas, conservando siempre los archivos de video y subtítulos.</li>
+            </ol>
+            <h3>Subtítulos: primero inglés, luego traducción</h3>
+            <div class="guide-table-wrap"><table><caption>Elige el alcance del procesamiento</caption><thead><tr><th scope="col">Alcance</th><th scope="col">Acción</th><th scope="col">Comportamiento</th></tr></thead><tbody>
+              <tr><th scope="row">Parte P actual</th><td>«Generar subtítulos / Regenerar» en la zona de subtítulos, o «Más → Importar subtítulos en inglés» para cargar SRT / VTT.</td><td>Regenerar reemplaza los subtítulos y tiempos anteriores de la parte P actual.</td></tr>
+              <tr><th scope="row">Traducción de la parte P actual</th><td>Pulsa «Traducir». Si ya existe traducción, pulsa «Volver a traducir» y confirma.</td><td>Conserva el inglés y los tiempos; volver a traducir sobrescribe la traducción anterior de esa parte P.</td></tr>
+              <tr><th scope="row">Toda la serie de episodios</th><td>«Generar subtítulos en inglés» desde «Episodios» o «Más» en subtítulos.</td><td>Procesa todas las partes P en orden; omite las que ya tienen subtítulos válidos y descarga antes las pendientes.</td></tr>
+              <tr><th scope="row">Traducción de todas las P</th><td>«Traducir todas las P».</td><td>Si una parte P ya tiene una sola frase traducida, omite esa parte P completa; las que no tienen inglés muestran el motivo y no se descargan ni transcriben automáticamente.</td></tr>
+            </tbody></table></div>
+            <p>Las tareas muestran cada fase real (extracción de audio, reconocimiento de voz, guardado) y conservan lo ya guardado si cancelas. La generación de toda la serie corre en segundo plano para que puedas cambiar de parte P o de video mientras la tarjeta muestra en qué episodio va.</p>
+            <h3>Escucha intensiva: usa el reproductor como herramienta por frases</h3>
+            <div class="guide-table-wrap"><table><caption>Acciones más usadas en la página de video</caption><thead><tr><th scope="col">Objetivo</th><th scope="col">Acción y resultado</th></tr></thead><tbody>
+              <tr><th scope="row">Repetir una frase</th><td>Haz clic en la línea del subtítulo y elige «Bucle de frase» en el menú de modo de reproducción. Repite solo esa frase hasta que cambies o detengas la reproducción.</td></tr>
+              <tr><th scope="row">Varias repeticiones automáticas</th><td>Elige «3 veces por frase» o «5 veces por frase». Tras repetirla 3 o 5 veces avanza sola a la siguiente frase válida, salta silencios intermedios y se pausa al final sin cambiar de episodio.</td></tr>
+              <tr><th scope="row">4 o 6 repeticiones por frase</th><td>Elige «4 veces por frase» o «6 veces por frase». En las primeras 2 o 3 repeticiones oculta los subtítulos y en las restantes los muestra, ideal para escuchar a ciegas y comprobar. Haz clic en otra frase o pulsa Shift + flechas para empezar desde la repetición 1 de esa frase. El bucle añade por defecto 0.35 s de margen final (sin invadir la siguiente frase) para no cortar consonantes finales como la S; en ajustes de video puedes elegir 0.20 / 0.35 / 0.50 / 0.65 s.</td></tr>
+              <tr><th scope="row">Practicar un tramo</th><td>Activa A–B en «Ajustes» de la barra de control (toma por defecto la frase actual) y arrastra inicio y fin. Mientras A–B está activo, el bucle de episodio y el siguiente P automático no interrumpen.</td></tr>
+              <tr><th scope="row">Cambiar de frase</th><td>Pulsa <kbd>Shift</kbd> + <kbd>←</kbd> / <kbd>→</kbd> o los botones «Frase anterior / siguiente». Las flechas solas saltan 2 segundos atrás o adelante. Si está pausado, sigue pausado tras cambiar de frase.</td></tr>
+              <tr><th scope="row">Leer mejor los subtítulos</th><td>Ajusta el tamaño de 14 a 32 px en «Ajustes» de la barra; se comparte y guarda para vista normal y pantalla completa. «Seguir» mantiene la frase actual centrada.</td></tr>
+              <tr><th scope="row">Reproducir y pantalla completa</th><td>Un clic en el video reproduce o pausa; doble clic, F11 o «Pantalla completa» entra en pantalla completa nativa y Esc sale manteniendo el estado de reproducción.</td></tr>
+            </tbody></table></div>
+            <p>Durante la repetición por frase se indica en qué repetición vas y cuándo termina o espera subtítulo. Hacer clic en la barra de tiempo posiciona dentro de la frase en bucle sin saltar silenciosamente a otra; para cambiar de frase usa Shift + flechas o haz clic directo en el subtítulo.</p>
+            <h3>Producción: transcripción, copia y consultas</h3>
+            <ol class="guide-steps">
+              <li><strong>Lee de corrido en «Transcripción en inglés».</strong> El panel derecho muestra el texto completo en inglés del video o parte P actual con recuento de frases y palabras aproximadas, con desplazamiento independiente.</li>
+              <li><strong>Copia solo lo que necesitas.</strong> El botón «Copiar» de cada línea copia esa frase; «Más → Copiar subtítulos bilingües» copia todo en orden sin marcas de tiempo; «Copiar texto en inglés» copia únicamente el inglés.</li>
+              <li><strong>Pregunta con citas exactas.</strong> Pulsa «Preguntar por frase actual», «Preguntar por subtítulos completos» o «Preguntar a la IA» en una línea para cargar la cita en el asistente derecho. Revisa el texto antes de escribir tu pregunta; cambiar de video no borra citas ya añadidas.</li>
+              <li><strong>Exporta los subtítulos.</strong> «Más → Exportar SRT» guarda el archivo completo sin alterar la reproducción ni volver a transcribir.</li>
+            </ol>
+            <div class="guide-callout"><h3><span class="guide-badge">Escritorio v0.3.1</span> Sal y vuelve al mismo punto</h3><p>Al cambiar a otra sección el video se pausa y guarda su progreso. Al volver a «Estudio con video» retoma exactamente donde lo dejaste; si abriste un fragmento del mismo video desde audio o repaso, al volver se restaura la posición completa del video. Saltar manualmente, cambiar de video o salir del módulo finaliza la repetición por frase anterior.</p><p>Al cerrar el asistente, cerrar menús o pulsar controles del reproductor, el teclado vuelve al video: flechas saltan 2 segundos, Shift + flechas cambian de frase y espacio reproduce o pausa. Mientras escribes una pregunta o usas un método de entrada, las teclas escriben normalmente.</p></div>
+            <p class="guide-note"><strong>Si falla la importación, revisa la fuente antes de culpar a los subtítulos:</strong> comprueba que el enlace sea válido, que tu red acceda al sitio y que esa parte P siga disponible. Un registro restaurado indica que el favorito existe, no que el archivo de video esté descargado; prepara primero el archivo del episodio en lugar de cubrirlo con subtítulos de otra parte.</p>
+          </section>
+
+          <section class="guide-chapter" id="cards" data-guide-chapter data-keywords="tarjetas repaso Anki apkg vocabulario guardar fragmento A/B subrayado clic derecho nuevas plan" aria-labelledby="cards-title">
+            <p class="chapter-number">07 / REPASO</p><h2 id="cards-title">Conserva lo que vale la pena recordar</h2>
+            <ol class="guide-steps">
+              <li><strong>Importa tus propias tarjetas.</strong> En las opciones de «Repaso con tarjetas» elige importación de texto o de Anki. Prueba primero con unas pocas tarjetas para confirmar el formato antes de importar lotes grandes; en móvil RN revisa las notas de plataforma sobre importación.</li>
+              <li><strong>Elige el modo y tipo de repaso.</strong> El repaso planificado prioriza las tarjetas vencidas respetando el límite diario de nuevas; el repaso libre te deja practicar el conjunto que elijas. Puedes filtrar por palabras, frases, consultas de IA o fragmentos.</li>
+              <li><strong>Recuerda antes de calificar.</strong> Tras ver la respuesta, califica según tu dominio real porque eso define el próximo intervalo. En tarjetas de fragmentos de audio puedes escuchar antes de revelar el texto.</li>
+              <li><strong>Crea fragmentos desde la escucha intensiva.</strong> En Estudio con audio activa «Recortar fragmento», marca el rango haciendo clic y Shift + clic, ajusta los bordes en la onda y guarda como tarjeta. En video pulsa «Guardar frase» en cualquier línea o usa A/B para un rango personalizado.</li>
+              <li><strong>Consulta todas tus tarjetas en un solo lugar.</strong> En escritorio, «Lista de tarjetas» a la izquierda muestra las cinco categorías con texto original, traducción, tipo e indicador de medios; puedes activar «Repaso en ciclo» para volver a la primera tras la última o pulsar «Repasar todas las tarjetas» para recorrerlas libremente.</li>
+            </ol>
+            <div class="guide-code-box"><div><strong>Ejemplo de formato de tarjetas de texto</strong><button type="button" class="guide-copy" data-copy-code="cards-example" hidden>Copiar ejemplo</button></div><pre><code id="cards-example">clear - claro
+focus - enfoque
+review - repaso</code></pre></div>
+            <p>Una tarjeta por línea; también se admiten separadores como Tab. El modo de reemplazo al importar un catálogo actúa distinto que añadir tarjetas: verifica el alcance en pantalla y conserva una copia de seguridad antes de usarlo.</p>
+            <p class="guide-note"><span class="guide-badge">Escritorio v0.3.1</span> Los fragmentos guardados se muestran subrayados en los subtítulos. El clic izquierdo sigue sirviendo para posicionar o seleccionar; haz <strong>clic derecho</strong> sobre la parte guardada para quitarla del repaso sin borrar el medio ni los subtítulos. El subrayado de puntos clave de IA es una marca distinta.</p>
+          </section>
+
+          <section class="guide-chapter" id="writing" data-guide-chapter data-keywords="escritura consigna redacción corrección borrador editor guardar historial grupo etiquetas palabras objetivo edición punto por punto revisión global instantánea preguntar más mover grupo formato pegar" aria-labelledby="writing-title">
+            <p class="chapter-number">08 / ESCRITURA</p><h2 id="writing-title">De la consigna a la revisión, completa un texto</h2>
+            <p class="chapter-intro">Escribir no es «terminar y esperar una nota», sino un ciclo repetible: entender la consigna, escribir un primer borrador, recibir comentarios concretos y redactar una versión mejor. Clarora guarda cada versión en local para que veas tu evolución.</p>
+            <h3>Crea tu biblioteca de escritura</h3>
+            <ol class="guide-steps">
+              <li><strong>Primero un grupo, luego un texto.</strong> Entra en «Práctica de escritura» y cambia o crea un grupo en «Mis escritos». Por defecto usa la fecha de hoy, pero puedes poner el examen, tema o curso; los textos nuevos se guardan en el grupo activo.</li>
+              <li><strong>Pon un título fácil de encontrar.</strong> Es opcional, pero conviene incluir examen, tema o fecha. Un texto guardado puede cambiar de grupo con «Mover a grupo» sin borrarlo.</li>
+              <li><strong>Filtra entre grupos con etiquetas.</strong> Escribe un nombre en «Etiquetas de consigna», pulsa Enter o «Añadir etiqueta», y usa la «×» para quitarla. Las etiquetas se guardan automáticamente con el borrador y se incluyen en las copias de seguridad.</li>
+            </ol>
+            <h3>Separa la consigna de tu respuesta</h3>
+            <ol class="guide-steps">
+              <li><strong>Pega la consigna completa.</strong> Coloca el enunciado, los requisitos y la rúbrica en «Consigna». Al copiar contenido con formato desde la web conserva encabezados, párrafos, listas, saltos, negritas y cursivas con vista previa; pulsa «Editar consigna» para modificar el Markdown y «Vista previa» para comprobarlo.</li>
+              <li><strong>Define el objetivo de palabras.</strong> Indica la meta junto al título del borrador o déjalo vacío si no hay límite. El contador muestra tu avance y cuántas palabras faltan.</li>
+              <li><strong>Escribe tu borrador en «Mi respuesta».</strong> Consigna y respuesta son editores independientes con texto de 24 px, saltos de párrafo, ajuste de línea y desplazamiento interno; en ventanas estrechas se apilan en vertical. Se guarda automáticamente al dejar de escribir o de forma manual con «Guardar escrito».</li>
+              <li><strong>Cambia de vista sin miedo a perder nada.</strong> El borrador se guarda antes de cambiar de texto, grupo o módulo y se retoma al reiniciar. Los borradores vacíos no ensucian la lista; si falla el guardado, el texto permanece y se muestra el error.</li>
+            </ol>
+            <h3>Elige el tipo de corrección adecuado</h3>
+            <div class="guide-table-wrap"><table><caption>No son excluyentes: usa primero uno y luego el otro</caption><thead><tr><th scope="col">Modo</th><th scope="col">Cuándo conviene</th><th scope="col">Qué verás</th></tr></thead><tbody>
+              <tr><th scope="row">Revisión global</th><td>Al terminar el primer borrador, para ver si responde a la consigna y si la estructura se sostiene.</td><td>Adecuación al tema, estructura, gramática y léxico, sugerencias de mejora y versión pulida de referencia. Si fijaste objetivo de palabras y te quedas corto, indica cuántas faltan y dónde añadir razones, ejemplos, detalles, contrastes o resultados.</td></tr>
+              <tr><th scope="row">Edición punto por punto</th><td>Cuando el enfoque ya está claro y quieres afinar frase por frase.</td><td>Cambios marcados con tachado y subrayado sobre el texto enviado, notas numeradas y vista previa de la versión sugerida completa.</td></tr>
+            </tbody></table></div>
+            <p>Antes de enviar se guarda el borrador y se remiten consigna y respuesta al modelo de chat configurado. Puedes cancelar la corrección y también sigue en segundo plano si cambias de módulo; un envío fallido, truncado o cancelado no añade una corrección válida.</p>
+            <h3>Convierte la retroalimentación en una nueva versión</h3>
+            <ol class="guide-steps">
+              <li><strong>Evalúa antes de corregir.</strong> Comprueba primero si respondiste a la consigna y luego trabaja estructura y frases. No copies la versión pulida como entrega final: reescribe con tus palabras y compara diferencias.</li>
+              <li><strong>Edita sobre tu borrador original.</strong> Cada corrección completada se conserva aparte junto con la instantánea de la consigna y respuesta enviadas. Pulsa «Ver resultado de corrección» para abrir el historial y despliega «Ver texto enviado» para comprobar qué entregaste entonces.</li>
+              <li><strong>Profundiza con contexto.</strong> Pulsa «Preguntar más a la IA» en cualquier corrección para precargar consigna, respuesta y comentarios en el asistente (incluyendo objetivo, palabras reales y diferencia si configuraste una meta). Revisa la cita y haz preguntas concretas como «¿Por qué este párrafo resulta poco específico?».</li>
+              <li><strong>Vuelve a escribirlo días después.</strong> Crea un nuevo escrito para la misma consigna sin mirar el borrador anterior y compara ambos historiales. El mayor progreso suele llegar en la segunda redacción independiente.</li>
+            </ol>
+            <div class="guide-callout"><h3><span class="guide-badge">Escritorio v0.3.1</span> Corrige el borrador viendo los comentarios al lado</h3><p>En ventanas anchas puedes colocar el borrador y el historial de correcciones lado a lado con desplazamiento independiente; en pantalla completa el editor gana más anchura y altura, y en ventanas estrechas vuelve al diseño apilado. Las tablas Markdown de las correcciones se ajustan al ancho disponible sin cortarse horizontalmente.</p><p>Eliminar un escrito requiere doble confirmación y borra también su historial de correcciones. Asegúrate antes de tener una copia de seguridad o de no necesitarlo.</p></div>
+            <p class="guide-note"><strong>Sobre puntuaciones y privacidad:</strong> salvo que incluyas una rúbrica explícita en la consigna, la retroalimentación de la IA no equivale a una calificación oficial de examen. Al solicitar corrección se envían la consigna y tu respuesta al proveedor configurado; borradores e historial se incluyen en las copias locales ZIP y en la nube, pero tus claves de IA no. Consigna y respuesta tienen límites de longitud: si los superas verás un aviso sin recortar el texto en silencio.</p>
+          </section>
+
+          <section class="guide-chapter" id="reading" data-guide-chapter data-keywords="lectura documentos biblioteca PDF EPUB TXT libro electrónico índice páginas progreso" aria-labelledby="reading-title">
+            <p class="chapter-number">09 / LECTURA</p><h2 id="reading-title">Leer PDF y libros electrónicos</h2>
+            <ol class="guide-steps">
+              <li><strong>Importa tus libros.</strong> Abre «Lectura de documentos» y selecciona PDF, EPUB o TXT. La versión principal de escritorio admite los tres formatos; en RN la lectura depende del soporte PDF de esa versión.</li>
+              <li><strong>Navega con el índice y las páginas.</strong> Abre un material desde la biblioteca. La biblioteca y el índice están en la barra lateral plegable a la izquierda («Índice» la abre o cierra); muévete por capítulos, página anterior / siguiente o número de página. En PDF puedes ajustar el zoom y los libros electrónicos se paginan por capítulos y contenido.</li>
+              <li><strong>Pregunta sobre lo que estás leyendo.</strong> Abre el asistente de estudio, confirma que la cita corresponde al libro y página correctos y pregunta por vocabulario, estructura o comprensión. El OCR de páginas en PDF escaneados requiere modelo de visión y conexión.</li>
+            </ol>
+            <p class="guide-note">Al abrir el asistente se precarga el contexto del material actual en la zona de citas: subtítulos disponibles en audio/video, texto de la página actual en documentos, y consigna más borrador en práctica oral. Solo se precarga sin enviarse automáticamente, y puedes revisarlo o quitarlo antes de preguntar. Los subtítulos ocultos en escucha a ciegas no se añaden automáticamente.</p>
+            <ol class="guide-steps">
+              <li><strong>Continúa leyendo y respalda tus archivos.</strong> El cliente guarda tu progreso de lectura; antes de cambiar de equipo exporta una copia con adjuntos e impórtala en el nuevo dispositivo. Copiar solo la base de datos sin los archivos de los libros no garantiza poder reabrirlos.</li>
+            </ol>
+            <p class="guide-note">EPUB y PDF paginan de forma distinta y los números de página pueden no coincidir con la edición impresa. No se garantiza la apertura directa de libros con cifrado DRM u otros formatos; ante un error, verifica que el archivo esté íntegro y sea de un tipo compatible.</p>
+          </section>
+
+          <section class="guide-chapter" id="speaking" data-guide-chapter data-keywords="shadowing expresión oral práctica oral banco de preguntas grupos etiquetas preguntas grabación micrófono puntuación borrador objetivo de palabras generar voz Kokoro revisión en grupo comparar omisiones velocidad" aria-labelledby="speaking-title">
+            <p class="chapter-number">10 / EXPRESIÓN ORAL</p><h2 id="speaking-title">Convierte la práctica oral en rutina con un banco de preguntas</h2>
+            <p class="chapter-intro">Practicar expresión oral no es solo pulsar grabar. Empieza con una pregunta que merezca respuesta, prepara expresiones de referencia, redacta tu borrador y grábate para comparar. Clarora reúne banco, borrador y grabaciones en la misma página para repetir una pregunta tantas veces como necesites.</p>
+            <h3>Crea tu banco de preguntas orales</h3>
+            <ol class="guide-steps">
+              <li><strong>Agrupa por escenario.</strong> Entra en «Práctica oral» y crea o elige un grupo en la tarjeta superior por examen, tema o curso. Puedes añadir etiquetas a cada grupo y quitarlas con «×»; las etiquetas se incluyen en las copias de seguridad.</li>
+              <li><strong>Cada pregunta parte de un audio.</strong> Al crear una pregunta selecciona un archivo de audio. Su tarjeta muestra la onda, duración y velocidad; haz clic en la onda para posicionarte y reanuda desde ahí tras pausar. Si quitas el audio el texto guardado permanece y puedes adjuntar otro audio después.</li>
+              <li><strong>Entiende primero la pregunta.</strong> Pulsa «Audio a texto» para transcribirla y «Traducir» para añadir la traducción; ambos se guardan automáticamente. En preguntas ya transcritas puedes usar «Generar etiquetas con IA» para resumir temas (las no transcritas se omiten).</li>
+            </ol>
+            <p class="guide-note">Para eliminar una pregunta usa «Más → Eliminar pregunta» junto al título del detalle con doble confirmación; se borran la pregunta, su borrador y el historial de correcciones, pero el archivo de audio original se conserva.</p>
+            <h3>Prepara expresiones de referencia en lugar de memorizar guiones</h3>
+            <ol class="guide-steps">
+              <li><strong>Redacta tu propio borrador.</strong> Cada pregunta tiene su borrador independiente. Puedes escribir, pegar o importar archivos <code>.txt</code> / <code>.md</code> en UTF-8 (la importación se añade al final del borrador existente).</li>
+              <li><strong>Fija un objetivo de palabras.</strong> Indica la meta junto al título del borrador o déjalo vacío. El contador muestra tu progreso y las palabras restantes, con guardado automático al dejar de escribir.</li>
+              <li><strong>Escúchalo antes de hablar.</strong> Pulsa «Generar audio» para que Kokoro lea tu borrador en local y pulsa de nuevo para pausar o reanudar. Usa la voz y velocidad elegidas en la página de audio (requiere descargar el modelo); el resultado se guarda en caché por borrador y voz, sin enviar texto a servidores remotos.</li>
+              <li><strong>Corrige todo el grupo a la vez.</strong> Cuando al menos 2 preguntas del grupo tengan borrador, «Revisión de grupo» carga preguntas y respuestas en el asistente con una instrucción precargada para detectar repeticiones entre respuestas. También puedes pulsar «Corregir con IA» en una sola pregunta para revisión global o edición punto por punto.</li>
+            </ol>
+            <h3>Grabación, shadowing y revisión</h3>
+            <ol class="guide-steps">
+              <li><strong>Escucha la referencia y luego grábate.</strong> Reproduce el audio de la pregunta o la lectura generada, repite varias veces y usa el control de grabación independiente de abajo. La primera vez concede permiso de micrófono cuando lo pida el sistema.</li>
+              <li><strong>Transcribe y compara.</strong> Al detener la grabación se transcribe con tus ajustes guardados para comparar el texto de referencia con lo reconocido.</li>
+              <li><strong>Mejora por dimensiones, no solo por la nota global.</strong> La alineación señala omisiones, errores de lectura, palabras extra, completitud y velocidad. Corrige primero palabras omitidas o mal leídas, luego pausas y ritmo, y vuelve a grabar la misma frase para ver la mejora.</li>
+              <li><strong>Guarda las expresiones útiles.</strong> Convierte en tarjetas las frases que quieras reutilizar o añade el fragmento de audio al repaso. Al día siguiente escucha y repite sin mirar el texto: es lo más parecido a hablar en una situación real.</li>
+            </ol>
+            <div class="guide-table-wrap"><table><caption>Rutina oral diaria de 10 minutos</caption><thead><tr><th scope="col">Tiempo</th><th scope="col">Qué hacer</th><th scope="col">Criterio de éxito</th></tr></thead><tbody>
+              <tr><th scope="row">2 min</th><td>Escucha el audio de la pregunta para entender qué pide; consulta la traducción solo si hace falta.</td><td>Puedes resumir la pregunta con tus propias palabras.</td></tr>
+              <tr><th scope="row">3 min</th><td>Mira tu borrador o palabras clave y responde en voz alta dos veces sin buscar perfección.</td><td>Hablas de corrido sin bloqueos largos.</td></tr>
+              <tr><th scope="row">3 min</th><td>Grábate, transcribe y revisa omisiones, errores, palabras extra y velocidad.</td><td>Identificas el problema que más afecta a la comprensión.</td></tr>
+              <tr><th scope="row">2 min</th><td>Graba de nuevo solo esa frase o tramo y escúchalo otra vez.</td><td>Esta vez suena más claro, no simplemente más rápido.</td></tr>
+            </tbody></table></div>
+            <div class="guide-callout"><h3><span class="guide-badge">Escritorio v0.3.1</span> Respaldo completo de bancos y preguntas</h3><p>Grupos orales, preguntas, audios de pregunta, borradores, objetivos de palabras e historial de correcciones se incluyen en las copias de seguridad; las grabaciones originales de shadowing no se respaldan. Antes de cambiar de equipo exporta un ZIP local o sube una copia en la nube y verifica tras restaurar que los audios de las preguntas se reproduzcan.</p></div>
+            <p class="guide-note"><strong>Sobre la puntuación:</strong> la puntuación oral refleja la alineación entre el texto transcrito y la referencia (omisiones, errores, palabras extra, completitud y velocidad), no una evaluación fonética o acústica. La grabación depende de los permisos del micrófono y del dispositivo de entrada del sistema; si no capta sonido revisa ambos antes de volver a grabar. La corrección y traducción con IA envían el texto al servicio configurado.</p>
+          </section>
+
+          <section class="guide-chapter" id="focus" data-guide-chapter data-keywords="enfoque modo enfoque pomodoro meditación temporizador sonido pausa salir reiniciar recuperar objetivo mínimo distracción fatiga recomendación ideas notas enfoque del equipo pantalla completa Dock barra de menús salida de emergencia Ctrl Shift Esc" aria-labelledby="focus-title">
+            <p class="chapter-number">11 / ENFOQUE</p><h2 id="focus-title">Da a cada sesión un principio y un fin</h2>
+            <p class="chapter-intro">Enfocarse no es solo encender un temporizador. Fija primero un objetivo mínimo alcanzable, registra tus distracciones durante la práctica y decide al terminar si subir el tiempo en la siguiente sesión. Si necesitas mayor disciplina, en macOS puedes activar Enfoque del equipo.</p>
+            <h3>Temporizador de enfoque estándar</h3>
+            <ol class="guide-steps">
+              <li><strong>Elige un objetivo mínimo.</strong> Usa «Duración de enfoque» en la barra global «Tiempo de enfoque» o entra en «Meditación y enfoque». Permite de 5 a 60 minutos en pasos de 5 minutos, y el mismo temporizador se comparte entre audio, video, escritura y demás módulos.</li>
+              <li><strong>No hace falta vigilar el reloj.</strong> Si necesitas ausentarte un momento puedes pausar y reanudar al volver; cambiar de módulo de estudio no reinicia el tiempo acumulado.</li>
+              <li><strong>Registra cada distracción.</strong> Pulsa «Distracción +1» cuando pierdas el hilo. En Enfoque del equipo, si cambias de app y se interrumpe la sesión, también se anota automáticamente para revisarlo después.</li>
+              <li><strong>Anota ideas al vuelo.</strong> Pulsa el botón fijo «Ideas» en la barra de enfoque para apuntar pensamientos, dudas o tareas pendientes y pulsa «Guardar idea». Se guarda en local y no se pierde al terminar, pausar o reiniciar (incluso si cierras la app sin pulsar guardar se conserva automáticamente); las sesiones finalizadas y las ideas se incluyen en las copias de seguridad y sincronización en la nube. Al terminar puedes consultarlas, copiar texto, añadir o eliminar en «Meditación y relajación → Entrenamiento de enfoque».</li>
+              <li><strong>Al cumplir la meta, tú decides si seguir.</strong> Al alcanzar el objetivo suena un aviso y el reloj continúa. Cuando decidas parar, pulsa «Finalizar sesión» para guardar duración real, meta, distracciones y cumplimiento, y pasar a un descanso de 5 minutos; al terminar el descanso, la siguiente sesión espera a que la inicies manualmente.</li>
+            </ol>
+            <h3>Enfoque del equipo (macOS)</h3>
+            <ol class="guide-steps">
+              <li><strong>Actívalo desde el menú de enfoque en la barra superior derecha.</strong> Al elegir «Activar Enfoque del equipo» inicia o continúa la sesión con tu objetivo actual. La ventana pasa a pantalla completa, se ocultan el Dock y la barra de menús, se restringen Cmd+Tab, ocultar y cierre normal, y las demás pantallas muestran una cubierta de enfoque.</li>
+              <li><strong>Sigue estudiando con normalidad.</strong> En video siguen funcionando Shift + flechas para cambiar de frase, espacio para reproducir/pausar y la repetición por frase; al hacer clic en una pregunta o en el editor de escritura, el teclado escribe con normalidad.</li>
+              <li><strong>Usa la salida de emergencia si debes salir antes.</strong> Pulsa <code>Ctrl + Shift + Esc</code> para desactivar Enfoque del equipo al instante y pausar el temporizador, o pulsa «Finalizar de emergencia» y confirma tras 5 segundos. El atajo del sistema <code>Option + Command + Esc</code> sigue abriendo la ventana de forzar salida de macOS.</li>
+              <li><strong>Ten en cuenta el límite de seguridad.</strong> Enfoque del equipo dura como máximo una hora; al cumplirse restaura el escritorio mientras la sesión sigue contando. Si Clarora pierde el primer plano, las restricciones se levantan y el reloj se pausa, restaurando la pantalla completa al volver. Windows usa actualmente el temporizador estándar sin bloqueo de escritorio.</li>
+            </ol>
+            <h3>Historial de entrenamiento y siguiente objetivo</h3>
+            <p>La página de estadísticas separa «Tiempo de enfoque» y «Tiempo de reproducción multimedia»: el primero suma la duración real de cada sesión finalizada y el segundo solo cuenta audio o video en reproducción activa. Lectura, escritura, práctica oral, tarjetas sin audio, pausas y meditación no suman reproducción multimedia, por lo que 40 minutos de enfoque pueden mostrar unos 27 minutos de reproducción; al pausar, cambiar de medio o salir se contabiliza de inmediato el tramo reproducido. También se muestra el «Intervalo medio entre distracciones», calculado dividiendo el tiempo real total de sesiones finalizadas entre el total de distracciones, junto con el dato de cada sesión.</p>
+            <p>Al terminar una sesión puedes valorar tu fatiga como «Ligera», «Media» o «Alta», o añadirla después en «Meditación y relajación → Entrenamiento de enfoque». Las recomendaciones analizan las últimas 3 sesiones con la misma meta: si en las tres cumpliste el objetivo, tuviste como máximo una distracción y marcaste fatiga ligera, se sugiere el siguiente escalón (por ejemplo, de 20 a 25 minutos, o de 45 a 60 minutos), que puedes aceptar manualmente.</p>
+            <div class="guide-table-wrap"><table><caption>Avisos sonoros durante el enfoque</caption><thead><tr><th scope="col">Momento</th><th scope="col">Aviso</th></tr></thead><tbody>
+              <tr><th scope="row">Iniciar nueva sesión</th><td>Un tono para confirmar que el temporizador comenzó.</td></tr>
+              <tr><th scope="row">Alcanzar el objetivo mínimo</th><td>Un tono; el reloj sigue corriendo sin forzarte a parar.</td></tr>
+              <tr><th scope="row">Finalizar sesión manualmente</th><td>Dos tonos y paso al descanso.</td></tr>
+              <tr><th scope="row">Fin del descanso</th><td>Dos tonos; espera a que inicies la siguiente sesión.</td></tr>
+            </tbody></table></div>
+            <p class="guide-note"><span class="guide-badge">Escritorio v0.3.1</span> Esta versión guarda la hora de finalización o el tiempo restante en pausa y recuperan el estado real al reabrir la app. Si la fase venció mientras estaba cerrada, solo liquida esa sesión y espera en la siguiente etapa sin acumular sesiones offline automáticamente. Los tonos usan un reproductor independiente para no cortar tu audio de estudio ni música de fondo; si no suenan revisa el volumen de la app, el dispositivo de salida y la versión. Los temporizadores no guardados de versiones antiguas no pueden recuperarse.</p>
+          </section>
+
+          <section class="guide-chapter" id="backup" data-guide-chapter data-keywords="copia de seguridad respaldo sincronización S3 OSS nube cambio de equipo ZIP RN fusión claves migración" aria-labelledby="backup-title">
+            <p class="chapter-number">12 / COPIA DE SEGURIDAD</p><h2 id="backup-title">Respalda tus datos y cambia de equipo con tranquilidad</h2>
+            <h3>Haz primero una copia local en ZIP</h3>
+            <ol class="guide-steps">
+              <li><strong>Abre la sección de copias de seguridad en Ajustes.</strong> Exporta tus datos locales y guarda el archivo ZIP en un lugar seguro. Una copia completa incluye registros de estudio y sus adjuntos, no solo la base de datos.</li>
+              <li><strong>Importa en el dispositivo de destino.</strong> Abre la opción de importar/restaurar en Clarora, elige el archivo de copia y espera a que termine la fusión. Comprueba tarjetas, audios, libros y progreso de lectura antes de borrar nada en el equipo anterior.</li>
+              <li><strong>Elige el acceso correcto al migrar desde RN.</strong> La versión principal de escritorio puede importar instantáneas de base de datos RN; ambos clientes usan directorios separados. Si hay audios o libros asegúrate de que los adjuntos sean accesibles y guarda copias de seguridad en ambos extremos antes de migrar.</li>
+            </ol>
+            <h3>Cambia de equipo con tu propio almacenamiento de objetos</h3>
+            <ol class="guide-steps">
+              <li><strong>Guarda la configuración de almacenamiento.</strong> Introduce Endpoint, Bucket, región/prefijo y claves de tu servicio compatible con S3 o Alibaba Cloud OSS. Para Alibaba Cloud OSS elige el tipo «oss», usa un Endpoint como <code>https://oss-cn-hangzhou.aliyuncs.com</code> y una Region como <code>cn-hangzhou</code> (no uses <code>auto</code> de R2 ni <code>oss-cn-hangzhou</code> en el campo Region) e indica el Bucket aparte; las configuraciones antiguas intentan normalizarse solas. Puedes guardar varios perfiles con nombre y alternar el activo en «Almacenamiento actual»; el campo de nombre permite renombrarlo y el menú permite eliminar el perfil actual pasando automáticamente al siguiente y limpiando claves no compartidas. Si solo cambias dirección o prefijo y dejas Secret vacío, se conserva la clave anterior; «Guardar como nuevo perfil» duplica el formulario y lo activa al instante.</li>
+              <li><strong>Sube primero una versión de respaldo.</strong> Pulsa el botón de copia en la nube y espera a que termine la subida. Guardar la configuración no sube ni sincroniza datos automáticamente.</li>
+              <li><strong>Carga y fusiona en el otro dispositivo.</strong> Configura la misma ubicación y prefijo, consulta la lista de versiones y fusiona en local la versión que necesites. No tomes una lista vacía como señal de que puedas borrar tus datos antiguos.</li>
+            </ol>
+            <p class="guide-note"><strong>Es un sistema manual de copias por versiones y fusión.</strong> No es sincronización bidireccional automática en tiempo real ni propaga eliminaciones. El contenido local existente tiene prioridad y el progreso de repaso toma la calificación más reciente. Las copias no incluyen claves de API ni de almacenamiento, que deberás volver a configurar en el nuevo equipo; el transporte HTTPS tampoco equivale a cifrado de extremo a extremo.</p>
+            <p><span class="guide-badge">Escritorio v0.3.1</span> En esta versión, la copia en la nube guarda enlaces de origen, subtítulos y registros para videos de bilibili (se vuelven a descargar bajo demanda al restaurar), mientras que tus videos locales se respaldan como adjuntos. El ZIP local conserva los archivos de video disponibles. Si la fuente original desaparece, el enlace puede dejar de ser descargable.</p>
+          </section>
+
+          <section class="guide-chapter" id="troubleshooting" data-guide-chapter data-keywords="problemas frecuentes error fallo sin sonido cortado subtítulos imprecisos no encuentra 401 404 429 versión antigua" aria-labelledby="troubleshooting-title">
+            <p class="chapter-number">13 / SOLUCIÓN DE PROBLEMAS</p><h2 id="troubleshooting-title">Si surge un problema, empieza por aquí</h2>
+            <div class="guide-faq">
+              <details data-guide-result><summary id="wrong-version">Tras actualizar sigo viendo la interfaz antigua o faltan botones de la guía</summary><p>Cierra todas las instancias anteriores, abre Clarora desde la ruta recién instalada y verifica que el Dock o la barra de tareas no sigan anclados al paquete viejo. RN y la versión principal de escritorio tienen interfaces distintas, y los pasos indican la versión de referencia. Revisa la versión y notas en la <a href="./index.es.html#download">sección de descargas</a>. Tras actualizar con un instalador normal no necesitas recompilar.</p></details>
+              <details data-guide-result><summary id="subtitle-tail">Al repetir subtítulos se corta el inicio o el final de la frase</summary><p>La repetición usa las marcas de tiempo existentes en el subtítulo. Escucha primero ese punto en el original, guarda una copia del subtítulo actual, vuelve a generar los subtítulos de ese audio o parte P y tradúcelos si lo necesitas. La herramienta A/B afina un fragmento puntual, pero no edita toda la línea de tiempo.</p></details>
+              <details data-guide-result><summary id="translation-error">Se generan subtítulos en inglés, pero falla la traducción</summary><p>El inglés puede estar usando transcripción local, mientras que la traducción usa el servicio de chat. Comprueba que Base URL, ID del modelo y API Key estén guardados, haz una consulta breve en el asistente de estudio y reintenta la traducción. No hace falta volver a descargar el modelo local de subtítulos.</p></details>
+              <details data-guide-result><summary id="ai-errors">La IA devuelve errores 401, 404 o 429</summary><p>401 suele indicar problema de clave o autorización; 404 pide revisar la dirección, el ID del modelo y si el endpoint está soportado; 429 señala límite de peticiones o cuota del proveedor. Guíate por el mensaje exacto del error y evita reenviar audios largos en bucle. Recuerda que Base URL no es la URL del panel web del proveedor.</p></details>
+              <details data-guide-result><summary id="local-transcription">Ya descargué el modelo, pero sigue diciendo que no puede transcribir</summary><p>Confirma que el modelo está seleccionado y guardado, que el motor de transcripción es local y que el archivo del modelo está completo. Abre «Entorno de ejecución» para revisar FFmpeg y los binarios auxiliares; descargar un modelo no instala bibliotecas nativas faltantes en compilaciones propias. Prueba de nuevo con un audio corto.</p></details>
+              <details data-guide-result><summary id="audio-no-sound">No hay sonido en audio, video o temporizador</summary><p>Revisa en orden si el cliente está pausado o silenciado, el volumen, el dispositivo de salida del sistema y los auriculares. Prueba con otro archivo que sepas que funciona. Si falla la grabación revisa permisos de micrófono y dispositivo de entrada; los tonos del temporizador usan una ruta de reproducción distinta a la de los medios de estudio.</p></details>
+              <details data-guide-result><summary id="video-import">Falla la importación de videos de bilibili, YouTube o Douyin</summary><p>Comprueba que el enlace apunte a un único video completo, que tu red acceda a la fuente y que el video siga disponible. En bilibili verifica que exista esa parte P; no se admiten listas puras ni canales de YouTube ni publicaciones de fotos o perfiles de Douyin. Un registro restaurado no implica que el archivo esté descargado: elige la parte P o vuelve a pegar el enlace para preparar el video. Revisa el mensaje de error de la tarea en el cliente.</p><p>Si YouTube muestra <code>Sign in to confirm you’re not a bot</code> o Douyin muestra <code>Fresh cookies</code>, abre primero ese sitio en tu navegador, inicia sesión o recarga la página y luego elige ese navegador en el diálogo para reintentar; el cliente volverá a descargar con <code>--cookies-from-browser</code> y recordará tu elección. Las cookies se entregan solo en local a yt-dlp y nunca se suben; macOS puede pedir acceso al llavero o acceso total al disco. Si persiste, prueba con otro navegador con sesión iniciada o actualiza el yt-dlp incluido.</p></details>
+              <details data-guide-result><summary id="restore-media">El audio no se abre o no aparece la copia en el nuevo equipo</summary><p>Confirma que el equipo anterior completó una copia de seguridad, que el nuevo usa el mismo Endpoint, Bucket y prefijo, y que cargaste y fusionaste una versión. La versión de escritorio y RN no comparten directorio. Conserva la biblioteca y copias antiguas y revisa rutas y permisos de los adjuntos; configurar la nube no descarga nada automáticamente.</p></details>
+              <details data-guide-result><summary id="network-privacy">Qué acciones usan internet y adónde se envían los datos</summary><p>La lectura, el repaso, la reproducción y la transcripción o síntesis locales bien configuradas funcionan sin conexión. Descargar modelos, importar de bilibili, YouTube o Douyin y hacer copias en la nube requieren red; la transcripción remota envía audio, la traducción/chat/corrección envía el texto citado y el OCR envía la imagen al servicio que elijas. Esta guía web no lee ni sube tus datos.</p></details>
+              <details data-guide-result><summary id="mic-no-input">El micrófono no graba sonido</summary><p>Comprueba en los ajustes del sistema que Clarora tenga permiso para usar el micrófono y que esté seleccionada la entrada correcta. Vuelve a abrir la app, graba unos segundos y escucha la grabación.</p></details>
+              <details data-guide-result><summary id="macos-blocked">El Mac bloquea la primera apertura</summary><p>La versión de escritorio v0.3.1 carece de notarización de Apple. Comprueba el origen de la descarga y su suma en la publicación de GitHub. Consulta el motivo del bloqueo en Privacidad y seguridad.</p></details>
+            </div>
+            <p class="guide-note">Si el problema continúa, abre un reporte en <a href="https://github.com/a49a/clarora/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a> indicando versión del cliente, sistema operativo, pasos para reproducirlo y mensaje de error. Elimina claves y material privado de cualquier captura o registro.</p>
+          </section>
+          <p id="guide-copy-status" class="guide-sr-only" role="status" aria-live="polite"></p>
+          <div class="guide-end"><p>Trae tu propio material y practica a tu ritmo.</p><a href="#guide-title">Volver arriba ↑</a></div>
+        </div>
+      </div>
+    </main>
+    <footer class="footer wrap"><a class="brand" href="./index.es.html" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>Tu material, a tu ritmo.</p><div><a href="./index.es.html#download">Descargar cliente</a><a href="https://github.com/a49a/clarora" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© 2026 Clarora</span></div></footer>
+    __UMAMI_NOTICE__
+  </body>
+</html>

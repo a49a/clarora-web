@@ -2,24 +2,12 @@
 // 用法:npm run build && npm run check:browser
 // 本地需要 npx playwright install chromium;CI 在 pages.yml 中安装。
 import { chromium } from "playwright";
-import { createServer } from "node:http";
+import { staticSiteServer } from "./serve.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..", "dist");
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".mp4": "video/mp4", ".mp3": "audio/mpeg", ".vtt": "text/vtt; charset=utf-8", ".srt": "application/x-subrip" };
-const allowed = new Set(["/index.html", "/guide.html", "/guide.css", "/guide.js", "/styles.css", "/site.js", "/config.js", "/clarora-logo.svg", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png"]);
-
-const server = createServer(async (req, res) => {
-  const requested = req.url.split("?")[0].replace(/^\/preview\/clarora-web(?=\/)/, "");
-  const url = requested === "/" ? "/index.html" : requested;
-  try {
-    if (!allowed.has(url) && !/^\/media\/[a-z0-9-]+\.(?:jpg|mp4|mp3|srt|vtt)$/.test(url)) { res.writeHead(404); res.end(); return; }
-    const body = await readFile(path.join(root, url));
-    res.writeHead(200, { "Content-Type": types[path.extname(url)] ?? "application/octet-stream" });
-    res.end(body);
-  } catch { res.writeHead(404); res.end(); }
-});
+const server = staticSiteServer({ prefix: "/preview/clarora-web" });
 
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -42,19 +30,40 @@ const releasedNames = Object.entries(metadata.platforms)
 const evidence = process.env.CLARORA_BROWSER_EVIDENCE;
 const downloads = [];
 const handbookChecks = [];
+const journeys = [];
+let blockedExternalRequests = 0;
+const downloadTargets = new Set(Object.values(metadata.platforms)
+  .filter(platform => platform.status === "released")
+  .flatMap(platform => [platform.url, platform.installer_url]).filter(Boolean)
+  .map(value => {
+    const url = new URL(value);
+    url.hash = "";
+    return url.href;
+  }));
 
 const browser = await chromium.launch();
+async function newPage(options) {
+  const page = await browser.newPage(options);
+  // Keep CI independent of external scripts, including configured production analytics.
+  await page.context().route("**/*", route => {
+    const { href, origin } = new URL(route.request().url());
+    if (origin === base) return route.continue();
+    if (downloadTargets.has(href)) {
+      return route.fulfill({ status: 200, contentType: "text/html", body: "Verified download target" });
+    }
+    blockedExternalRequests += 1;
+    return route.abort("blockedbyclient");
+  });
+  return page;
+}
+
 try {
-  const page = await browser.newPage();
-  // Verify the actual new-tab target without downloading large installers.
-  await page.context().route("https://github.com/a49a/clarora/releases/download/**", route => route.fulfill({ status: 200, contentType: "text/html", body: "Verified download target" }));
+  const page = await newPage();
 
   // 1) 下载交互:已发布平台使用元数据解析出的下载地址并新标签打开;
   //    待发布平台指向构建指南。
   await page.goto(base, { waitUntil: "networkidle" });
-  const expectedDesktopVersion = `桌面 v${metadata.version}`;
-  if (!(await page.locator(".hero-label").innerText()).includes(expectedDesktopVersion)
-      || !(await page.locator(".download-heading").innerText()).includes(`v${metadata.version}`)) {
+  if (!(await page.locator(".download-heading").innerText()).includes(`v${metadata.version}`)) {
     fail("首页与下载区桌面版本不一致");
   }
   for (const mode of ["audio", "video"]) {
@@ -107,19 +116,17 @@ try {
     } else {
       const href = await link.getAttribute("href");
       if (href?.includes("releases/download/")) fail(`${name} 未发布却渲染了安装包链接`);
-      else if (href !== "#build-guide") fail(`${name} 待发布但未指向构建指南:${href}`);
+      else if (href !== `./guide.html#install-${name}`) fail(`${name} 待发布但未指向对应说明:${href}`);
       else pass(`${name} 按待发布渲染(指向构建指南)`);
     }
   }
 
-  // 2) 教程切换:构建指南平台标签
-  await page.locator("#build-guide").scrollIntoViewIfNeeded();
-  const windowsTab = page.locator('[role="tab"][data-platform="windows"]');
-  await windowsTab.click();
-  await page.waitForTimeout(200);
-  const activeTab = await windowsTab.getAttribute("aria-selected");
-  if (activeTab !== "true") fail("教程平台切换未更新选中状态");
-  else pass("教程平台标签切换正常");
+  await page.locator("#build-tab-windows").click();
+  if (!(await page.locator("#build-command-windows").isVisible())) fail("Windows 构建命令未展开");
+  await page.locator("#tab-listen").focus();
+  await page.keyboard.press("ArrowRight");
+  if (await page.locator("#tab-video").getAttribute("aria-selected") !== "true") fail("演示切换的键盘导航失效");
+  else pass("源码命令折叠与演示键盘导航");
 
   // 3) 键盘导航:Tab 能把焦点带到下载链接,且焦点可见(从首个已发布平台出发)
   const navPlatform = releasedNames[0] ?? "macos";
@@ -130,7 +137,7 @@ try {
   else pass(`键盘导航可达:${focusedLabel.slice(0, 20)}`);
 
   // 4) 手机布局:375px 视口无横向溢出
-  const mobile = await browser.newPage({ viewport: { width: 375, height: 720 } });
+  const mobile = await newPage({ viewport: { width: 375, height: 720 } });
   await mobile.goto(base, { waitUntil: "networkidle" });
   const overflow = await mobile.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -179,14 +186,14 @@ try {
     if (extra > 1) fail(`手册 ${width}px 布局横向溢出 ${extra}px`);
   }
   handbookChecks.push("320/375/768/1440px 响应布局");
-  const nested = await browser.newPage();
+  const nested = await newPage();
   await nested.goto(`${base}/preview/clarora-web/guide.html#backup`);
   if (!(await nested.locator("#backup").isVisible()) || await nested.locator("#guide-search").isHidden()) fail("子路径下手册正文或脚本不可用");
   await nested.locator('header a[href="./index.html#download"]').click();
   if (!nested.url().includes("/preview/clarora-web/index.html#download")) fail("手册返回下载区的相对路径错误");
   else handbookChecks.push("项目子路径的手册资源与跨页导航");
   await nested.close();
-  const guideNoJs = await browser.newPage({javaScriptEnabled:false,reducedMotion:"reduce",viewport:{width:375,height:800}});
+  const guideNoJs = await newPage({javaScriptEnabled:false,reducedMotion:"reduce",viewport:{width:375,height:800}});
   await guideNoJs.goto(`${base}/guide.html#writing`);
   if (!(await guideNoJs.locator("#writing").isVisible()) || !(await guideNoJs.locator("#reading").isVisible()) || !(await guideNoJs.locator(".guide-search-tools").isHidden())) fail("无JS手册正文或渐进增强失效");
   else handbookChecks.push("无JS正文、目录与深链接可用");
@@ -202,23 +209,129 @@ try {
   // Restore the original homepage for the existing download screenshots.
   await page.goto(base); await mobile.goto(base);
   pass(`完整手册 ${handbookChecks.length} 组浏览器检查完成`);
-  const noJs = await browser.newPage({javaScriptEnabled: false});
+  const noJs = await newPage({javaScriptEnabled: false, reducedMotion: "reduce"});
+  noJs.setDefaultTimeout(8000);
   await noJs.goto(base);
   for (const download of downloads) {
     const href = await noJs.locator(`a[data-download="${download.platform}"]`).getAttribute("href");
     const badge = await noJs.locator(`[data-status="${download.platform}"]`).innerText();
     if (href !== download.url || !badge.includes(download.version) || (download.family === "rn") !== badge.includes("RN")) fail(`${download.platform} 无JS版本或来源不一致`);
   }
-  const expectedDocs = `${metadata.repository}/blob/HEAD/clarora-gpui/README.md`;
-  const docsHref = await noJs.locator("#platform-docs").getAttribute("href");
-  if (docsHref !== expectedDocs) fail(`无JS默认桌面说明指向错误文档:${docsHref}`);
-  else pass("无JS默认桌面说明指向主版本文档");
+  // Both languages exercise the full navigation from a download card.
+  for (const lang of ["zh", "es"]) {
+    const es = lang === "es";
+    const files = es ? { home: "index.es.html", guide: "guide.es.html" } : { home: "index.html", guide: "guide.html" };
+    const pathBase = `${base}/preview/clarora-web`;
+    const trip = await newPage({viewport: {width: 390, height: 844}, reducedMotion: "reduce"});
+    trip.setDefaultTimeout(8000);
+    const errors = [];
+    trip.on("pageerror", error => errors.push(error.message));
+    trip.on("response", response => {
+      if (response.url().startsWith(base) && !response.ok()) errors.push(`${response.status()} ${response.url()}`);
+    });
+    for (const [name, platform] of Object.entries(metadata.platforms)) {
+      await trip.goto(`${pathBase}/${files.home}`);
+      const card = trip.locator(`#download-${name}`);
+      const released = platform.status === "released";
+      const installHref = `./${files.guide}#install-${name}`;
+      if (es && /[\u4e00-\u9fff]/.test(await card.innerText())) fail(`西语 ${name} 卡片残留中文`);
+      if (released) {
+        const primary = card.locator(".platform-download");
+        if (await primary.evaluate(link => getComputedStyle(link).color) !== "rgb(255, 255, 255)") {
+          fail(`${lang} ${name} 主下载按钮未使用白色文字`);
+        }
+        const url = platform.installer_url ?? platform.url;
+        const [popup] = await Promise.all([trip.waitForEvent("popup"), primary.click()]);
+        await popup.waitForLoadState();
+        if (popup.url() !== url) fail(`${lang} ${name} 主下载链接错误`);
+        await popup.close();
+      }
+      const installerHelp = card.locator(`a[href="${installHref}"]`);
+      await installerHelp.click();
+      await trip.waitForURL(`**/${files.guide}#install-${name}`);
+      const exercise = name === "android" ? "android" : "desktop";
+      if (name === "ios") {
+        if (!(await trip.locator("#install-ios").isVisible())) fail(`${lang} iOS 说明不可见`);
+        continue;
+      }
+      const next = trip.locator(`[aria-labelledby="install-${name}"] a[href="#quick-start-${exercise}"]`);
+      await next.click();
+      await trip.waitForURL(`**#quick-start-${exercise}`);
+      const starter = trip.locator(`[aria-labelledby="quick-start-${exercise}"] .starter-downloads`);
+      const audio = starter.locator('a[href$=".mp3"]');
+      const srt = starter.locator('a[href$=".srt"]');
+      const subtitleUrl = new URL(await srt.getAttribute("href"), trip.url()).href;
+      const subtitle = await trip.request.get(subtitleUrl);
+      const [downloadedAudio] = await Promise.all([trip.waitForEvent("download"), audio.click()]);
+      const [downloadedSubtitle] = await Promise.all([trip.waitForEvent("download"), srt.click()]);
+      if (await downloadedAudio.failure() || await downloadedSubtitle.failure()) fail(`${lang} 入门素材下载失败`);
+      const data = await subtitle.text();
+      if (!subtitle.ok() || !data.includes("It turns out it starts at half past nine.")
+        || !data.includes(es ? "a las nueve y media" : "九点半")) fail(`${lang} 样例字幕缺少正确的第二句`);
+      journeys.push({lang, platform: name, released, exercise, audio: downloadedAudio.suggestedFilename(), subtitle: downloadedSubtitle.suggestedFilename()});
+      if (name === "android" && evidence) {
+        await trip.locator("#quick-start").screenshot({path:path.join(evidence, `first-practice-${lang}-mobile.png`)});
+      }
+    }
+
+    await trip.goto(`${pathBase}/${files.guide}#speaking`);
+    const search = trip.locator("#guide-search");
+    await search.fill(es ? "microfono" : "麦克风");
+    const result = trip.locator('#guide-search-results a[href="#mic-no-input"]');
+    if (await trip.locator("#guide-search-results a").first().getAttribute("href") !== "#mic-no-input") fail(`${lang} 搜索未优先显示麦克风小节`);
+    await result.focus();
+    await trip.keyboard.press("Enter");
+    await trip.waitForURL("**#mic-no-input");
+    const answer = trip.locator("#mic-no-input");
+    if (!await answer.evaluate(el => el.parentElement.open && document.activeElement === el)) fail(`${lang} 搜索跳转未展开详细内容或聚焦`);
+    await trip.goBack();
+    if (!trip.url().endsWith("#speaking") || !await trip.locator("#speaking").isVisible()) fail(`${lang} 搜索后退未恢复章节`);
+    await trip.locator("[data-language-switch]").click();
+    await trip.waitForURL(`**/${es ? "guide.html" : "guide.es.html"}#speaking`);
+    handbookChecks.push(`${lang} 小节搜索、焦点、后退及语言切换`);
+
+    for (const width of [320, 390, 1440]) {
+      await trip.setViewportSize({width, height:844});
+      for (const file of [files.home, files.guide]) {
+        await trip.goto(`${pathBase}/${file}`);
+        if (await trip.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) {
+          fail(`${file} 在 ${width}px 出现横向溢出`);
+        }
+      }
+    }
+    await trip.setViewportSize({width:390,height:844});
+    await trip.goto(`${pathBase}/${files.home}`);
+    const heroAction = await trip.locator(".hero-actions .primary").boundingBox();
+    const download = await trip.locator("#download").boundingBox();
+    if (!heroAction || heroAction.y + heroAction.height > 844 || !download || download.y > 1000) fail(`${lang} 手机首屏按钮或下载区距离超出预期`);
+    await trip.goto(`${pathBase}/${files.home}#build-ios`);
+    if (!await trip.locator("#build-command-ios").isVisible() ||
+      await trip.locator("#build-command-macos").isVisible()) fail(`${lang} 直接访问 iOS 构建锚点未展开对应说明`);
+    if (evidence) await trip.screenshot({path:path.join(evidence, `home-${lang}-mobile.png`)});
+    if (errors.length) fail(`${lang} 项目子路径资源或脚本错误:${errors.join(", ")}`);
+    await trip.close();
+
+    await noJs.goto(`${pathBase}/${files.home}`);
+    await noJs.locator(`#download-ios a[href="./${files.guide}#install-ios"]`).click();
+    await noJs.waitForURL("**#install-ios");
+    await noJs.locator('[aria-labelledby="install-ios"] a[href$="#build-ios"]').click();
+    await noJs.waitForURL("**#build-ios");
+    const iosBuild = noJs.locator("details#build-ios");
+    const iosSummary = iosBuild.locator("summary");
+    if (!await iosSummary.isVisible()) fail(`${lang} 无 JS 时 iOS 构建折叠入口不可见`);
+    if (await iosBuild.getAttribute("open") === null) await iosSummary.click();
+    if (!await noJs.locator("#build-command-ios").isVisible() ||
+      !(await noJs.locator("#build-command-ios").innerText()).includes("npm run ios") ||
+      await noJs.locator("#build-command-macos").isVisible()) fail(`${lang} 无 JS 时 iOS 未打开自己的构建命令`);
+  }
+  pass("中西语下载、静态 iOS 指引、首次练习和手册定位");
+  await noJs.goto(base);
   if (evidence) {
     await mkdir(evidence, { recursive: true });
     await page.locator("#download").screenshot({ path: path.join(evidence, "downloads-desktop.png") });
     await mobile.locator("#download").screenshot({ path: path.join(evidence, "downloads-mobile.png") });
     await noJs.locator("#download").screenshot({path: path.join(evidence, "downloads-no-js.png")});
-    await writeFile(path.join(evidence, "browser-report.json"), JSON.stringify({passed: failures === 0, scope: "local built site; remote downloads intercepted", downloads, handbook_checks:handbookChecks, handbook_errors:guideErrors, no_js_desktop_docs: docsHref, mobile_overflow: overflow}, null, 2) + "\n");
+    await writeFile(path.join(evidence, "browser-report.json"), JSON.stringify({passed: failures === 0, scope: "local built site; downloads intercepted and external requests blocked", downloads, handbook_checks:handbookChecks, handbook_errors:guideErrors, journeys, mobile_overflow: overflow, blocked_external_requests: blockedExternalRequests}, null, 2) + "\n");
   }
   await noJs.close();
 

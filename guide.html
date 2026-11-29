@@ -10,14 +10,18 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="alternate" hreflang="zh-CN" href="https://a49a.github.io/clarora-web/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://a49a.github.io/clarora-web/guide.es.html" />
     <link rel="stylesheet" href="./guide.css" />
-    <script src="./guide.js" defer></script>
+    <script type="module" src="./guide.js"></script>
+    __UMAMI_SCRIPT__
   </head>
   <body class="guide-page">
     <a class="skip-link" href="#guide-main">跳转到使用手册正文</a>
     <header class="header wrap">
       <a class="brand" href="./index.html" aria-label="Clarora 首页"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a>
       <nav aria-label="主导航"><a href="./index.html#features">认识 Clarora</a><a href="./guide.html" aria-current="page">使用手册</a><a href="#troubleshooting">遇到问题</a></nav>
+      <a class="locale-link" data-language-switch href="./guide.es.html" hreflang="es" lang="es">Español</a>
       <a class="nav-cta" href="./index.html#download">获取客户端 <span aria-hidden="true">↗</span></a>
     </header>
     <main id="guide-main" class="wrap">
@@ -56,40 +60,73 @@
             <label for="guide-search">查找操作或问题</label>
             <div class="guide-search-row"><input id="guide-search" type="search" placeholder="试试「重复三次」「备份」「API Key」" autocomplete="off" /><button id="guide-clear" type="button" disabled>清除</button></div>
             <p id="guide-search-status" role="status" aria-live="polite">共 13 个主题</p>
+            <ul id="guide-search-results" class="guide-search-results" hidden></ul>
           </div>
           <div id="guide-no-results" class="guide-no-results" hidden><strong>没有找到相关内容</strong><p>试试更短的关键词，例如「字幕」「B站」「模型」或「备份」，也可以清除搜索后按目录阅读。</p></div>
 
           <section class="guide-chapter" id="quick-start" data-guide-chapter data-keywords="入门 快速开始 新手 first start" aria-labelledby="quick-start-title">
             <p class="chapter-number">01 / GET STARTED</p><h2 id="quick-start-title">先完成一次小练习</h2>
-            <p class="chapter-intro">用下面的样例试一次盲听。英文示例由 Clarora 的 Kokoro 本地模型合成，两份媒体共用同一份双语字幕。先<a href="./index.html#download">安装桌面版 Clarora</a>，再选一种方式开始。</p>
-            <ul class="starter-downloads" aria-label="精听样例下载">
-              <li><a href="./media/first-listen.mp3" download>下载样例音频 MP3</a></li>
-              <li><a href="./media/first-listen.mp4" download>下载样例视频 MP4</a></li>
-              <li><a href="./media/first-listen.srt" download>下载双语字幕 SRT</a></li>
-            </ul>
-            <h3>用音频练</h3>
-            <ol class="guide-steps">
-              <li>在「音频管理」新建练习组，导入 MP3。到「音频学习」打开样例，在字幕工具栏导入 SRT。</li>
-              <li>切到「盲听」，听讲座几点开始。遇到没听清的地方，点「查看」核对该句。</li>
-              <li>切回字幕，试试单句循环，或用「截取片段」把难句存为闪卡。</li>
-            </ol>
-            <h3>用视频练</h3>
-            <ol class="guide-steps">
-              <li>在「视频学习」导入本地 MP4，在字幕区的「更多」里导入同一份 SRT。</li>
-              <li>点击第二条字幕定位，在播放方式里选「每句四遍」。前两遍先听，后两遍看字幕核对。</li>
-              <li>点击「收藏本句」，随后在闪卡复习里重听。</li>
-            </ol>
-            <p class="guide-result">想换成自己的材料？继续看<a href="#audio">音频学习</a>或<a href="#video">视频学习</a>。</p>
+            <p class="chapter-intro">听出来，讲座究竟几点开始？用样例音频做一次盲听，再用字幕核对。这个练习无需配置 AI。</p>
+            <p>还没有客户端？<a href="./index.html#download">选择设备下载</a></p>
+            <div class="guide-jump-links">
+              <a href="#quick-start-desktop">用电脑练</a>
+              <a href="#quick-start-android">用 Android 练</a>
+            </div>
+            <section class="guide-task" data-guide-result aria-labelledby="quick-start-desktop">
+              <h3 id="quick-start-desktop">桌面首次练习</h3>
+              <p class="guide-platform">macOS / Windows · 按桌面 v0.3.1 核对</p>
+              <p>先下载 MP3 音频和用来核对的 SRT 字幕。</p>
+                <ul class="starter-downloads">
+                  <li><a href="./media/first-listen.mp3" download>下载样例音频 MP3</a></li>
+                  <li><a href="./media/first-listen.srt" download>下载双语字幕 SRT</a></li>
+                </ul>
+              <ol class="guide-steps">
+                <li>在「音频管理」新建练习组并导入 MP3。打开「音频学习」，选中样例，在字幕工具栏导入 SRT。</li>
+                <li>切到「盲听」并播放。听完后切回「字幕」，看第二句核对具体时间。也可再听一次，然后把听漏的片段存为闪卡。</li>
+              </ol>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="quick-start-android">
+              <h3 id="quick-start-android">Android 首次练习与导入字幕</h3>
+              <p class="guide-platform">Android RN v0.2.1</p>
+              <p>先下载 MP3 音频和用来核对的 SRT 字幕。</p>
+                <ul class="starter-downloads">
+                  <li><a href="./media/first-listen.mp3" download>下载样例音频 MP3</a></li>
+                  <li><a href="./media/first-listen.srt" download>下载双语字幕 SRT</a></li>
+                </ul>
+              <ol class="guide-steps">
+                <li>打开「音频管理」，新建练习组并点「导入音频」选择 MP3。在组内选中该音频，点「导入字幕」选择 SRT。</li>
+                <li>返回学习页，选择「盲听」并播放。点「查看全文」切回字幕，找到第二句核对。</li>
+              </ol>
+            </section>
+            <div class="guide-faq">
+              <details><summary>核对答案</summary><p><strong>九点半。</strong> 第一句说原以为九点，第二句才给出实际时间。 <span lang="en">“It turns out it starts at half past nine.”</span></p></details>
+              <details><summary>想用视频做同一练习？</summary><p>在桌面版「视频学习」中导入 <a href="./media/first-listen.mp4" download>样例 MP4</a> 和上面同一份 SRT。点第二句并选「每句四遍」，前两遍盲听，后两遍对照字幕。</p></details>
+            </div>
+            <p class="guide-result"><a href="#audio">换成自己的音频</a></p>
           </section>
 
           <section class="guide-chapter" id="install" data-guide-chapter data-keywords="安装 下载 升级 RN Windows macOS Android iOS 旧包" aria-labelledby="install-title">
             <p class="chapter-number">02 / INSTALL</p><h2 id="install-title">选择版本并安装</h2>
-            <div class="guide-table-wrap"><table><caption>先按设备选择版本</caption><thead><tr><th scope="col">设备</th><th scope="col">选择与打开方式</th></tr></thead><tbody>
-              <tr><th scope="row">macOS</th><td>选择桌面主版本，并按 Mac 的芯片选择兼容的安装包，当前支持范围以下载卡片为准。打开 DMG，将 Clarora 拖入「应用程序」，以后从该位置启动。</td></tr>
-              <tr><th scope="row">Windows</th><td>选择桌面主版本。安装器按提示安装；若下载的是便携 ZIP，先完整解压，再运行文件夹中的客户端程序，保留同目录运行库和 tools 文件夹。</td></tr>
-              <tr><th scope="row">Android RN</th><td>使用下载页独立标注的 RN 版本。允许当前下载来源安装应用后打开 APK；不能使用桌面安装包。本手册中的桌面专属操作不一定提供。</td></tr>
-              <tr><th scope="row">iOS RN</th><td>以下载页实际开放的 TestFlight / App Store 渠道为准。待发布状态不代表已有可直接安装的 IPA。</td></tr>
-            </tbody></table></div>
+            <section class="guide-task" data-guide-result aria-labelledby="install-macos">
+              <h3 id="install-macos">macOS 安装说明</h3>
+              <p>确认「关于本机」显示 Apple 芯片，且系统为 macOS 14 或更新版本。打开 DMG，将 Clarora 拖入「应用程序」，再从那里打开。</p>
+              <p><a href="#macos-blocked">Mac 首次打开被拦</a> · <a href="__LATEST_URL__">发行说明和 SHA256 校验文件</a> · <a href="#quick-start-desktop">安装好了，开始第一次精听</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-windows">
+              <h3 id="install-windows">Windows 安装说明</h3>
+              <p>Windows 10 1809 或更新版本，x64。从安装器按提示安装；使用便携 ZIP 时先完整解压，保留同目录运行库和 tools 文件夹，再运行 Clarora。未签名的安装器可能触发 SmartScreen。</p>
+              <p><a href="__LATEST_URL__">发行说明和 SHA256 校验文件</a> · <a href="#quick-start-desktop">安装好了，开始第一次精听</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-android">
+              <h3 id="install-android">Android 安装说明</h3>
+              <p>使用 Android 自己的 RN 发行包。在下载卡显示可下载时，打开 APK 并在系统提示时允许当前来源安装应用。</p>
+              <p><a href="__MOBILE_RELEASE_URL__">移动端发行说明和 SHA256 校验文件</a> · <a href="#quick-start-android">安装好了，开始第一次精听</a></p>
+            </section>
+            <section class="guide-task" data-guide-result aria-labelledby="install-ios">
+              <h3 id="install-ios">iOS 分发说明</h3>
+              <p>在下载页查看当前渠道，再按 TestFlight 或 App Store 提示安装。渠道待开放时暂无可直接安装的公开版本。</p>
+              <p><a href="./index.html#build-ios">iOS 源码构建步骤</a></p>
+            </section>
             <ol class="guide-steps">
               <li><strong>以下载页的发布状态为准。</strong>显示「待发布」时，查看构建说明或等待渠道开放；不要用其他平台或 RN 的包替代桌面主版本。</li>
               <li><strong>升级前先导出资料备份。</strong>退出正在运行的 Clarora，再替换应用或安装新版。检查 Dock、任务栏和快捷方式是否仍指向旧安装位置。</li>
@@ -158,7 +195,7 @@
               <li><strong>第二天再回到闪卡。</strong>到「闪卡复习」选择音频片段卡，先听再揭示文字。按真实掌握程度评分，下一次复习时间会跟着变化。</li>
               <li id="pattern-search"><strong>从音视频库找同类句型。</strong>打开「句型搜索」，输入 <code>When</code>、<code>Why did</code> 等句首，从所有音频和已下载视频字幕里找原句。可以只试听某一条，也可以从第一条连续听下去。</li>
             </ol>
-            <div class="guide-callout"><h3><span class="guide-badge">新版功能</span> 整组字幕与后台任务</h3><p>在音频管理或学习页的当前组标题下，可以「整组生成英文字幕」或「整组翻译中文字幕」。生成英文会跳过已有有效字幕；翻译只发送缺少中文的句子，没有英文的音频会先转写。单条失败会继续处理其他音频，取消后已完成的结果保留。</p><p>字幕任务在后台运行，期间可以切换音频、练习组或其他栏目。顶部任务卡会显示最初的音频或组名与进度，完成只保存对应材料，不会把你切回旧音频。重新生成会替换当前音频的旧字幕和时间轴，操作前先确认材料选对了。</p></div>
+            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 整组字幕与后台任务</h3><p>在音频管理或学习页的当前组标题下，可以「整组生成英文字幕」或「整组翻译中文字幕」。生成英文会跳过已有有效字幕；翻译只发送缺少中文的句子，没有英文的音频会先转写。单条失败会继续处理其他音频，取消后已完成的结果保留。</p><p>字幕任务在后台运行，期间可以切换音频、练习组或其他栏目。顶部任务卡会显示最初的音频或组名与进度，完成只保存对应材料，不会把你切回旧音频。重新生成会替换当前音频的旧字幕和时间轴，操作前先确认材料选对了。</p></div>
             <h3>整理与批量导入</h3>
             <p>在「音频管理」选择「导入文件夹」，确认框可以直接导入当前练习组，也可以新建练习组；新建时预填文件夹名，也可以改成自己的组名。同名练习组会复用。文件夹内直接包含的音频会导入该组，并带入同名 SRT／VTT／TXT；子目录、隐藏文件和非音频文件会跳过。进入「音频学习」后，在标题栏切换练习组或音频。练习组本身可在「组设置」中删除，二次确认后会移除组内音频记录，原始音频和字幕文件保留。</p>
             <p>给难练的音频加星标，用「复习星标」在当前组的星标音频间切换。点击「组笔记」打开右侧面板，一组保留一篇笔记，适合记录高频漏听的连读或难句。</p>
@@ -183,7 +220,7 @@ I learn a little every day.
 00:00:03,000 --&gt; 00:00:06,000
 Small steps make a difference.</code></pre></div>
             <p>把示例保存为 UTF-8 编码的 <code>lesson.srt</code> 即可用于熟悉导入流程。示例时间不对应你的真实录音，需要用实际材料的字幕替换。</p>
-            <div class="guide-callout"><h3><span class="guide-badge">新版功能</span> 整组音频处理</h3><p>在「音频管理」选择目标组，点击整组生成英文或整组翻译中文。程序按组处理，跳过已有结果；部分中文缺失时按需补齐。发生错误会继续处理其他音频，并汇总失败项。取消后已经完成的结果会保留。</p><p>这与视频的「全部P翻译中文」规则不同：视频只要某个 P 任一句已有中文，就跳过<strong>整个 P</strong>，避免覆盖已有翻译。</p></div>
+            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 整组音频处理</h3><p>在「音频管理」选择目标组，点击整组生成英文或整组翻译中文。程序按组处理，跳过已有结果；部分中文缺失时按需补齐。发生错误会继续处理其他音频，并汇总失败项。取消后已经完成的结果会保留。</p><p>这与视频的「全部P翻译中文」规则不同：视频只要某个 P 任一句已有中文，就跳过<strong>整个 P</strong>，避免覆盖已有翻译。</p></div>
           </section>
 
           <section class="guide-chapter" id="video" data-guide-chapter data-keywords="视频 B站 bilibili YouTube 抖音 微博 X Twitter 视频链接 单视频 视频分组 BV 分P 选集 无限 重复三次 重复五次 三遍 四遍 五遍 六遍 盲听 尾音 快捷键 切句 字幕导航 文稿 倍速 0.7 0.9 进度 自动下一P 字号 跟随 收藏 导出SRT 全部P 整组合集" aria-labelledby="video-title">
@@ -231,7 +268,7 @@ Small steps make a difference.</code></pre></div>
               <li><strong>带着引用提问。</strong>点「问当前句」「问整段字幕」或某条字幕的「问 AI」，引用会先放进右侧学习助手。确认原文后再输入问题，切换视频不会替换已添加的引用。</li>
               <li><strong>导出字幕留档。</strong>「更多 → 导出 SRT」保存完整字幕文件；这条路径不改变播放状态，也不会重新转写。</li>
             </ol>
-            <div class="guide-callout"><h3><span class="guide-badge">新版功能</span> 离开再回来，继续原来的位置</h3><p>切到其他栏目时视频会暂停并保存最新进度。返回「视频学习」后停在离开的位置，点击播放继续；从音频或复习模块打开同一视频的片段，返回时仍恢复完整视频的学习位置。手动跳转、换视频或离开模块会结束旧的逐句重复模式。</p><p>视频页收起学习助手、关闭菜单或点击播放控件后，键盘会交回视频：左右键前后跳 2 秒，Shift 加左右键切句，空格播放／暂停。正在编辑问题或使用输入法时，按键仍用于输入。</p></div>
+            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 离开再回来，继续原来的位置</h3><p>切到其他栏目时视频会暂停并保存最新进度。返回「视频学习」后停在离开的位置，点击播放继续；从音频或复习模块打开同一视频的片段，返回时仍恢复完整视频的学习位置。手动跳转、换视频或离开模块会结束旧的逐句重复模式。</p><p>视频页收起学习助手、关闭菜单或点击播放控件后，键盘会交回视频：左右键前后跳 2 秒，Shift 加左右键切句，空格播放／暂停。正在编辑问题或使用输入法时，按键仍用于输入。</p></div>
             <p class="guide-note"><strong>导入失败先查来源，不要先怪字幕：</strong>确认链接正确、网络能访问来源、该 P 仍可观看。已恢复的来源记录只表示收藏还在，不代表视频文件已经下载。缺媒体时先按提示准备对应 P，不要用另一 P 的字幕掩盖问题。</p>
           </section>
 
@@ -248,7 +285,7 @@ Small steps make a difference.</code></pre></div>
 focus - 专注
 review - 复习</code></pre></div>
             <p>一行一张词卡；也可用 Tab 等支持的分隔符。导入目录的替换行为与普通追加导入不同，使用前确认界面的范围说明并保留备份。</p>
-            <p class="guide-note"><span class="guide-badge">新版功能</span> 已收藏的片段会在字幕中以下划线标出。左键仍用于定位或选段，<strong>右键</strong>已收藏部分打开取消收藏复习入口；取消会移出对应闪卡复习，保留媒体和字幕。AI 重点下划线与片段收藏是不同标记。</p>
+            <p class="guide-note"><span class="guide-badge">桌面 v0.3.1</span> 已收藏的片段会在字幕中以下划线标出。左键仍用于定位或选段，<strong>右键</strong>已收藏部分打开取消收藏复习入口；取消会移出对应闪卡复习，保留媒体和字幕。AI 重点下划线与片段收藏是不同标记。</p>
           </section>
 
           <section class="guide-chapter" id="writing" data-guide-chapter data-keywords="写作 题目 作答 作文 批改 草稿 编辑器 保存 历史 分组 标签 词数 目标词数 逐处修改 综合批改 快照 追问 移动分组 格式 粘贴" aria-labelledby="writing-title">
@@ -280,7 +317,7 @@ review - 复习</code></pre></div>
               <li><strong>带着上下文追问。</strong>在任一批改结果里点「追问 AI」，助手会预览这次提交的题目、作答和批改意见；设置过目标词数时，还会带上目标、实际词数和差额。确认引用后再问「这一段为什么不够具体」之类的问题。</li>
               <li><strong>隔一段时间重写一次。</strong>同一道题可以新建另一篇写作，不看旧稿先写，再对照两次的批改记录。提升往往来自第二次独立作答，而不是只把旧稿改到满分。</li>
             </ol>
-            <div class="guide-callout"><h3><span class="guide-badge">新版功能</span> 边看意见边改原文</h3><p>宽窗口中可以把作答草稿与批改历史左右并排，长批改独立滚动；全屏等宽窗口会给草稿更多宽度并同步加高编辑框，窄窗口改为上下排列。批改中的 Markdown 表格会按可用宽度换行，不再被横向截断。</p><p>删除写作需要再次确认，并会一并删除它的批改历史。删除前确认这篇已经导出备份，或确实不再需要。</p></div>
+            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 边看意见边改原文</h3><p>宽窗口中可以把作答草稿与批改历史左右并排，长批改独立滚动；全屏等宽窗口会给草稿更多宽度并同步加高编辑框，窄窗口改为上下排列。批改中的 Markdown 表格会按可用宽度换行，不再被横向截断。</p><p>删除写作需要再次确认，并会一并删除它的批改历史。删除前确认这篇已经导出备份，或确实不再需要。</p></div>
             <p class="guide-note"><strong>关于评分与隐私：</strong>除非你在题目中提供了明确的评分标准，AI 反馈不应被当成正式考试分数。提交批改会把题目和作答发送到你配置的模型服务；写作草稿与批改历史会进入本机 ZIP／云备份，但 AI 密钥不包含在备份里。题目和作答分别有长度上限，超出时界面会提示，不会悄悄截断正文。</p>
           </section>
 
@@ -328,7 +365,7 @@ review - 复习</code></pre></div>
               <tr><th scope="row">3 分钟</th><td>录音并转写，对照漏读、读错、多读和语速。</td><td>找出一个最影响理解的问题。</td></tr>
               <tr><th scope="row">2 分钟</th><td>只重录那一句或那一段，再听一遍。</td><td>这次比上一次更清楚，而不是更快。</td></tr>
             </tbody></table></div>
-            <div class="guide-callout"><h3><span class="guide-badge">新版功能</span> 题库与题目的完整备份</h3><p>口语分组、题目、题目音频、作答草稿、目标词数和批改历史都会纳入资料备份；原始跟读录音不包含在备份里。换设备前先导出本机 ZIP 或完成云备份，恢复后核对题目音频是否可读。</p></div>
+            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 题库与题目的完整备份</h3><p>口语分组、题目、题目音频、作答草稿、目标词数和批改历史都会纳入资料备份；原始跟读录音不包含在备份里。换设备前先导出本机 ZIP 或完成云备份，恢复后核对题目音频是否可读。</p></div>
             <p class="guide-note"><strong>分数说明：</strong>口语分数表示识别文本与参考句的对齐程度，包含漏读、读错、多读、完整度和语速，并不是声学发音或音素评测。录音依赖麦克风权限和系统输入设备；没有声音时先检查这两项，再重录。AI 批改和翻译会把对应文字发送到你配置的模型服务。</p>
           </section>
 
@@ -359,7 +396,7 @@ review - 复习</code></pre></div>
               <tr><th scope="row">手动结束本轮</th><td>响两声，随后进入休息。</td></tr>
               <tr><th scope="row">休息到期</th><td>响两声，等待你手动开始下一轮。</td></tr>
             </tbody></table></div>
-            <p class="guide-note"><span class="guide-badge">新版功能</span> 新构建会保存运行中的截止时间或暂停剩余时间，退出后重开按实际经过时间恢复。关闭期间已经到期时只结算上一轮，并停在下一阶段等待继续，不自动累计离线多轮。提示音使用独立播放器，学习音频和背景音乐可以继续播放；没有声音时先检查应用音量、系统输出设备和版本。早期没有保存的计时无法事后找回。</p>
+            <p class="guide-note"><span class="guide-badge">桌面 v0.3.1</span> 该版本会保存运行中的截止时间或暂停剩余时间，退出后重开按实际经过时间恢复。关闭期间已经到期时只结算上一轮，并停在下一阶段等待继续，不自动累计离线多轮。提示音使用独立播放器，学习音频和背景音乐可以继续播放；没有声音时先检查应用音量、系统输出设备和版本。早期没有保存的计时无法事后找回。</p>
           </section>
 
           <section class="guide-chapter" id="backup" data-guide-chapter data-keywords="备份 同步 S3 OSS 云 换机 ZIP RN 合并 密钥 迁移" aria-labelledby="backup-title">
@@ -377,21 +414,23 @@ review - 复习</code></pre></div>
               <li><strong>另一端读取并合并。</strong>配置相同存储位置和前缀，读取版本列表，选择需要的版本合并到本机；不要把“没有读取到版本”当成可以删除旧资料。</li>
             </ol>
             <p class="guide-note"><strong>这是手动版本备份与合并。</strong>不是自动实时双向同步，也不会自动传播删除。本机已有内容优先，复习进度按相应较晚评分合并。应用备份不包含 API / 存储密钥，目标设备要重新配置；HTTPS 传输也不等于端到端加密。</p>
-            <p><span class="guide-badge">新版功能</span> 新构建的云备份对 B 站原片保存来源链接、字幕及学习记录，恢复后按需重新下载；自己导入的本地视频仍按附件备份。本机 ZIP 会保留可用的视频原文件。来源下架或失效时，链接不保证仍可下载。</p>
+            <p><span class="guide-badge">桌面 v0.3.1</span> 该版本的云备份对 B 站原片保存来源链接、字幕及学习记录，恢复后按需重新下载；自己导入的本地视频仍按附件备份。本机 ZIP 会保留可用的视频原文件。来源下架或失效时，链接不保证仍可下载。</p>
           </section>
 
           <section class="guide-chapter" id="troubleshooting" data-guide-chapter data-keywords="常见问题 错误 失败 没声音 截断 字幕不准 找不到 401 404 429 旧版本" aria-labelledby="troubleshooting-title">
             <p class="chapter-number">13 / TROUBLESHOOTING</p><h2 id="troubleshooting-title">遇到问题，从这里排查</h2>
             <div class="guide-faq">
-              <details><summary>更新后界面还是旧的，或找不到教程中的按钮</summary><p>先退出所有旧实例，再从刚安装的位置打开 Clarora，确认 Dock／任务栏没有仍固定旧包。RN 和桌面主版本的界面不同；「新版功能」也不一定在早期 v0.2.2 中。回到<a href="./index.html#download">下载区</a>核对版本和发行说明。普通安装包更新后无需自己重新编译。</p></details>
-              <details><summary>字幕重复播放时，开头或结尾被截断</summary><p>逐句重复使用字幕已有的起止时间。先试听原片的对应位置，保留旧字幕后对当前音频或 P 重新生成，再按需要翻译中文。A/B 工具可用于微调本次片段范围，但不等于编辑整份字幕时间轴；不要把反复重播当作已经校准字幕。</p></details>
-              <details><summary>英文字幕能生成，中文翻译却失败</summary><p>英文可能走本地转写，中文翻译则使用聊天服务。检查是否已保存 Base URL、模型 ID 和 API Key，先用学习助手完成一次短问答，再重试翻译。不要只重新下载字幕模型。</p></details>
-              <details><summary>AI 返回 401、404 或 429</summary><p>401 通常与密钥或授权有关；404 检查地址、模型 ID 和接口是否支持；429 查看服务商的限流或额度提示。以实际错误内容为准，避免反复提交长音频。Base URL 不是服务商控制台的网页地址。</p></details>
-              <details><summary>模型已经下载，仍提示无法转写</summary><p>确认模型已选用并保存、转写引擎是 local，且模型文件完整。打开「运行环境」检查 FFmpeg 和推理辅助程序；下载模型不会自动安装自行构建所缺的原生运行库。先使用短音频复验。</p></details>
-              <details><summary>音频、视频或计时没有声音</summary><p>依次检查客户端是否暂停／静音、音量、系统输出设备和耳机连接。换一个已知能正常播放的文件再试。录音问题还需检查麦克风权限和输入设备；计时提示音与学习媒体属于不同播放路径。</p></details>
-              <details><summary>B 站、YouTube 或抖音视频导入失败</summary><p>检查链接是否为完整单视频地址、当前网络能否访问来源，以及视频是否仍可观看。B 站还要确认该 P 是否存在；YouTube 的裸播放列表和频道链接、抖音的图文作品和用户主页不受支持。已恢复的来源记录不表示视频文件已经下载，选择对应 P 或重新粘贴链接按提示准备媒体。查看客户端任务错误，不要用另一 P 的字幕掩盖缺失媒体。</p><p>YouTube 出现 <code>Sign in to confirm you’re not a bot</code> 或抖音出现 <code>Fresh cookies</code> 时，先在浏览器打开对应网站并登录或刷新页面，再在弹窗中选择该浏览器重试；客户端会用 <code>--cookies-from-browser</code> 重新下载并记住选择。Cookie 只在本机交给 yt-dlp，不会上传；macOS 可能要求钥匙串或完全磁盘访问授权。仍失败时换一个已登录的浏览器或更新安装包内的 yt-dlp。</p></details>
-              <details><summary>换设备后看不到资料或云端版本</summary><p>确认旧设备已完成一次备份，新设备使用相同 Endpoint、Bucket 和前缀，读取版本后执行合并。两版客户端并不共用同一资料目录。保留旧库和备份，先核对附件路径与读取权限；仅配置云存储不会自动下载资料。</p></details>
-              <details><summary>哪些操作会联网，资料会发到哪里</summary><p>本地阅读、复习、播放以及配置正确的本地转写／语音合成可离线运行。模型下载、B 站、YouTube 与抖音导入和云备份需要联网；远端转写会发送音频，翻译／问答／写作批改会发送引用文本，图转文字会发送图片至你选择的服务。官网教程不读取或上传这些资料。</p></details>
+              <details data-guide-result><summary id="wrong-version">更新后界面还是旧的，或找不到教程中的按钮</summary><p>先退出所有旧实例，再从刚安装的位置打开 Clarora，确认 Dock／任务栏没有仍固定旧包。RN 和桌面主版本的界面不同；请核对操作旁标注的版本。回到<a href="./index.html#download">下载区</a>核对版本和发行说明。普通安装包更新后无需自己重新编译。</p></details>
+              <details data-guide-result><summary id="subtitle-tail">字幕重复播放时，开头或结尾被截断</summary><p>逐句重复使用字幕已有的起止时间。先试听原片的对应位置，保留旧字幕后对当前音频或 P 重新生成，再按需要翻译中文。A/B 工具可用于微调本次片段范围，但不等于编辑整份字幕时间轴；不要把反复重播当作已经校准字幕。</p></details>
+              <details data-guide-result><summary id="translation-error">英文字幕能生成，中文翻译却失败</summary><p>英文可能走本地转写，中文翻译则使用聊天服务。检查是否已保存 Base URL、模型 ID 和 API Key，先用学习助手完成一次短问答，再重试翻译。不要只重新下载字幕模型。</p></details>
+              <details data-guide-result><summary id="ai-errors">AI 返回 401、404 或 429</summary><p>401 通常与密钥或授权有关；404 检查地址、模型 ID 和接口是否支持；429 查看服务商的限流或额度提示。以实际错误内容为准，避免反复提交长音频。Base URL 不是服务商控制台的网页地址。</p></details>
+              <details data-guide-result><summary id="local-transcription">模型已经下载，仍提示无法转写</summary><p>确认模型已选用并保存、转写引擎是 local，且模型文件完整。打开「运行环境」检查 FFmpeg 和推理辅助程序；下载模型不会自动安装自行构建所缺的原生运行库。先使用短音频复验。</p></details>
+              <details data-guide-result><summary id="audio-no-sound">音频、视频或计时没有声音</summary><p>依次检查客户端是否暂停／静音、音量、系统输出设备和耳机连接。换一个已知能正常播放的文件再试。录音问题还需检查麦克风权限和输入设备；计时提示音与学习媒体属于不同播放路径。</p></details>
+              <details data-guide-result><summary id="video-import">B 站、YouTube 或抖音视频导入失败</summary><p>检查链接是否为完整单视频地址、当前网络能否访问来源，以及视频是否仍可观看。B 站还要确认该 P 是否存在；YouTube 的裸播放列表和频道链接、抖音的图文作品和用户主页不受支持。已恢复的来源记录不表示视频文件已经下载，选择对应 P 或重新粘贴链接按提示准备媒体。查看客户端任务错误，不要用另一 P 的字幕掩盖缺失媒体。</p><p>YouTube 出现 <code>Sign in to confirm you’re not a bot</code> 或抖音出现 <code>Fresh cookies</code> 时，先在浏览器打开对应网站并登录或刷新页面，再在弹窗中选择该浏览器重试；客户端会用 <code>--cookies-from-browser</code> 重新下载并记住选择。Cookie 只在本机交给 yt-dlp，不会上传；macOS 可能要求钥匙串或完全磁盘访问授权。仍失败时换一个已登录的浏览器或更新安装包内的 yt-dlp。</p></details>
+              <details data-guide-result><summary id="restore-media">换机后音频打不开或找不到备份</summary><p>确认旧设备已完成一次备份，新设备使用相同 Endpoint、Bucket 和前缀，读取版本后执行合并。两版客户端并不共用同一资料目录。保留旧库和备份，先核对附件路径与读取权限；仅配置云存储不会自动下载资料。</p></details>
+              <details data-guide-result><summary id="network-privacy">哪些操作会联网，资料会发到哪里</summary><p>本地阅读、复习、播放以及配置正确的本地转写／语音合成可离线运行。模型下载、B 站、YouTube 与抖音导入和云备份需要联网；远端转写会发送音频，翻译／问答／写作批改会发送引用文本，图转文字会发送图片至你选择的服务。官网教程不读取或上传这些资料。</p></details>
+              <details data-guide-result><summary id="mic-no-input">麦克风没有录到声音</summary><p>在系统设置里确认 Clarora 有麦克风权限，确认正确的输入设备已连接。重开应用后做一次短录音并回听。</p></details>
+              <details data-guide-result><summary id="macos-blocked">Mac 首次打开被拦</summary><p>桌面 v0.3.1 未经 Apple 公证。先核对下载来自对应 GitHub 发行和文件校验值，再查看系统「隐私与安全性」内的拦截说明。</p></details>
             </div>
             <p class="guide-note">仍有问题时，可在<a href="https://github.com/a49a/clarora/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>说明客户端版本、系统、操作步骤和错误信息。截图或日志中请去掉密钥与不希望公开的学习资料。</p>
           </section>
@@ -401,5 +440,6 @@ review - 复习</code></pre></div>
       </div>
     </main>
     <footer class="footer wrap"><a class="brand" href="./index.html" aria-label="Clarora 首页"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>你的内容，你的节奏。</p><div><a href="./index.html#download">下载客户端</a><a href="https://github.com/a49a/clarora" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© 2026 Clarora</span></div></footer>
+    __UMAMI_NOTICE__
   </body>
 </html>
