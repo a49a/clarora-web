@@ -1,6 +1,6 @@
 # Clarora 官网
 
-Clarora 客户端的中文项目官网。纯 HTML、CSS 和 JavaScript，无第三方运行依赖、后端或分析追踪。
+Clarora 客户端的中文/西班牙语双语项目官网。纯 HTML、CSS 和 JavaScript，支持可选的 Umami 访问统计。
 
 ## 本地预览
 
@@ -35,6 +35,19 @@ npm run build
 
 部署流程见 [pages.yml](.github/workflows/pages.yml)，配置参考 [GitHub Pages 官方文档](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
 
+## 访问统计
+
+默认关闭。要启用，在 [Umami](https://umami.is/) 添加域名为 `a49a.github.io` 的站点，从该站点的 Tracking code 复制网站 ID 和脚本地址。然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 添加两个仓库变量。
+
+| 变量 | 取值 |
+| --- | --- |
+| `CLARORA_UMAMI_WEBSITE_ID` | 跟踪代码中的网站 UUID |
+| `CLARORA_UMAMI_SCRIPT_URL` | 跟踪代码中 script 标签的 HTTPS src |
+
+重新运行 **Deploy GitHub Pages** 后，Umami 后台会显示首页和手册的浏览量、访客趋势、来源和设备。Events 中的 `download-macos`、`download-windows`、`download-windows-installer`、`download-android` 和 `download-ios` 按入口点击计数。待发布平台的构建指南入口不计入下载点击。
+
+统计脚本只上报官网域名的访问。页面路径排除查询参数和锚点，并尊重浏览器的 Do Not Track 信号。Pull Request 预览省略统计脚本。删除网站 ID 变量后重新部署即可关闭。
+
 ## 更新下载入口
 
 下载信息唯一来源是根目录的 `release-metadata.json`（`config.js` 与页面令牌都是
@@ -59,10 +72,12 @@ CLARORA_RELEASE_METADATA=/path/to/release-metadata.json npm run build
 
 ## 页面内容
 
+首页与完整手册均提供中文和西班牙语版本，页头可在 `index.html` / `index.es.html` 与 `guide.html` / `guide.es.html` 之间切换；两种语言共用同一套发布元数据、构建令牌和下载状态。
+
 - 客户端功能介绍：独立的音频学习、视频学习及手册入口，另有句型搜索、闪卡、口语、写作、阅读、AI 和专注模式。
-- 桌面客户端实拍：音频盲听与逐句重听、视频四遍精听。入门样例提供短音频、短视频和共用的双语 SRT。
-- 四平台状态与构建指南、命令复制、数据与同步 FAQ。
-- 完整中文使用手册 `guide.html`：13 个主题（核对版本与日期由 `guide-meta.json` 生成），覆盖首次使用、安装、AI／本地模型、音频、字幕、视频、闪卡、写作、电子书、口语题库、专注与备份排错。支持目录、关键词搜索、示例复制，禁用 JavaScript 仍可阅读全文；首页保留四个核心练习并链接到具体章节。
+- 桌面客户端实拍：音频盲听与逐句重听、视频四遍精听。入门样例提供短音频、短视频、中英和英西 SRT。
+- 首屏演示后提供四平台下载及对应安装说明，桌面与 Android 的首次精听从各自安装说明进入。
+- 完整中西双语使用手册：13 个主题（核对版本与日期由 `guide-meta.json` 生成），覆盖首次使用、安装、AI／本地模型、音频、字幕、视频、闪卡、写作、电子书、口语题库、专注与备份排错。支持目录、搜索结果直达小节、示例复制，禁用 JavaScript 仍可阅读全文；首页保留四个核心练习并链接到具体章节。
 
 手册以桌面主版本为主，RN 与近期新增功能分别注明适用范围。下载版本仍由发布元数据生成，不因教程更新而修改发布状态。补充教程时要核对客户端实际按钮、数据恢复和联网行为，不把最新源码能力写成旧安装包已经包含。每次核对后更新 `guide-meta.json` 的 `version` 和 `reviewed`，构建会显示“核对于 vX · 日期”，并与下载页当前版本并列展示。
 
@@ -75,7 +90,7 @@ npm run test:build
 CLARORA_BROWSER_EVIDENCE=/absolute/path/to/evidence npm run check:browser
 ```
 
-浏览器检查包含首页到手册、搜索与目录恢复、剪贴板回退、320–1440px 布局、无 JS 阅读和项目子路径导航，并在指定目录保存 JSON 与截图。`guide.css`、`guide.js` 和手册页面由正常构建一起部署。
+浏览器检查包含双语下载到首次练习、样例实际下载、搜索结果与目录、剪贴板回退、320–1440px 布局、无 JS 安装指引和项目子路径导航，并在指定目录保存 JSON 与截图。`guide.css`、`guide.js` 和手册页面由正常构建一起部署。
 
 视频演示使用实际客户端画面，搭配合成语音样例；页面不发送 AI 请求或保存学习资料。主要内容在禁用 JavaScript 时仍可阅读。发布状态在构建时从配置与 GitHub 解析；离线预览使用本地快照，访客浏览时不查询 GitHub。
 
