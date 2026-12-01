@@ -83,3 +83,7 @@ iOS reads the channel from metadata attached to that RN release, requiring versi
 Channel entries belong under `mobile_release.platforms`. Example iOS entry: `"ios": {"status": "released", "channel": "testflight", "url": "https://testflight.apple.com/join/AbCd1234"}` (example URL, not for production). The Android APK currently belongs to RN `v0.2.1`, not the main desktop version's asset directory. Set released only after confirming the channel is open.
 
 Client releases do not automatically trigger this repository's Pages; trigger the website build and deploy separately.
+
+## Alternative downloads
+
+Add an entry to `download-mirrors.json` with `platform` (`macos`, `windows` or `android`), `tag`, `asset` and `url`. Use a project-managed, public HTTPS URL that directly serves the versioned file. Builds compare the mirror's size and SHA-256 with the official GitHub release asset. The Chinese download cards hide missing, outdated or invalid mirrors and retain the primary GitHub links. Update the list when the release changes.

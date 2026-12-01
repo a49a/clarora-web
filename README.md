@@ -105,3 +105,7 @@ iOS 从指定 RN Release 附带的 `release-metadata.json` 读取渠道，要求
 渠道信息放在 `mobile_release.platforms` 内。例如 iOS：`"ios": {"status": "released", "channel": "testflight", "url": "https://testflight.apple.com/join/AbCd1234"}`（示例地址不能用于生产）。当前 Android APK 固定在 RN `v0.2.1`，不能拼接主版本的资产目录。只有确认渠道已开放后才能设置 released。
 
 客户端发布不会自动触发本仓库 Pages；需另行触发官网构建部署。
+
+## 备用下载
+
+`download-mirrors.json` 是备用来源清单。添加对象时填写 `platform`（`macos`、`windows` 或 `android`）、`tag`、`asset` 和 `url`。地址应为项目维护的固定版本 HTTPS 原文件直链，公网可访问，响应直接返回文件。构建会按 GitHub 正式发行资产的大小和 SHA-256 校验副本。缺少、过期或校验失败的副本不会显示，原下载入口仍然可用。每次更换发行包时更新清单。

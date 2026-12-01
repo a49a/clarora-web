@@ -941,3 +941,18 @@ details p {
   .first-practice img { order: 1; }
   .developer-guide .code-box { align-items: flex-start; flex-direction: column; }
 }
+
+.download-mirror {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.download-mirror summary {
+  cursor: pointer;
+}
+.download-mirror div {
+  margin-top: 8px;
+}
+.download-mirror p {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}

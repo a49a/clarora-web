@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const inputs = ["index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media", "release-metadata.json", "package.json", "scripts"];
+const inputs = ["index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media", "release-metadata.json", "download-mirrors.json", "package.json", "scripts"];
 
 let failures = 0;
 const pass = name => console.log(`✓ ${name}`);
@@ -111,6 +111,84 @@ const distIndex = dir => fs.readFileSync(path.join(dir, "dist", "index.html"), "
 
 // ── 场景执行 ──
 async function main() {
+  {
+    const dir = await makeWorkspace();
+    try {
+      const metadata = JSON.parse(await readFile(path.join(repo, "release-metadata.json"), "utf8"));
+      await writeFile(path.join(dir, "release-metadata.json"), JSON.stringify(metadata));
+      const mac = metadata.platforms.macos;
+      const android = metadata.mobile_release.platforms.android;
+      const installer = metadata.platforms.windows.installer_url;
+      const releases = {
+        [metadata.tag]: [mac.url, installer],
+        [metadata.mobile_release.tag]: [android.url],
+      };
+      const mirror = (platform, tag, official, address) => ({
+        platform, tag, asset: official.split("/").at(-1), url: address,
+      });
+      const valid = [
+        mirror("macos", metadata.tag, mac.url, "https://mirror.example.test/clarora.dmg"),
+        mirror("windows", metadata.tag, installer, "https://mirror.example.test/clarora.exe"),
+        mirror("android", metadata.mobile_release.tag, android.url, "https://mirror.example.test/clarora.apk"),
+      ];
+      const invalid = ["https://mirror.example.test/bad.dmg", "https://mirror.example.test/stale.dmg",
+        "http://mirror.example.test/insecure.dmg", "https://mirror.example.test/redirect.dmg"];
+      await writeFile(path.join(dir, "download-mirrors.json"), JSON.stringify([
+        ...valid, valid[0],
+        ...invalid.map((url, index) => mirror("macos", index === 1 ? "v0.0.1" : metadata.tag, mac.url, url)),
+      ]));
+      const fixture = `
+        import assert from "node:assert/strict";
+        import { createHash } from "node:crypto";
+        const artifact = "same package bytes";
+        const tags = ${JSON.stringify(releases)};
+        const allowed = ${JSON.stringify(valid.map(entry => entry.url))};
+        const attempts = new Map();
+        globalThis.fetch = async (url, options) => {
+          const href = String(url);
+          attempts.set(href, (attempts.get(href) ?? 0) + 1);
+          if (href.startsWith("https://api.github.com/repos/a49a/clarora/releases/tags/")) {
+            assert.equal(options.headers.Authorization, "Bearer fixture-token");
+            assert.equal(options.redirect, "error");
+            const tag = href.split("/").at(-1);
+            return Response.json({ tag_name: tag, assets: tags[tag].map(official => ({
+              browser_download_url: official,
+              size: Buffer.byteLength(artifact),
+              digest: "sha256:" + createHash("sha256").update(artifact).digest("hex"),
+            })) });
+          }
+          assert.equal(options.headers, undefined);
+          if (allowed.includes(href)) return new Response(artifact);
+          if (href === ${JSON.stringify(invalid[0])}) return new Response(artifact.toUpperCase());
+          if (href === ${JSON.stringify(invalid[3])}) {
+            assert.equal(options.redirect, "error");
+            throw new Error("redirect fixture");
+          }
+          throw new Error("unexpected fetch " + href);
+        };
+        delete process.env.CI;
+        delete process.env.CLARORA_FETCH_RELEASE;
+        delete process.env.CLARORA_RELEASE_METADATA;
+        process.env.CLARORA_GITHUB_TOKEN = "fixture-token";
+        const { buildSite } = await import("./scripts/build.mjs");
+        await buildSite();
+        assert(allowed.every(href => attempts.get(href) === 1));
+        assert.equal(attempts.get(${JSON.stringify(invalid[3])}), 1);
+      `;
+      const result = spawnSync(process.execPath, ["--input-type=module", "-e", fixture], { cwd: dir, encoding: "utf8" });
+      if (result.status !== 0) fail("备用下载构建", result.stderr);
+      else {
+        const cn = distIndex(dir);
+        const es = await readFile(path.join(dir, "dist", "index.es.html"), "utf8");
+        if (valid.every(({ url }) => cn.split(url).length === 2 && !es.includes(url))
+          && invalid.every(url => !cn.includes(url)) && cn.includes("SHA-256")
+          && result.stderr.includes("备用文件与发行资产不一致") && !result.stderr.includes("unexpected fetch")) {
+          pass("仅在中文构建显示同版本、同大小、同摘要的 DMG、安装器及 APK");
+        } else fail("备用包未按版本、协议、摘要或语言筛选", result.stderr);
+      }
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+
   // Exercise all static pages deployed by GitHub Pages.
   {
     const dir = await makeWorkspace();

@@ -16,7 +16,7 @@ const results = [];
 for (const mode of ["split", "main-apk-only", "rn-draft", "rn-bad-source", "rn-channel", "rn-ipa", "latest-rn", "future-rn", "metadata-file", "offline"]) {
   const dir = await mkdtemp(path.join(os.tmpdir(), "clarora-routing-"));
   try {
-    for (const name of ["scripts", "package.json", "release-metadata.json", "index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media"]) {
+    for (const name of ["scripts", "package.json", "release-metadata.json", "download-mirrors.json", "index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media"]) {
       await cp(path.join(repo, name), path.join(dir, name), { recursive: true });
     }
     const local = JSON.parse(await readFile(path.join(dir, "release-metadata.json"), "utf8"));

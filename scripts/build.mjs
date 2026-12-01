@@ -1,5 +1,6 @@
 import { mkdir, copyFile, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { verifiedMirrors } from "./download-mirrors.mjs";
 
 const siteBase = new URL("https://clarora.frostfall.cc/");
 const root = new URL("../", import.meta.url);
@@ -251,7 +252,7 @@ const downloadCopy = {
   },
 };
 
-function renderDownload(name, platform, lang, trackDownloads) {
+function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
   const copy = downloadCopy[lang];
   const released = platform.status === "released";
   const guide = lang === "es" ? "./guide.es.html" : "./guide.html";
@@ -285,7 +286,14 @@ function renderDownload(name, platform, lang, trackDownloads) {
   const note = installer ? copy.installNote.windows : (zip ? copy.installNote.zip : copy.installNote[name]);
   const instructions = note ? `<p class="download-option-note">${note}</p>` : "";
   const helpLink = `<a class="text-link download-help" href="${help}">${copy.install[name]}</a>`;
-  return { badge, actions: [primary, instructions, additional, helpLink].filter(Boolean).join("\n              ") };
+  const backup = lang === "zh" && mirrors.length
+    ? `<details class="download-mirror"><summary>下载慢？备用下载</summary>${mirrors.map(({ tag, asset, url, size, digest }) => {
+        const kind = { dmg: "macOS 磁盘映像", exe: "Windows 安装器", zip: "Windows 便携版", apk: "Android 安装包" }[asset.split(".").at(-1)];
+        return `<div><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${kind} · ${escapeHtml(tag)}</a>
+          <p>${escapeHtml(asset)} · ${(size / 1048576).toFixed(1)} MiB</p><p>SHA-256 <code>${digest}</code></p></div>`;
+      }).join("")}</details>`
+    : "";
+  return { badge, actions: [primary, instructions, additional, helpLink, backup].filter(Boolean).join("\n              ") };
 }
 
 function analyticsMarkup() {
@@ -344,6 +352,8 @@ export async function buildSite() {
     }
   }
 
+  const mirrors = await verifiedMirrors(metadata);
+
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   await cp(new URL("media/", root), new URL("media/", out), { recursive: true });
@@ -363,7 +373,7 @@ export async function buildSite() {
     let html = await readFile(new URL(source, root), "utf8");
     for (const [name, platform] of Object.entries(metadata.platforms)) {
       const prefix = name.toUpperCase();
-      const { badge, actions } = renderDownload(name, platform, lang, Boolean(analytics));
+      const { badge, actions } = renderDownload(name, platform, lang, Boolean(analytics), mirrors.get(name));
       html = html.replaceAll(`__${prefix}_BADGE__`, () => escapeHtml(badge));
       html = html.replaceAll(`__${prefix}_ACTIONS__`, () => actions);
     }

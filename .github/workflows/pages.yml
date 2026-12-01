@@ -34,6 +34,7 @@ jobs:
         run: npm run test:build
       - name: Build static site
         env:
+          CLARORA_GITHUB_TOKEN: ${{ github.token }}
           CLARORA_UMAMI_WEBSITE_ID: ${{ github.event_name != 'pull_request' && vars.CLARORA_UMAMI_WEBSITE_ID || '' }}
           CLARORA_UMAMI_SCRIPT_URL: ${{ github.event_name != 'pull_request' && vars.CLARORA_UMAMI_SCRIPT_URL || '' }}
         run: npm run build
