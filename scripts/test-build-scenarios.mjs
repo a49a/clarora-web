@@ -140,7 +140,7 @@ async function main() {
         const bothPagesTracked = pages().every(page => page.includes('src="' + scriptUrl + '"') &&
           page.includes('data-website-id="' + websiteId + '"') && page.includes('data-exclude-search="true"') &&
           page.includes('data-exclude-hash="true"') && page.includes('data-do-not-track="true"') &&
-          page.includes('data-domains="a49a.github.io"') && page.includes('class="analytics-notice"'));
+          page.includes('data-domains="clarora.frostfall.cc"') && page.includes('class="analytics-notice"'));
         const sameEvents = pages().slice(0, 2).every(page =>
           [...page.matchAll(/data-umami-event="([^"]+)"/g)].map(match => match[1]).join(",")
             === "download-macos,download-windows-installer,download-windows");

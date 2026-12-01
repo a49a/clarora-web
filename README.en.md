@@ -23,7 +23,7 @@ Deploy the `dist/` directory to any static hosting platform. Assets use relative
 
 ## GitHub Pages
 
-Site URL: <https://a49a.github.io/clarora-web/> (accessible after the first successful deploy).
+Site URL: <https://clarora.frostfall.cc/>.
 
 First-time setup:
 
@@ -37,9 +37,9 @@ See [pages.yml](.github/workflows/pages.yml) for the deployment pipeline, and th
 
 ## Website analytics
 
-Analytics is disabled by default. To enable it, add a website for `a49a.github.io` in [Umami](https://umami.is/). In the GitHub repository under **Settings → Secrets and variables → Actions → Variables**, set `CLARORA_UMAMI_WEBSITE_ID` to the website UUID and `CLARORA_UMAMI_SCRIPT_URL` to the HTTPS script URL from the Umami tracking code. Re-run the **Deploy GitHub Pages** workflow.
+Analytics is disabled by default. To enable it, add a website for `clarora.frostfall.cc` in [Umami](https://umami.is/). In the GitHub repository under **Settings → Secrets and variables → Actions → Variables**, set `CLARORA_UMAMI_WEBSITE_ID` to the website UUID and `CLARORA_UMAMI_SCRIPT_URL` to the HTTPS script URL from the Umami tracking code. Re-run the **Deploy GitHub Pages** workflow.
 
-The Umami dashboard shows page views and visitors for the homepage and handbook, referrers, and devices. Events named `download-*` count clicks on live platform download and distribution links. Page paths omit query strings and hashes. The tracker respects the browser's Do Not Track preference and reports only on `a49a.github.io`. Pull-request builds omit the tracker. Remove the website ID variable and redeploy to disable analytics.
+The Umami dashboard shows page views and visitors for the homepage and handbook, referrers, and devices. Events named `download-*` count clicks on live platform download and distribution links. Page paths omit query strings and hashes. The tracker respects the browser's Do Not Track preference and reports only on `clarora.frostfall.cc`. Pull-request builds omit the tracker. Remove the website ID variable and redeploy to disable analytics.
 
 ## Updating Download Entries
 

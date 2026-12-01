@@ -20,7 +20,7 @@ const searchable = chapters.map(chapter => {
   const heading = chapter.querySelector("h2").textContent;
   const topics = [...chapter.querySelectorAll("[data-guide-result]")].map(topic => {
     const title = topic.querySelector("h3, summary");
-    return { target: title.id, label: title.textContent, heading, text: normalize(topic.textContent) };
+    return { target: title.id, label: title.textContent, heading, text: normalize(topic.textContent + " " + (topic.dataset.keywords ?? "")) };
   });
   return { chapter, heading, topics, text: normalize(chapter.textContent + " " + (chapter.dataset.keywords ?? "")) };
 });
@@ -51,10 +51,10 @@ function filter() {
   const matches = [];
   const fallback = [];
   for (const { chapter, heading, topics, text } of searchable) {
-    chapter.hidden = !terms.every(term => text.includes(term));
+    const matchingTopics = topics.filter(topic => terms.every(term => topic.text.includes(term)));
+    chapter.hidden = !matchingTopics.length && !terms.every(term => text.includes(term));
     if (!terms.length || chapter.hidden) continue;
     // Headings take priority over incidental mentions in other answers.
-    const matchingTopics = topics.filter(topic => terms.every(term => topic.text.includes(term)));
     matches.push(...matchingTopics);
     if (!matchingTopics.length) fallback.push({ target: chapter.id, label: heading });
   }

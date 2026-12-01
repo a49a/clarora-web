@@ -115,8 +115,15 @@ if (checkDist && fs.existsSync(distIndex)) {
     distMeta = metadata;
   }
   const rendered = read(path.join("dist", "index.html"));
-  const shareImage = rendered.match(/property="og:image" content="https:\/\/a49a\.github\.io\/clarora-web\/([^"]+)"/);
+  const shareImage = rendered.match(/property="og:image" content="https:\/\/clarora\.frostfall\.cc\/([^"]+)"/);
   if (!shareImage || !fs.existsSync(path.join(root, "dist", shareImage[1]))) fail("首页分享图缺失");
+  for (const [file, suffix] of [["index.html", ""], ["index.es.html", "index.es.html"], ["guide.html", "guide.html"], ["guide.es.html", "guide.es.html"]]) {
+    const page = read("dist/" + file);
+    const canonical = `https://clarora.frostfall.cc/${suffix}`;
+    if (!new RegExp('<link\\s+rel="canonical"\\s+href="([^"]+)"').exec(page)?.includes(canonical)
+      || !new RegExp('<meta\\s+property="og:url"\\s+content="([^"]+)"').exec(page)?.includes(canonical)
+      || page.includes("https://a49a.github.io/clarora-web/")) fail(`${file} 的主域名元数据不一致`);
+  }
   checkPages("dist/");
   for (const file of guides) {
     const handbook = read(path.join("dist", file));

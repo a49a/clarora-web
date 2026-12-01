@@ -23,7 +23,7 @@ npm run build
 
 ## GitHub Pages
 
-站点地址：<https://a49a.github.io/clarora-web/>（首次部署成功后可访问）。
+站点地址：<https://clarora.frostfall.cc/>。
 
 首次设置：
 
@@ -37,7 +37,7 @@ npm run build
 
 ## 访问统计
 
-默认关闭。要启用，在 [Umami](https://umami.is/) 添加域名为 `a49a.github.io` 的站点，从该站点的 Tracking code 复制网站 ID 和脚本地址。然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 添加两个仓库变量。
+默认关闭。要启用，在 [Umami](https://umami.is/) 添加域名为 `clarora.frostfall.cc` 的站点，从该站点的 Tracking code 复制网站 ID 和脚本地址。然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 添加两个仓库变量。
 
 | 变量 | 取值 |
 | --- | --- |

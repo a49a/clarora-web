@@ -33,13 +33,18 @@ document.querySelector("#demo [role=tablist]").addEventListener("keydown", event
 const year = document.querySelector("#year");
 year.textContent = new Date().getFullYear();
 
-function revealBuildSection() {
+const languageSwitch = document.querySelector("[data-language-switch]");
+const alternatePage = languageSwitch?.getAttribute("href");
+
+function syncSection() {
   const target = document.getElementById(location.hash.slice(1));
+  if (alternatePage) languageSwitch.setAttribute("href", alternatePage + (target ? location.hash : ""));
   const section = target?.closest(".developer-guide details");
   if (section) section.open = true;
 }
-window.addEventListener("hashchange", revealBuildSection);
-revealBuildSection();
+window.addEventListener("hashchange", syncSection);
+window.addEventListener("pageshow", syncSection);
+syncSection();
 
 const spanish = document.documentElement.lang === "es";
 const copyStatus = document.querySelector("#copy-status");

@@ -1,5 +1,7 @@
 import { mkdir, copyFile, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+
+const siteBase = new URL("https://clarora.frostfall.cc/");
 const root = new URL("../", import.meta.url);
 const out = new URL("dist/", root);
 
@@ -297,7 +299,7 @@ function analyticsMarkup() {
     throw new Error("CLARORA_UMAMI_SCRIPT_URL 必须是 HTTPS 跟踪脚本地址");
   }
   return '<script defer src="' + escapeHtml(new URL(scriptUrl).href) + '" referrerpolicy="no-referrer"\n' +
-    '      data-website-id="' + websiteId + '" data-domains="a49a.github.io" data-exclude-search="true"\n' +
+    '      data-website-id="' + websiteId + '" data-domains="' + siteBase.hostname + '" data-exclude-search="true"\n' +
     '      data-exclude-hash="true" data-do-not-track="true"></script>';
 }
 
@@ -367,6 +369,7 @@ export async function buildSite() {
     }
     return html
       .replaceAll("__REPOSITORY__", () => escapeHtml(metadata.repository))
+      .replaceAll("__SITE_BASE__", siteBase.href)
       .replaceAll("__SITE_VERSION__", metadata.version)
       .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
       .replace("__UMAMI_SCRIPT__", () => analytics)
@@ -380,6 +383,7 @@ export async function buildSite() {
     const mobileTag = metadata.mobile_release?.tag;
     const mobileRelease = mobileTag ? `${metadata.repository}/releases/tag/${mobileTag}` : `${metadata.repository}/releases`;
     const handbook = (await readFile(new URL(file, root), "utf8"))
+      .replaceAll("__SITE_BASE__", siteBase.href)
       .replaceAll("__SITE_VERSION__", escapeHtml(metadata.version))
       .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
       .replaceAll("__MOBILE_RELEASE_URL__", () => escapeHtml(mobileRelease))

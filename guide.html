@@ -4,14 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Clarora 完整使用手册：从安装、首次配置到音频精听、视频逐句精听、写作批改、口语题库、字幕翻译、闪卡、电子书、跟读和备份，按步骤完成自己的学习流程。" />
+    <meta property="og:title" content="使用手册 — Clarora" />
+    <meta property="og:description" content="了解如何下载 Clarora、用自己的素材逐句精听，以及备份和恢复学习资料。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__SITE_BASE__guide.html" />
     <meta name="theme-color" content="#f7f8f2" />
-    <link rel="canonical" href="https://a49a.github.io/clarora-web/guide.html" />
+    <link rel="canonical" href="__SITE_BASE__guide.html" />
     <title>使用手册 — Clarora</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="alternate" hreflang="zh-CN" href="https://a49a.github.io/clarora-web/guide.html" />
-    <link rel="alternate" hreflang="es" href="https://a49a.github.io/clarora-web/guide.es.html" />
+    <link rel="alternate" hreflang="zh-CN" href="__SITE_BASE__guide.html" />
+    <link rel="alternate" hreflang="es" href="__SITE_BASE__guide.es.html" />
     <link rel="stylesheet" href="./guide.css" />
     <script type="module" src="./guide.js"></script>
     __UMAMI_SCRIPT__
@@ -20,7 +24,7 @@
     <a class="skip-link" href="#guide-main">跳转到使用手册正文</a>
     <header class="header wrap">
       <a class="brand" href="./index.html" aria-label="Clarora 首页"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a>
-      <nav aria-label="主导航"><a href="./index.html#features">认识 Clarora</a><a href="./guide.html" aria-current="page">使用手册</a><a href="#troubleshooting">遇到问题</a></nav>
+      <nav aria-label="主导航"><a href="./index.html#features">认识 Clarora</a><a href="./guide.html" aria-current="page">使用手册</a><a class="guide-troubleshooting-link" href="#troubleshooting">遇到问题</a></nav>
       <a class="locale-link" data-language-switch href="./guide.es.html" hreflang="es" lang="es">Español</a>
       <a class="nav-cta" href="./index.html#download">获取客户端 <span aria-hidden="true">↗</span></a>
     </header>
@@ -74,7 +78,7 @@
             </div>
             <section class="guide-task" data-guide-result aria-labelledby="quick-start-desktop">
               <h3 id="quick-start-desktop">桌面首次练习</h3>
-              <p class="guide-platform">macOS / Windows · 按桌面 v0.3.1 核对</p>
+              <p class="guide-platform">macOS / Windows · 按桌面 v__GUIDE_VERSION__ 核对</p>
               <p>先下载 MP3 音频和用来核对的 SRT 字幕。</p>
                 <ul class="starter-downloads">
                   <li><a href="./media/first-listen.mp3" download>下载样例音频 MP3</a></li>
@@ -168,7 +172,7 @@
             <p class="guide-note">远端识别会把图片发送到你配置的服务；对隐私敏感的书页，先确认服务条款。扫描型 PDF 的页面图转文字也走同一条视觉模型路径，不会因为文档保存在本机就自动离线识别。</p>
           </section>
 
-          <section class="guide-chapter" id="audio" data-guide-chapter data-keywords="音频 管理 导入 文件夹 星标 组笔记 练习组 改名 自定义组名 删除组 目录 Kokoro 文字转音频 精听 盲听 单句循环 每句三遍 每句五遍 三遍 五遍 截取片段 当前句 跟随 倍速 句型搜索 整组字幕 后台任务" aria-labelledby="audio-title">
+          <section class="guide-chapter" id="audio" data-guide-chapter data-keywords="音频 管理 导入 文件夹 星标 组笔记 音频笔记 练习组 改名 自定义组名 删除组 目录 Kokoro 文字转音频 精听 盲听 单句循环 每句三遍 每句五遍 三遍 五遍 截取片段 当前句 跟随 倍速 句型搜索 整组字幕 后台任务" aria-labelledby="audio-title">
             <p class="chapter-number">04 / AUDIO STUDY</p><h2 id="audio-title">音频学习：找出听漏的句子</h2>
             <p class="chapter-intro">音频是最容易开始的练习：不必等视频下载，也不要求一次听懂全部。先整理出一段带字幕的材料，再用「整段—单句—片段」三种粒度反复听，最后把值得记住的句子留下来。</p>
             <h3>准备：先建组，再让字幕对上</h3>
@@ -198,7 +202,7 @@
             <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 整组字幕与后台任务</h3><p>在音频管理或学习页的当前组标题下，可以「整组生成英文字幕」或「整组翻译中文字幕」。生成英文会跳过已有有效字幕；翻译只发送缺少中文的句子，没有英文的音频会先转写。单条失败会继续处理其他音频，取消后已完成的结果保留。</p><p>字幕任务在后台运行，期间可以切换音频、练习组或其他栏目。顶部任务卡会显示最初的音频或组名与进度，完成只保存对应材料，不会把你切回旧音频。重新生成会替换当前音频的旧字幕和时间轴，操作前先确认材料选对了。</p></div>
             <h3>整理与批量导入</h3>
             <p>在「音频管理」选择「导入文件夹」，确认框可以直接导入当前练习组，也可以新建练习组；新建时预填文件夹名，也可以改成自己的组名。同名练习组会复用。文件夹内直接包含的音频会导入该组，并带入同名 SRT／VTT／TXT；子目录、隐藏文件和非音频文件会跳过。进入「音频学习」后，在标题栏切换练习组或音频。练习组本身可在「组设置」中删除，二次确认后会移除组内音频记录，原始音频和字幕文件保留。</p>
-            <p>给难练的音频加星标，用「复习星标」在当前组的星标音频间切换。点击「组笔记」打开右侧面板，一组保留一篇笔记，适合记录高频漏听的连读或难句。</p>
+            <div data-guide-result data-keywords="组笔记"><h3 id="audio-notes">给每条音频单独记笔记</h3><p>在「音频学习」选中音频后打开「笔记」，在右侧记录这条音频的漏听点。由 v0.3.1 升级时，旧组笔记会复制到组内各条音频，此后可分别编辑。要重听星标音频，点「复习星标」。</p></div>
             <p>「多选」可以全选当前筛选结果、移动到其他组、合并为学习版或移除记录。合并会按当前列表顺序衔接音频和双语字幕，原始记录与文件保留；学习页默认使用合并版，避免同一材料重复出现。</p>
             <p>需要把文字变成听力材料时，使用「文字转音频 · Kokoro ONNX」：下载模型后填写文本、选择音色和语速，生成会保存为音频并带逐句时间轴。首次下载需要联网，生成和后续播放在本机完成；正文不会发送到远端。</p>
             <p class="guide-note"><strong>常见误区：</strong>「逐句重复」只是按现有字幕起止时间重播，不会自动修正字幕。开头或结尾总被截断时，先试听原片确认，再保留旧字幕后重新生成当前音频的字幕。A–B 工具适合临时微调一个片段，不等于编辑整份字幕时间轴。</p>
@@ -220,22 +224,25 @@ I learn a little every day.
 00:00:03,000 --&gt; 00:00:06,000
 Small steps make a difference.</code></pre></div>
             <p>把示例保存为 UTF-8 编码的 <code>lesson.srt</code> 即可用于熟悉导入流程。示例时间不对应你的真实录音，需要用实际材料的字幕替换。</p>
-            <div class="guide-callout"><h3><span class="guide-badge">桌面 v0.3.1</span> 整组音频处理</h3><p>在「音频管理」选择目标组，点击整组生成英文或整组翻译中文。程序按组处理，跳过已有结果；部分中文缺失时按需补齐。发生错误会继续处理其他音频，并汇总失败项。取消后已经完成的结果会保留。</p><p>这与视频的「全部P翻译中文」规则不同：视频只要某个 P 任一句已有中文，就跳过<strong>整个 P</strong>，避免覆盖已有翻译。</p></div>
+            <div class="guide-callout" data-guide-result><h3 id="batch-audio-subtitles"><span class="guide-badge">桌面 v0.3.1</span> 整组音频处理</h3><p>在「音频管理」选择目标组，点击整组生成英文或整组翻译中文。程序按组处理，跳过已有结果；部分中文缺失时按需补齐。发生错误会继续处理其他音频，并汇总失败项。取消后已经完成的结果会保留。</p><p>这与视频的「全部P翻译中文」规则不同：视频只要某个 P 任一句已有中文，就跳过<strong>整个 P</strong>，避免覆盖已有翻译。</p></div>
           </section>
 
-          <section class="guide-chapter" id="video" data-guide-chapter data-keywords="视频 B站 bilibili YouTube 抖音 微博 X Twitter 视频链接 单视频 视频分组 BV 分P 选集 无限 重复三次 重复五次 三遍 四遍 五遍 六遍 盲听 尾音 快捷键 切句 字幕导航 文稿 倍速 0.7 0.9 进度 自动下一P 字号 跟随 收藏 导出SRT 全部P 整组合集" aria-labelledby="video-title">
+          <section class="guide-chapter" id="video" data-guide-chapter data-keywords="视频 B站 bilibili YouTube 抖音 TikTok 微博 X Twitter Facebook Instagram 视频链接 单视频 视频分组 BV 分P 选集 无限 重复三次 重复五次 三遍 四遍 五遍 六遍 盲听 尾音 快捷键 切句 字幕导航 文稿 倍速 0.7 0.9 进度 自动下一P 字号 跟随 收藏 导出SRT 全部P 整组合集" aria-labelledby="video-title">
             <p class="chapter-number">06 / VIDEO STUDY</p><h2 id="video-title">视频学习：先盲听，再对照字幕</h2>
             <p class="chapter-intro">视频比音频多了来源、选集（bilibili 分 P）和画面，但精听方法相同：先把要学的这一集准备好，再让字幕带着你走。不要一边找资源一边学，先完成准备，再进入播放。</p>
-            <h3>准备：先选来源，再选这一集</h3>
+            <div data-guide-result data-keywords="Facebook Instagram TikTok"><h3 id="video-sources">选择视频来源与链接</h3>
             <div class="guide-table-wrap"><table><caption>桌面端视频来源与导入方式</caption><thead><tr><th scope="col">来源</th><th scope="col">导入方式</th><th scope="col">需要注意</th></tr></thead><tbody>
-              <tr><th scope="row">本地视频</th><td>在「视频学习 → 我的视频」选择本机文件，可一次选择多个。</td><td>文件移动或删除后需要重新定位；本机 ZIP 备份会保留可用的原文件。</td></tr>
-              <tr><th scope="row">bilibili</th><td>打开「导入视频」，填写 BV 号、av 号或完整链接；有 <code>?p=</code> 时直接导入指定集。</td><td>下载受网络和来源可用性影响。云备份只保存来源链接与字幕，恢复后需要重新下载原片。</td></tr>
-              <tr><th scope="row">YouTube</th><td>填写 <code>watch?v=</code>、<code>youtu.be</code>、Shorts、Live 或 embed 链接，点击「下载并导入」。带播放列表参数的 watch 链接按单个视频处理。</td><td>YouTube 是单视频，没有分 P／选集；下载结果按本地视频保存，云备份会上传视频文件。裸播放列表、频道和无效视频 ID 会被拒绝。Live 指直播回放，正在直播的流可能持续下载。</td></tr>
-              <tr><th scope="row">抖音</th><td>填写 <code>www.douyin.com/video/&lt;id&gt;</code>、<code>v.douyin.com</code> 短链接或复制分享文案，点击「下载并导入」；发现页的 <code>modal_id</code> 链接也可识别。</td><td>抖音是单视频；图文作品、用户主页和频道链接不支持。下载结果按本地视频保存，云备份会上传视频文件。首次下载可能需要浏览器 Cookie。</td></tr>
+              <tr><th scope="row">本地视频</th><td>在「视频学习 → 我的视频」选择本机文件，可一次选择多个。</td><td>文件移动或删除后需要重新定位；原文件随备份保存的条件见<a href="#backup-video-files">视频原片备份</a>。</td></tr>
+              <tr><th scope="row">bilibili</th><td>打开「导入视频」，填写 BV 号、av 号或完整链接；有 <code>?p=</code> 时直接导入指定集。</td><td>下载受网络和来源可用性影响。轻量备份可保存来源和字幕，恢复后按需下载原片。</td></tr>
+              <tr><th scope="row">YouTube</th><td>填写 <code>watch?v=</code>、<code>youtu.be</code>、Shorts、Live 或 embed 链接，点击「下载并导入」。带播放列表参数的 watch 链接按单个视频处理。</td><td>YouTube 是单视频，没有分 P／选集；原片是否随版本备份保存取决于备份范围和来源。裸播放列表、频道和无效视频 ID 会被拒绝。Live 指直播回放，正在直播的流可能持续下载。</td></tr>
+              <tr><th scope="row">抖音</th><td>填写 <code>www.douyin.com/video/&lt;id&gt;</code>、<code>v.douyin.com</code> 短链接或复制分享文案，点击「下载并导入」；发现页的 <code>modal_id</code> 链接也可识别。</td><td>抖音是单视频；图文作品、用户主页和频道链接不支持。原片是否随版本备份保存取决于备份范围和来源。首次下载可能需要浏览器 Cookie。</td></tr>
               <tr><th scope="row">微博</th><td>粘贴含视频的微博正文、视频页或指向作品的 t.cn 短链。</td><td>导入公开视频，按单视频保存。</td></tr>
               <tr><th scope="row">X（Twitter）</th><td>粘贴 x.com、twitter.com 帖子或指向帖子的 t.co 短链。</td><td>帖子有多个视频时默认导入第一个。可用帖子的 <code>/video/&lt;序号&gt;</code> 链接指定。</td></tr>
+              <tr><th scope="row">TikTok</th><td>粘贴单视频链接或指向该作品的短链接。</td><td>能否下载取决于作品可用性。</td></tr>
+              <tr><th scope="row">Facebook</th><td>粘贴公开 Watch、Reel 或视频分享链接。</td><td>可先在浏览器确认链接能打开公开原片。</td></tr>
+              <tr><th scope="row">Instagram</th><td>粘贴公开 Reel 或视频帖子链接。</td><td>纯图片帖子不支持。</td></tr>
             </tbody></table></div>
-            <p>这些链接共用「下载并导入」；B 站多 P 视频可点「读取 B 站选集」先选集。链接导入是桌面主版本功能，能否下载取决于网络和作品可用性。</p>
+            <p>这些链接共用「下载并导入」；B 站多 P 视频可点「读取 B 站选集」先选集。链接导入是桌面主版本功能，能否下载取决于网络和作品可用性。</p></div>
             <ol class="guide-steps">
               <li><strong>把视频收藏起来。</strong>导入后会进入「我的视频」并显示来源；bilibili 还显示总 P 数和已下载数量。重复导入同一文件会去重，同名但路径不同的文件会分别保留；再次导入同一视频链接时会复用已下载且仍可用的文件。</li>
               <li><strong>选对 P 再准备媒体。</strong>多 P 视频在标题栏 P 数或右侧「选集」切换。每个 P 的字幕和时间轴分别保存，不要把同一篇文稿套到另一个 P。</li>
@@ -250,7 +257,7 @@ Small steps make a difference.</code></pre></div>
               <tr><th scope="row">全部 P 的中文</th><td>「全部P翻译中文」。</td><td>只要某个 P 已有一句中文，就跳过整个 P；缺英文的 P 会列出原因，不会为翻译自动下载或转写。</td></tr>
             </tbody></table></div>
             <p>字幕任务会显示提取音轨、语音识别、保存字幕等实际阶段；取消后已保存的结果保留。整个选集的生成任务在后台执行，期间可以切到其他 P 或其他收藏，任务卡会显示处理到哪一集。</p>
-            <h3>精听：把播放器当作句子工具</h3>
+            <div data-guide-result data-keywords="重复三次"><h3 id="video-repeat">视频逐句重复与盲听</h3>
             <div class="guide-table-wrap"><table><caption>视频页最常用的精听操作</caption><thead><tr><th scope="col">目标</th><th scope="col">操作与结果</th></tr></thead><tbody>
               <tr><th scope="row">反复听一句</th><td>先点字幕行定位，再从控制栏的播放模式菜单选择「单句循环」。播放器只重复当前句，手动换句或停止后退出。</td></tr>
               <tr><th scope="row">每句自动多遍</th><td>选择「每句三遍」或「每句五遍」。当前句播放三次／五次后自动进入下一条有效字幕；句间空白会跳到下一句，最后一句完成后暂停，不自动换集。</td></tr>
@@ -260,7 +267,7 @@ Small steps make a difference.</code></pre></div>
               <tr><th scope="row">看清字幕</th><td>控制栏「设置」调整 14–32px 字号，普通与全屏共用并自动保存。开启「跟随」会把当前句滚到可视区域中间。</td></tr>
               <tr><th scope="row">播放与全屏</th><td>单击画面播放／暂停；双击画面、F11 或控制栏「全屏」进入原生全屏，Esc 退出，播放状态保持。</td></tr>
             </tbody></table></div>
-            <p>逐句重复模式进行中会显示当前是第几遍；等待字幕或本句完成时也会显示对应状态。点击音轨会在当前重复句内定位，超出范围时停靠到最近边界，不会悄悄切换句子。要换句，按 Shift 加左右键或直接点击目标字幕。</p>
+            <p>逐句重复模式进行中会显示当前是第几遍；等待字幕或本句完成时也会显示对应状态。点击音轨会在当前重复句内定位，超出范围时停靠到最近边界，不会悄悄切换句子。要换句，按 Shift 加左右键或直接点击目标字幕。</p></div>
             <h3>输出：文稿、复制和提问</h3>
             <ol class="guide-steps">
               <li><strong>用英文文稿通读。</strong>右侧「英文文稿」显示当前视频或当前 P 的纯英文转录，带句数和约词数，可独立滚动。</li>
@@ -338,12 +345,12 @@ review - 复习</code></pre></div>
           <section class="guide-chapter" id="speaking" data-guide-chapter data-keywords="跟读 口语 口语练习 题库 分组 标签 题目 录音 麦克风 评分 草稿 目标词数 生成读音 Kokoro 整组批改 对照 漏读 语速" aria-labelledby="speaking-title">
             <p class="chapter-number">10 / SPEAKING</p><h2 id="speaking-title">用题库把口语练成日常</h2>
             <p class="chapter-intro">口语练习不只是按下录音键。先有一道值得回答的题，再准备参考表达、写下自己的答案，最后录下来对照。Clarora 把题库、草稿和跟读记录放在同一页，方便你反复练同一道题。</p>
-            <h3>建立口语题库</h3>
+            <div data-guide-result data-keywords="添加题目 上传图片 OCR 文字题目"><h3 id="speaking-add">添加文字、图片或音频题目</h3>
             <ol class="guide-steps">
               <li><strong>按场景建组。</strong>进入「口语练习」，在页面顶部的题库卡片新建或选择分组。可以按考试、话题或课程分类；分组可以添加标签，点标签旁的「×」移除，标签随分组备份。</li>
-              <li><strong>每道题以音频为来源。</strong>新建题目时选择一段音频。题目卡片会显示波形、播放时间和倍速；点击波形可定位，暂停后能从当前位置继续。移除音频后仍可查看已保存的文字，也可以重新添加音频。</li>
+              <li><strong>选择题目来源。</strong>在题库点「＋ 题目」，直接输入或粘贴题目文字，也可以点「图片转文字」使用 OCR，或从本机导入题目音频。最后点「保存题目」。图片识别需要先配置支持视觉的服务，保存前核对结果。导入音频后可点击波形定位。</li>
               <li><strong>先把题目听懂。</strong>点「音频转文字」生成原文，「翻译成中文」补译文；两者都会自动保存。已转写的音频还能用「AI 生成标签」归纳主题，未转写的会跳过。</li>
-            </ol>
+            </ol></div>
             <p class="guide-note">删除题目在详情标题右侧的「更多 → 删除题目」，需要再次确认；题目、作答草稿和批改历史会一起删除，原始音频文件保留。</p>
             <h3>准备参考表达，而不是背标准答案</h3>
             <ol class="guide-steps">
@@ -413,8 +420,8 @@ review - 复习</code></pre></div>
               <li><strong>先上传一个备份版本。</strong>点击云备份入口，等待上传完成。只保存存储配置不会自动上传或自动同步资料。</li>
               <li><strong>另一端读取并合并。</strong>配置相同存储位置和前缀，读取版本列表，选择需要的版本合并到本机；不要把“没有读取到版本”当成可以删除旧资料。</li>
             </ol>
-            <p class="guide-note"><strong>这是手动版本备份与合并。</strong>不是自动实时双向同步，也不会自动传播删除。本机已有内容优先，复习进度按相应较晚评分合并。应用备份不包含 API / 存储密钥，目标设备要重新配置；HTTPS 传输也不等于端到端加密。</p>
-            <p><span class="guide-badge">桌面 v0.3.1</span> 该版本的云备份对 B 站原片保存来源链接、字幕及学习记录，恢复后按需重新下载；自己导入的本地视频仍按附件备份。本机 ZIP 会保留可用的视频原文件。来源下架或失效时，链接不保证仍可下载。</p>
+            <div data-guide-result data-keywords="同步删除 另一台设备"><h3 id="sync-deletions">删除记录会影响另一台设备吗？</h3><p>手动恢复并合并备份不会向其他设备发送删除。桌面端使用支持条件写入的 S3／R2，并通过「立即同步」或开启「自动同步」使用修订同步时，收藏等同步记录的删除会传到同一资料库的其他设备。OSS 和当前公开 Android 版按备份版本手动合并。在设备上重新配置存储与 AI 密钥，资料备份不包含这些密钥。</p></div>
+            <div data-guide-result data-keywords="恢复原片 轻量备份 完整备份"><h3 id="backup-video-files">换机恢复后，视频要重新下载吗？</h3><p>桌面端 ZIP 和云端版本备份默认用「轻量」范围，可重新下载的视频可能只保留来源链接，字幕和学习记录仍会保存。恢复时优先用本机已有副本，否则按需下载。要保存本机已有原片，请选「完整」并用「估算备份大小」检查。本地导入、手工关联的原片，以及使用浏览器 Cookie 下载的 YouTube 视频按原件处理。来源链接失效后可能无法重新下载。上述范围用于版本备份，S3／R2 修订同步另有附件规则。</p></div>
           </section>
 
           <section class="guide-chapter" id="troubleshooting" data-guide-chapter data-keywords="常见问题 错误 失败 没声音 截断 字幕不准 找不到 401 404 429 旧版本" aria-labelledby="troubleshooting-title">
@@ -426,11 +433,13 @@ review - 复习</code></pre></div>
               <details data-guide-result><summary id="ai-errors">AI 返回 401、404 或 429</summary><p>401 通常与密钥或授权有关；404 检查地址、模型 ID 和接口是否支持；429 查看服务商的限流或额度提示。以实际错误内容为准，避免反复提交长音频。Base URL 不是服务商控制台的网页地址。</p></details>
               <details data-guide-result><summary id="local-transcription">模型已经下载，仍提示无法转写</summary><p>确认模型已选用并保存、转写引擎是 local，且模型文件完整。打开「运行环境」检查 FFmpeg 和推理辅助程序；下载模型不会自动安装自行构建所缺的原生运行库。先使用短音频复验。</p></details>
               <details data-guide-result><summary id="audio-no-sound">音频、视频或计时没有声音</summary><p>依次检查客户端是否暂停／静音、音量、系统输出设备和耳机连接。换一个已知能正常播放的文件再试。录音问题还需检查麦克风权限和输入设备；计时提示音与学习媒体属于不同播放路径。</p></details>
-              <details data-guide-result><summary id="video-import">B 站、YouTube 或抖音视频导入失败</summary><p>检查链接是否为完整单视频地址、当前网络能否访问来源，以及视频是否仍可观看。B 站还要确认该 P 是否存在；YouTube 的裸播放列表和频道链接、抖音的图文作品和用户主页不受支持。已恢复的来源记录不表示视频文件已经下载，选择对应 P 或重新粘贴链接按提示准备媒体。查看客户端任务错误，不要用另一 P 的字幕掩盖缺失媒体。</p><p>YouTube 出现 <code>Sign in to confirm you’re not a bot</code> 或抖音出现 <code>Fresh cookies</code> 时，先在浏览器打开对应网站并登录或刷新页面，再在弹窗中选择该浏览器重试；客户端会用 <code>--cookies-from-browser</code> 重新下载并记住选择。Cookie 只在本机交给 yt-dlp，不会上传；macOS 可能要求钥匙串或完全磁盘访问授权。仍失败时换一个已登录的浏览器或更新安装包内的 yt-dlp。</p></details>
+              <details data-guide-result><summary id="video-import">在线视频链接导入失败</summary><p>检查链接是否为完整单视频地址、当前网络能否访问来源，以及视频是否仍可观看。B 站还要确认该 P 是否存在；YouTube 的裸播放列表和频道链接、抖音的图文作品和用户主页不受支持。已恢复的来源记录不表示视频文件已经下载，选择对应 P 或重新粘贴链接按提示准备媒体。查看客户端任务错误，不要用另一 P 的字幕掩盖缺失媒体。</p><p>YouTube 出现 <code>Sign in to confirm you’re not a bot</code> 或抖音出现 <code>Fresh cookies</code> 时，先在浏览器打开对应网站并登录或刷新页面，再在弹窗中选择该浏览器重试；客户端会用 <code>--cookies-from-browser</code> 重新下载并记住选择。Cookie 只在本机交给 yt-dlp，不会上传；macOS 可能要求钥匙串或完全磁盘访问授权。仍失败时换一个已登录的浏览器或更新安装包内的 yt-dlp。</p></details>
+              <details data-guide-result data-keywords="Firefox Chrome Edge Cookie n challenge Deno Windows 已登录仍导入失败"><summary id="youtube-windows-login">Windows 已登录 YouTube，仍提示浏览器验证</summary><p>先用 Firefox 登录 YouTube 并确认同一链接能播放。回到 Clarora 的「导入视频」，选择 Firefox 重试。Chrome 和 Edge 仍可选，若提示 Cookie 无法读取或解密，改用 Firefox。若任务显示 JavaScript 挑战或 Deno 失败，先更新 Windows 安装包，并复制任务错误用于排查。</p></details>
+              <details data-guide-result data-keywords="只有声音 没有画面 黑屏 Windows"><summary id="windows-video-no-picture">Windows 视频导入成功，但只有声音、没有画面</summary><p>v0.4.0 修复了 Windows 上已知的 YouTube 无画面问题。退出旧版，安装新版后在「我的视频」重新打开该条目。若仍然黑屏，先播放一段已知可用的本地视频，再反馈系统、版本、来源链接和任务错误，便于定位是个别文件还是播放器问题。</p></details>
               <details data-guide-result><summary id="restore-media">换机后音频打不开或找不到备份</summary><p>确认旧设备已完成一次备份，新设备使用相同 Endpoint、Bucket 和前缀，读取版本后执行合并。两版客户端并不共用同一资料目录。保留旧库和备份，先核对附件路径与读取权限；仅配置云存储不会自动下载资料。</p></details>
-              <details data-guide-result><summary id="network-privacy">哪些操作会联网，资料会发到哪里</summary><p>本地阅读、复习、播放以及配置正确的本地转写／语音合成可离线运行。模型下载、B 站、YouTube 与抖音导入和云备份需要联网；远端转写会发送音频，翻译／问答／写作批改会发送引用文本，图转文字会发送图片至你选择的服务。官网教程不读取或上传这些资料。</p></details>
+              <details data-guide-result><summary id="network-privacy">哪些操作会联网，资料会发到哪里</summary><p>本地阅读、复习、播放以及配置正确的本地转写／语音合成可离线运行。下载模型、导入在线视频链接和云备份需要联网；远端转写会发送音频，翻译／问答／写作批改会发送引用文本，图转文字会发送图片至你选择的服务。官网教程不读取或上传这些资料。</p></details>
               <details data-guide-result><summary id="mic-no-input">麦克风没有录到声音</summary><p>在系统设置里确认 Clarora 有麦克风权限，确认正确的输入设备已连接。重开应用后做一次短录音并回听。</p></details>
-              <details data-guide-result><summary id="macos-blocked">Mac 首次打开被拦</summary><p>桌面 v0.3.1 未经 Apple 公证。先核对下载来自对应 GitHub 发行和文件校验值，再查看系统「隐私与安全性」内的拦截说明。</p></details>
+              <details data-guide-result><summary id="macos-blocked">Mac 首次打开被拦</summary><p>桌面 v__GUIDE_VERSION__ 未经 Apple 公证。先核对下载来自对应 GitHub 发行和文件校验值，再查看系统「隐私与安全性」内的拦截说明。</p></details>
             </div>
             <p class="guide-note">仍有问题时，可在<a href="https://github.com/a49a/clarora/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>说明客户端版本、系统、操作步骤和错误信息。截图或日志中请去掉密钥与不希望公开的学习资料。</p>
           </section>

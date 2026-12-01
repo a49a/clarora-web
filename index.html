@@ -14,18 +14,18 @@
       content="逐句精听、口语写作和闪卡复习。用自己的音视频和文稿练英语。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://a49a.github.io/clarora-web/media/clarora-share.jpg" />
+    <meta property="og:image" content="__SITE_BASE__media/clarora-share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Clarora 逐句精听，左侧为音频盲听，右侧为视频双语字幕" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="og:url"
-      content="https://a49a.github.io/clarora-web/"
+      content="__SITE_BASE__"
     />
     <link
       rel="canonical"
-      href="https://a49a.github.io/clarora-web/"
+      href="__SITE_BASE__"
     />
     <title>Clarora — 用自己的素材练英语</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png" />
@@ -35,8 +35,8 @@
       sizes="180x180"
       href="./apple-touch-icon.png"
     />
-    <link rel="alternate" hreflang="zh-CN" href="https://a49a.github.io/clarora-web/index.html" />
-    <link rel="alternate" hreflang="es" href="https://a49a.github.io/clarora-web/index.es.html" />
+    <link rel="alternate" hreflang="zh-CN" href="__SITE_BASE__" />
+    <link rel="alternate" hreflang="es" href="__SITE_BASE__index.es.html" />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./site.js"></script>
     __UMAMI_SCRIPT__
@@ -222,8 +222,7 @@
               不同设备之间怎么同步？<span aria-hidden="true">+</span>
             </summary>
             <p>
-              在各设备配置相同的 S3 兼容存储或阿里云
-              OSS。一端手动备份，另一端读取版本并合并。目前不是自动实时同步，也不会自动传播删除；本机已有内容优先，复习进度采用较晚的评分。
+              在各设备配置相同的 S3 兼容存储或阿里云 OSS。手动备份可在另一台设备选版本恢复合并。桌面端使用 S3／R2 并启用修订同步后，删除记录会同步到其他设备。<a href="./guide.html#sync-deletions">查看换机与删除说明</a>。
             </p>
           </details>
           <details>

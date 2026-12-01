@@ -156,6 +156,7 @@ try {
   else handbookChecks.push("首页入口到完整静态手册");
   await page.locator("#guide-search").fill("重复三次");
   if (!(await page.locator("#video").isVisible()) || !(await page.locator("#writing").isHidden())) fail("手册搜索未定位到视频重复操作");
+  if (await page.locator('#guide-search-results a[href="#video-repeat"]').count() !== 1) fail("重复三次未直达视频逐句重复");
   await page.locator('#guide-contents a[href="#reading"]').click();
   if (await page.locator("#guide-search").inputValue() || !(await page.locator("#reading").isVisible())) fail("搜索后的目录跳转未恢复隐藏章节");
   else handbookChecks.push("搜索与目录跳转恢复正文");
@@ -274,7 +275,27 @@ try {
       }
     }
 
+    const originalViewport = trip.viewportSize();
+    await trip.setViewportSize({ width: 375, height: 760 });
+    await trip.goto(`${pathBase}/${files.home}#download-windows`);
+    await trip.locator("[data-language-switch]").click();
+    await trip.waitForURL(`**/${es ? "index.html" : "index.es.html"}#download-windows`);
+    await trip.goto(`${pathBase}/${files.guide}`);
+    await trip.locator(".guide-troubleshooting-link").click();
+    await trip.waitForURL("**#troubleshooting");
+    for (const [query, anchor] of [
+      ["Firefox", "youtube-windows-login"],
+      [es ? "sin imagen" : "只有声音", "windows-video-no-picture"],
+      ["Instagram", "video-sources"],
+      ["Facebook", "video-sources"],
+      [es ? "imagen OCR" : "上传图片", "speaking-add"],
+    ]) {
+      await trip.locator("#guide-search").fill(query);
+      if (await trip.locator(`#guide-search-results a[href="#${anchor}"]`).count() !== 1) fail(`${lang} 无法用 ${query} 搜到 ${anchor}`);
+    }
+    await trip.setViewportSize(originalViewport);
     await trip.goto(`${pathBase}/${files.guide}#speaking`);
+
     const search = trip.locator("#guide-search");
     await search.fill(es ? "microfono" : "麦克风");
     const result = trip.locator('#guide-search-results a[href="#mic-no-input"]');
