@@ -37,7 +37,21 @@ npm run build
 
 ## 访问统计
 
-默认关闭。要启用，在 [Umami](https://umami.is/) 添加域名为 `clarora.frostfall.cc` 的站点，从该站点的 Tracking code 复制网站 ID 和脚本地址。然后到 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 添加两个仓库变量。
+默认关闭。支持 **Cloudflare Web Analytics**（推荐，无 Cookie，直接使用已有 Cloudflare 账号）或可选 **Umami**。
+
+### 方式一：Cloudflare Web Analytics（推荐）
+
+在 Cloudflare Dashboard → **Analytics & Logs → Web Analytics** 添加站点 `clarora.frostfall.cc`，复制跟踪代码里 `data-cf-beacon` 中的 32 位十六进制 `token`，在 GitHub 仓库 **Settings → Secrets and variables → Actions → Variables** 添加：
+
+| 变量 | 取值 |
+| --- | --- |
+| `CLARORA_CF_ANALYTICS_TOKEN` | Cloudflare Web Analytics 的 32 位十六进制 token |
+
+重新运行 **Deploy GitHub Pages** 即可生效；Pull Request 预览自动省略统计脚本，删除该变量后重新部署即关闭。
+
+### 方式二：Umami（可选，支持下载按钮点击计数）
+
+在 [Umami](https://umami.is/) 添加域名为 `clarora.frostfall.cc` 的站点，从 Tracking code 复制网站 ID 和脚本地址，添加到仓库 Variables：
 
 | 变量 | 取值 |
 | --- | --- |

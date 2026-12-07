@@ -6,6 +6,7 @@
 // prints the exact language, target and query pair needed to replay it.
 import { chromium } from "playwright";
 import { staticSiteServer } from "./serve.mjs";
+import { mulberry32, startServer as listenServer, closeServer as stopServer } from "./test-helpers.mjs";
 import { access } from "node:fs/promises";
 import path from "node:path";
 
@@ -19,14 +20,6 @@ const fail = (name, detail) => { failures += 1; console.error(`✗ ${name}${deta
 const pass = name => { passed += 1; console.log(`✓ ${name}`); };
 const sameSet = (a, b) => a.length === b.length && [...a].sort().join("|") === [...b].sort().join("|");
 
-function mulberry32(a) {
-  return function next() {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 const random = mulberry32(seed);
 function sample(list, count) {
   const copy = [...list];
@@ -54,12 +47,8 @@ let base;
 let site;
 let currentFamily = "setup";
 const pageErrors = [];
-const startServer = () => new Promise((resolve, reject) => {
-  const onError = error => { server.off("error", onError); reject(error); };
-  server.once("error", onError);
-  server.listen(0, "127.0.0.1", () => { server.off("error", onError); resolve(); });
-});
-const closeServer = () => new Promise(resolve => server.close(resolve));
+const startServer = () => listenServer(server);
+const closeServer = () => stopServer(server);
 
 async function newPage(options = {}) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", ...options });

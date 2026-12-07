@@ -7,9 +7,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SITE_INPUTS as inputs } from "./test-helpers.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const inputs = ["index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json", "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js", "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media", "release-metadata.json", "download-mirrors.json", "package.json", "scripts"];
 
 let failures = 0;
 const pass = name => console.log(`✓ ${name}`);
@@ -51,7 +51,7 @@ async function buildWithMetadataFile(dir, platforms, env = {}) {
   return spawnSync(process.execPath, ["scripts/build.mjs"], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, CLARORA_UMAMI_WEBSITE_ID: "", CLARORA_UMAMI_SCRIPT_URL: "", ...env, CLARORA_RELEASE_METADATA: file },
+    env: { ...process.env, CLARORA_CF_ANALYTICS_TOKEN: "", CLARORA_UMAMI_WEBSITE_ID: "", CLARORA_UMAMI_SCRIPT_URL: "", ...env, CLARORA_RELEASE_METADATA: file },
   });
 }
 
@@ -232,6 +232,25 @@ async function main() {
       });
       if (invalid.status !== 0 && invalid.stderr.includes("CLARORA_UMAMI_SCRIPT_URL")) pass("非法统计脚本地址被拒绝");
       else fail("非法统计脚本地址未被拒绝", invalid.stderr);
+
+      const cfToken = "0123456789ABCDEF0123456789abcdef";
+      const cfLower = cfToken.toLowerCase();
+      const cfEnabled = await buildWithMetadataFile(dir, platforms, {
+        CLARORA_CF_ANALYTICS_TOKEN: cfToken,
+        CLARORA_UMAMI_WEBSITE_ID: websiteId,
+        CLARORA_UMAMI_SCRIPT_URL: scriptUrl,
+      });
+      if (cfEnabled.status === 0 && pages().every(page =>
+        page.includes('src="https://static.cloudflareinsights.com/beacon.min.js"') &&
+        page.includes(`data-cf-beacon='{"token":"${cfLower}"}'`) &&
+        page.includes("Cloudflare Web Analytics") &&
+        !/data-umami-event|data-website-id/.test(page))) {
+        pass("Cloudflare Web Analytics 启用后规范化小写 token、优先于 Umami 且无双重计数");
+      } else fail("Cloudflare Web Analytics 配置不完整", cfEnabled.stderr);
+
+      const cfInvalid = await buildWithMetadataFile(dir, platforms, { CLARORA_CF_ANALYTICS_TOKEN: "not-a-valid-token" });
+      if (cfInvalid.status !== 0 && cfInvalid.stderr.includes("CLARORA_CF_ANALYTICS_TOKEN")) pass("非法 Cloudflare token 被拒绝");
+      else fail("非法 Cloudflare token 未被拒绝", cfInvalid.stderr);
     } finally { await rm(dir, { recursive: true, force: true }); }
   }
 

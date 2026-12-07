@@ -232,6 +232,7 @@ const downloadCopy = {
     unavailable: { macos: "查看 macOS 安装说明", windows: "查看 Windows 安装说明", android: "查看 Android 安装说明", ios: "查看 iOS 分发说明" },
     installNote: { macos: "打开 DMG，拖入「应用程序」。", windows: "运行安装器，按提示安装。", zip: "完整解压 ZIP 后打开 Clarora。" },
     analytics: "本站使用 Umami 统计页面访问和下载入口点击。",
+    analyticsCloudflare: "本站使用 Cloudflare Web Analytics 统计页面访问（无 Cookie）。",
   },
   es: {
     available: "Disponible",
@@ -249,6 +250,7 @@ const downloadCopy = {
     unavailable: { macos: "Ver instalación en macOS", windows: "Ver instalación en Windows", android: "Ver instalación en Android", ios: "Ver distribución de iOS" },
     installNote: { macos: "Abre el DMG y arrastra Clarora a Aplicaciones.", windows: "Ejecuta el instalador y sigue las instrucciones.", zip: "Descomprime el ZIP por completo y abre Clarora." },
     analytics: "Este sitio usa Umami para contar visitas y clics en las descargas.",
+    analyticsCloudflare: "Este sitio usa Cloudflare Web Analytics para contar visitas (sin cookies).",
   },
 };
 
@@ -296,9 +298,23 @@ function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
   return { badge, actions: [primary, instructions, additional, helpLink, backup].filter(Boolean).join("\n              ") };
 }
 
-function analyticsMarkup() {
+function analyticsConfig() {
+  const cfToken = process.env.CLARORA_CF_ANALYTICS_TOKEN?.trim();
+  if (cfToken) {
+    if (!/^[0-9a-f]{32}$/i.test(cfToken)) {
+      throw new Error("CLARORA_CF_ANALYTICS_TOKEN 必须是 Cloudflare Web Analytics 的 32 位十六进制 token");
+    }
+    const normalized = cfToken.toLowerCase();
+    return {
+      markup:
+        '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"' +
+        normalized +
+        '"}\'></script>',
+      hasUmami: false,
+    };
+  }
   const websiteId = process.env.CLARORA_UMAMI_WEBSITE_ID?.trim();
-  if (!websiteId) return "";
+  if (!websiteId) return { markup: "", hasUmami: false };
   if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(websiteId)) {
     throw new Error("CLARORA_UMAMI_WEBSITE_ID 必须是 Umami 的网站 UUID");
   }
@@ -306,16 +322,25 @@ function analyticsMarkup() {
   if (!validUrl(scriptUrl)) {
     throw new Error("CLARORA_UMAMI_SCRIPT_URL 必须是 HTTPS 跟踪脚本地址");
   }
-  return '<script defer src="' + escapeHtml(new URL(scriptUrl).href) + '" referrerpolicy="no-referrer"\n' +
-    '      data-website-id="' + websiteId + '" data-domains="' + siteBase.hostname + '" data-exclude-search="true"\n' +
-    '      data-exclude-hash="true" data-do-not-track="true"></script>';
+  return {
+    markup:
+      '<script defer src="' + escapeHtml(new URL(scriptUrl).href) + '" referrerpolicy="no-referrer"\n' +
+      '      data-website-id="' + websiteId + '" data-domains="' + siteBase.hostname + '" data-exclude-search="true"\n' +
+      '      data-exclude-hash="true" data-do-not-track="true"></script>',
+    hasUmami: true,
+  };
 }
 
 export async function buildSite() {
-  const analytics = analyticsMarkup();
-  const analyticsNotice = lang => analytics
-    ? `<div class="wrap"><p class="analytics-notice">${downloadCopy[lang].analytics}</p></div>`
-    : "";
+  const analyticsState = analyticsConfig();
+  const analytics = analyticsState.markup;
+  const analyticsNotice = lang => {
+    if (!analytics) return "";
+    const text = analyticsState.hasUmami
+      ? downloadCopy[lang].analytics
+      : downloadCopy[lang].analyticsCloudflare;
+    return `<div class="wrap"><p class="analytics-notice">${text}</p></div>`;
+  };
   const metadata = await loadMetadata();
   const guide = JSON.parse(await readFile(new URL("guide-meta.json", root), "utf8"));
   if (!/^\d+\.\d+\.\d+$/.test(guide.version ?? "")) {
@@ -373,7 +398,7 @@ export async function buildSite() {
     let html = await readFile(new URL(source, root), "utf8");
     for (const [name, platform] of Object.entries(metadata.platforms)) {
       const prefix = name.toUpperCase();
-      const { badge, actions } = renderDownload(name, platform, lang, Boolean(analytics), mirrors.get(name));
+      const { badge, actions } = renderDownload(name, platform, lang, analyticsState.hasUmami, mirrors.get(name));
       html = html.replaceAll(`__${prefix}_BADGE__`, () => escapeHtml(badge));
       html = html.replaceAll(`__${prefix}_ACTIONS__`, () => actions);
     }

@@ -13,12 +13,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SITE_INPUTS as inputs, mulberry32, validHttps, escapeHtml } from "./test-helpers.mjs";
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const inputs = ["index.html", "index.es.html", "guide.html", "guide.es.html", "guide-meta.json",
-  "guide.css", "guide.js", "guide.es.js", "styles.css", "site.js", "site.es.js", "config.js",
-  "clarora-logo.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "media",
-  "release-metadata.json", "download-mirrors.json", "package.json", "scripts"];
 const seed = Number(process.env.CLARORA_PROPERTY_SEED ?? 20261202);
 const tmpRoot = await mkdtemp(path.join(os.tmpdir(), "clarora-property-release-"));
 let failures = 0;
@@ -29,32 +26,15 @@ const fail = (name, detail) => {
 };
 const pass = name => { passed += 1; console.log(`✓ ${name}`); };
 
-// ── deterministic generator ──────────────────────────────────────────────
-function mulberry32(a) {
-  return function next() {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 const random = mulberry32(seed);
 const pick = list => list[Math.floor(random() * list.length)];
 
-const validHttps = value => {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
-  } catch { return false; }
-};
 const iosChannel = entry => {
   if (!validHttps(entry?.url)) return false;
   const url = new URL(entry.url);
   return (entry.channel === "testflight" && url.hostname === "testflight.apple.com" && /^\/join\/[A-Za-z0-9]+$/.test(url.pathname))
     || (entry.channel === "app-store" && url.hostname === "apps.apple.com" && /\/id[0-9]+$/.test(url.pathname));
 };
-const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;")
-  .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 const assets = {
   macos: "Clarora-macos-arm64.dmg",
@@ -200,7 +180,7 @@ async function writeScenarioMetadata(dir, spec, file = "scenario.json") {
 function childEnv(overrides = {}) {
   const env = { ...process.env };
   for (const key of ["CI", "CLARORA_FETCH_RELEASE", "CLARORA_RELEASE_METADATA",
-    "CLARORA_UMAMI_WEBSITE_ID", "CLARORA_UMAMI_SCRIPT_URL"]) delete env[key];
+    "CLARORA_CF_ANALYTICS_TOKEN", "CLARORA_UMAMI_WEBSITE_ID", "CLARORA_UMAMI_SCRIPT_URL"]) delete env[key];
   return Object.assign(env, overrides);
 }
 function runBuild(dir, metadataFile) {
