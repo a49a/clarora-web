@@ -181,6 +181,7 @@ function childEnv(overrides = {}) {
   const env = { ...process.env };
   for (const key of ["CI", "CLARORA_FETCH_RELEASE", "CLARORA_RELEASE_METADATA",
     "CLARORA_CF_ANALYTICS_TOKEN", "CLARORA_UMAMI_WEBSITE_ID", "CLARORA_UMAMI_SCRIPT_URL"]) delete env[key];
+  env.CLARORA_SKIP_MIRRORS = "1";
   return Object.assign(env, overrides);
 }
 function runBuild(dir, metadataFile) {

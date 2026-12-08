@@ -2,8 +2,9 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
 export async function verifiedMirrors({ repository, platforms }) {
-  const configured = JSON.parse(await readFile(new URL("../download-mirrors.json", import.meta.url), "utf8"));
   const verified = new Map();
+  if (process.env.CLARORA_SKIP_MIRRORS === "1") return verified;
+  const configured = JSON.parse(await readFile(new URL("../download-mirrors.json", import.meta.url), "utf8"));
   const releases = new Map();
   const seen = new Set();
   const repoPath = /^https:\/\/github\.com\/([a-zA-Z0-9_-]+\/[a-zA-Z0-9._-]+)\/?$/.exec(repository)?.[1];
@@ -13,7 +14,28 @@ export async function verifiedMirrors({ repository, platforms }) {
     headers.Authorization = `Bearer ${process.env.CLARORA_GITHUB_TOKEN}`;
   }
 
-  for (const { platform, tag, asset, url } of configured) {
+  const candidates = [];
+  for (const item of configured) {
+    if (typeof item?.prefix === "string" && item.prefix.trim()) {
+      const prefix = item.prefix.trim().endsWith("/") ? item.prefix.trim() : `${item.prefix.trim()}/`;
+      const targets = Array.isArray(item.platforms) ? item.platforms : ["macos", "windows", "android"];
+      for (const platform of targets) {
+        const entry = platforms[platform];
+        if (entry?.status !== "released" || !entry.tag) continue;
+        const urls = platform === "windows"
+          ? [entry.installer_url, entry.url].filter(Boolean)
+          : [entry.url].filter(Boolean);
+        for (const official of urls) {
+          const asset = official.split("/").at(-1);
+          if (asset) candidates.push({ platform, tag: entry.tag, asset, url: `${prefix}${official}` });
+        }
+      }
+    } else if (item?.platform && item?.tag && item?.asset && item?.url) {
+      candidates.push(item);
+    }
+  }
+
+  for (const { platform, tag, asset, url } of candidates) {
     const suffix = { macos: /\.dmg$/, windows: /\.(?:exe|zip)$/, android: /\.apk$/ }[platform];
     if (!["macos", "windows", "android"].includes(platform) || !suffix.test(asset)
         || !/^[a-zA-Z0-9._-]+$/.test(asset)) continue;

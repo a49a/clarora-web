@@ -433,6 +433,18 @@ export async function buildSite() {
   // 校验以这份为准,避免"构建用新版本、检查读本地旧元数据"的错位。
   await writeFile(new URL("release-metadata.json", out), JSON.stringify(metadata, null, 2) + "\n");
 
+  const sitemapUrls = ["", "index.es.html", "guide.html", "guide.es.html"]
+    .map(p => `  <url><loc>${escapeHtml(new URL(p, siteBase).href)}</loc></url>`)
+    .join("\n");
+  await writeFile(
+    new URL("sitemap.xml", out),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
+  );
+  await writeFile(
+    new URL("robots.txt", out),
+    `User-agent: *\nAllow: /\nSitemap: ${new URL("sitemap.xml", siteBase).href}\n`,
+  );
+
   console.log("Static website built in dist/ (release " + metadata.tag + ", source " + (metadata.source_sha || "local") + ")");
   return metadata;
 }

@@ -44,7 +44,7 @@ for (const mode of ["split", "main-apk-only", "rn-draft", "rn-bad-source", "rn-c
     };
     const runner = `globalThis.fetch = async input => { const data = ${JSON.stringify(responses)}[String(input)]; return {ok: !!data, status: data ? 200 : 404, json: async () => data}; }; const {buildSite} = await import('./scripts/build.mjs'); await buildSite();`;
     await writeFile(path.join(dir, "fixture.mjs"), runner);
-    const env = { ...process.env, CLARORA_FETCH_RELEASE: "1" };
+    const env = { ...process.env, CLARORA_FETCH_RELEASE: "1", CLARORA_SKIP_MIRRORS: "1" };
     delete env.CLARORA_RELEASE_METADATA;
     if (mode === "metadata-file") {
       const metadata = { version: "0.2.2", tag: mainTag, source_sha: mainSource, platforms: {

@@ -5,6 +5,10 @@ on:
     branches: [master, main]
   pull_request:
     branches: [master, main]
+  schedule:
+    - cron: "0 4 * * *"
+  repository_dispatch:
+    types: [clarora-release]
   workflow_dispatch:
 
 permissions:

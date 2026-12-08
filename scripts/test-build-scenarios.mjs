@@ -51,7 +51,7 @@ async function buildWithMetadataFile(dir, platforms, env = {}) {
   return spawnSync(process.execPath, ["scripts/build.mjs"], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, CLARORA_CF_ANALYTICS_TOKEN: "", CLARORA_UMAMI_WEBSITE_ID: "", CLARORA_UMAMI_SCRIPT_URL: "", ...env, CLARORA_RELEASE_METADATA: file },
+    env: { ...process.env, CLARORA_SKIP_MIRRORS: "1", CLARORA_CF_ANALYTICS_TOKEN: "", CLARORA_UMAMI_WEBSITE_ID: "", CLARORA_UMAMI_SCRIPT_URL: "", ...env, CLARORA_RELEASE_METADATA: file },
   });
 }
 
@@ -180,11 +180,58 @@ async function main() {
       else {
         const cn = distIndex(dir);
         const es = await readFile(path.join(dir, "dist", "index.es.html"), "utf8");
+        const robots = await readFile(path.join(dir, "dist", "robots.txt"), "utf8");
+        const sitemap = await readFile(path.join(dir, "dist", "sitemap.xml"), "utf8");
         if (valid.every(({ url }) => cn.split(url).length === 2 && !es.includes(url))
           && invalid.every(url => !cn.includes(url)) && cn.includes("SHA-256")
+          && robots.includes("Sitemap:") && sitemap.includes("<urlset") && sitemap.includes("guide.es.html")
           && result.stderr.includes("备用文件与发行资产不一致") && !result.stderr.includes("unexpected fetch")) {
-          pass("仅在中文构建显示同版本、同大小、同摘要的 DMG、安装器及 APK");
+          pass("仅在中文构建显示同版本、同大小、同摘要的 DMG、安装器及 APK（含 robots/sitemap）");
         } else fail("备用包未按版本、协议、摘要或语言筛选", result.stderr);
+      }
+      // Verify prefix template mirror expansion matches all released desktop & mobile assets.
+      await writeFile(path.join(dir, "download-mirrors.json"), JSON.stringify([{ prefix: "https://prefix.example.test/" }]));
+      const winUrl = metadata.platforms.windows.url;
+      const prefixExpected = [
+        `https://prefix.example.test/${mac.url}`,
+        `https://prefix.example.test/${installer}`,
+        `https://prefix.example.test/${winUrl}`,
+        `https://prefix.example.test/${android.url}`,
+      ];
+      const prefixFixture = `
+        import { createHash } from "node:crypto";
+        const artifact = "prefix package bytes";
+        const tags = ${JSON.stringify({
+          [metadata.tag]: [mac.url, installer, winUrl],
+          [metadata.mobile_release.tag]: [android.url],
+        })};
+        const expected = ${JSON.stringify(prefixExpected)};
+        globalThis.fetch = async (url) => {
+          const href = String(url);
+          if (href.startsWith("https://api.github.com/repos/a49a/clarora/releases/tags/")) {
+            const tag = href.split("/").at(-1);
+            return Response.json({ tag_name: tag, assets: tags[tag].map(official => ({
+              browser_download_url: official,
+              size: Buffer.byteLength(artifact),
+              digest: "sha256:" + createHash("sha256").update(artifact).digest("hex"),
+            })) });
+          }
+          if (expected.includes(href)) return new Response(artifact);
+          throw new Error("unexpected fetch " + href);
+        };
+        delete process.env.CI;
+        delete process.env.CLARORA_FETCH_RELEASE;
+        delete process.env.CLARORA_RELEASE_METADATA;
+        delete process.env.CLARORA_SKIP_MIRRORS;
+        const { buildSite } = await import("./scripts/build.mjs");
+        await buildSite();
+      `;
+      const prefixRun = spawnSync(process.execPath, ["--input-type=module", "-e", prefixFixture], { cwd: dir, encoding: "utf8" });
+      if (prefixRun.status !== 0) fail("前缀镜像构建", prefixRun.stderr);
+      else {
+        const cn = distIndex(dir);
+        if (prefixExpected.every(url => cn.includes(url))) pass("前缀模板镜像自动展开 4 个平台资产并校验 SHA-256");
+        else fail("前缀模板镜像未全部渲染", prefixRun.stderr);
       }
     } finally { await rm(dir, { recursive: true, force: true }); }
   }

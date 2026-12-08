@@ -16,12 +16,14 @@ const types = {
   ".mp3": "audio/mpeg",
   ".vtt": "text/vtt; charset=utf-8",
   ".srt": "text/plain; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 const allowed = new Set([
   "/index.html", "/index.es.html", "/guide.html", "/guide.es.html",
   "/site.js", "/site.es.js", "/guide.js", "/guide.es.js", "/styles.css", "/guide.css",
-  "/config.js", "/release-metadata.json", "/clarora-logo.svg", "/favicon.svg", "/favicon.png",
-  "/apple-touch-icon.png",
+  "/config.js", "/release-metadata.json", "/robots.txt", "/sitemap.xml",
+  "/clarora-logo.svg", "/favicon.svg", "/favicon.png", "/apple-touch-icon.png",
 ]);
 
 export function staticSiteServer({ prefix = "" } = {}) {
@@ -48,6 +50,7 @@ export function staticSiteServer({ prefix = "" } = {}) {
 
 // Preview serves the same generated files as GitHub Pages.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  process.env.CLARORA_SKIP_MIRRORS ??= "1";
   const { buildSite } = await import("./build.mjs");
   await buildSite();
   const server = staticSiteServer();

@@ -1,26 +1,5 @@
 [
   {
-    "platform": "macos",
-    "tag": "v0.4.0",
-    "asset": "Clarora-macos-arm64.dmg",
-    "url": "https://gh-proxy.org/https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-macos-arm64.dmg"
-  },
-  {
-    "platform": "windows",
-    "tag": "v0.4.0",
-    "asset": "Clarora-windows-x64-setup-unsigned.exe",
-    "url": "https://gh-proxy.org/https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-windows-x64-setup-unsigned.exe"
-  },
-  {
-    "platform": "windows",
-    "tag": "v0.4.0",
-    "asset": "Clarora-windows-x64.zip",
-    "url": "https://gh-proxy.org/https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-windows-x64.zip"
-  },
-  {
-    "platform": "android",
-    "tag": "v0.2.1",
-    "asset": "Clarora-android.apk",
-    "url": "https://gh-proxy.org/https://github.com/a49a/clarora/releases/download/v0.2.1/Clarora-android.apk"
+    "prefix": "https://gh-proxy.org/"
   }
 ]
