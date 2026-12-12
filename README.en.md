@@ -1,6 +1,6 @@
 # Clarora Website
 
-The Chinese and Spanish project website for the Clarora client. Static HTML, CSS, and JavaScript with optional Umami analytics.
+The Chinese and Spanish project website for **Clarora** — the free, open-source, local-first intensive listening & immersion studio (an offline-first alternative to LingQ & Language Reactor with Anki-style SM-2 flashcards and zero subscriptions). Static HTML, CSS, and JavaScript with optional Umami analytics.
 
 ## Local Preview
 
