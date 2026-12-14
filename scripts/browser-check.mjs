@@ -32,9 +32,17 @@ const downloads = [];
 const handbookChecks = [];
 const journeys = [];
 let blockedExternalRequests = 0;
-const downloadTargets = new Set(Object.values(metadata.platforms)
-  .filter(platform => platform.status === "released")
-  .flatMap(platform => [platform.url, platform.installer_url]).filter(Boolean)
+const preferredUrl = (platformName, officialUrl, spanish = false) => {
+  if (spanish || !officialUrl) return officialUrl;
+  const asset = officialUrl.split("/").at(-1);
+  return metadata.mirrors?.[platformName]?.find(item => item.asset === asset)?.url ?? officialUrl;
+};
+const downloadTargets = new Set([
+  ...Object.values(metadata.platforms)
+    .filter(platform => platform.status === "released")
+    .flatMap(platform => [platform.url, platform.installer_url]),
+  ...Object.values(metadata.mirrors ?? {}).flat().map(item => item.url),
+].filter(Boolean)
   .map(value => {
     const url = new URL(value);
     url.hash = "";
@@ -91,21 +99,35 @@ try {
   const installer = page.locator("[data-windows-installer]");
   const installerUrl = metadata.platforms.windows.installer_url;
   if (installerUrl) {
+    const expectedInstaller = preferredUrl("windows", installerUrl, false);
     const [popup] = await Promise.all([page.waitForEvent("popup"), installer.click()]);
     await popup.waitForLoadState();
-    if (popup.url() !== installerUrl) fail("Windows 安装器入口未指向正确发行文件");
+    if (popup.url() !== expectedInstaller) fail("Windows 安装器入口未指向正确发行文件");
     await popup.close();
+    if (expectedInstaller !== installerUrl) {
+      const officialInstaller = page.locator("[data-windows-installer-official]");
+      if (!(await officialInstaller.isVisible()) || (await officialInstaller.getAttribute("href")) !== installerUrl) {
+        fail("Windows 安装器未外露 GitHub 官方链接");
+      }
+    }
   } else if (await installer.count()) {
     fail("发行缺少 Windows 安装器时仍显示下载入口");
   }
   for (const [name, p] of Object.entries(metadata.platforms)) {
     const link = page.locator(`a[data-download="${name}"]`);
     if (p.status === "released") {
-      const expected = p.url ?? `https://github.com/a49a/clarora/releases/download/v${metadata.version}/${p.asset_name}`;
+      const official = p.url ?? `https://github.com/a49a/clarora/releases/download/v${metadata.version}/${p.asset_name}`;
+      const expected = preferredUrl(name, official, false);
       const href = await link.getAttribute("href");
       if (href !== expected) fail(`${name} 下载链接与元数据不一致:${href}`);
       else pass(`${name} 下载链接指向 ${expected.slice(0, 48)}…`);
       if ((await link.getAttribute("target")) !== "_blank") fail(`${name} 下载链接应在新标签页打开`);
+      if (expected !== official) {
+        const officialLink = page.locator(`a[data-download-official="${name}"]`);
+        if (!(await officialLink.isVisible()) || (await officialLink.getAttribute("href")) !== official) {
+          fail(`${name} 未外露 GitHub 官方链接`);
+        }
+      }
       const badge = await page.locator(`[data-status="${name}"]`).innerText();
       if (!badge.includes(p.version) || (p.family === "rn") !== badge.includes("RN") || badge.includes("GPUI")) fail(`${name} 版本或客户端标记不一致:${badge}`);
       const [popup] = await Promise.all([page.waitForEvent("popup"), link.click()]);
@@ -241,7 +263,7 @@ try {
         if (await primary.evaluate(link => getComputedStyle(link).color) !== "rgb(255, 255, 255)") {
           fail(`${lang} ${name} 主下载按钮未使用白色文字`);
         }
-        const url = platform.installer_url ?? platform.url;
+        const url = preferredUrl(name, platform.installer_url ?? platform.url, es);
         const [popup] = await Promise.all([trip.waitForEvent("popup"), primary.click()]);
         await popup.waitForLoadState();
         if (popup.url() !== url) fail(`${lang} ${name} 主下载链接错误`);

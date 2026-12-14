@@ -268,12 +268,18 @@ function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
     return { badge, actions: `${notice}<a class="text-link" data-download="${name}" href="${help}">${copy.unavailable[name]}</a>` };
   }
 
-  const link = (url, label, kind, { secondary = false, installer = false } = {}) => {
+  const link = (url, label, kind, { secondary = false, installer = false, mirror = false } = {}) => {
     const event = trackDownloads ? ` data-umami-event="download-${kind}"` : "";
     const attribute = installer ? "data-windows-installer" : `data-download="${name}"`;
+    const source = mirror ? ' data-download-source="mirror"' : "";
     const classes = secondary ? "text-link download-extra" : "button primary platform-download";
-    return `<a class="${classes}" ${attribute} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${event}>${label}</a>`;
+    return `<a class="${classes}" ${attribute}${source} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${event}>${label}</a>`;
   };
+  const findMirror = officialUrl => (
+    lang === "zh" && officialUrl
+      ? mirrors.find(item => item.asset === officialUrl.split("/").at(-1))
+      : undefined
+  );
 
   const zip = name === "windows" && platform.asset_name?.endsWith(".zip");
   const installer = zip && platform.installer_url;
@@ -281,21 +287,57 @@ function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
   const label = name === "ios"
     ? (platform.channel === "testflight" ? copy.testflight : copy.appStore)
     : (installerOnly ? copy.installer : zip ? copy.zip : copy[name]);
+  const primaryOfficial = installer || platform.url;
+  const primaryMirror = findMirror(primaryOfficial);
+  const primaryUrl = primaryMirror?.url ?? primaryOfficial;
+  const primaryLabel = primaryMirror
+    ? `${installer ? copy.installer : label}（大陆加速）`
+    : (installer ? copy.installer : label);
   const primary = installer
-    ? link(installer, copy.installer, "windows-installer", { installer: true })
-    : link(platform.url, label, installerOnly ? "windows-installer" : name);
-  const additional = installer ? link(platform.url, copy.zip, name, { secondary: true }) : "";
+    ? link(primaryUrl, primaryLabel, "windows-installer", { installer: true, mirror: Boolean(primaryMirror) })
+    : link(primaryUrl, primaryLabel, installerOnly ? "windows-installer" : name, { mirror: Boolean(primaryMirror) });
+  const zipMirror = installer ? findMirror(platform.url) : undefined;
+  const additional = installer
+    ? link(zipMirror?.url ?? platform.url, zipMirror ? `${copy.zip}（大陆加速）` : copy.zip, name, { secondary: true, mirror: Boolean(zipMirror) })
+    : "";
+  const officialLink = (url, text, attribute) =>
+    `<a class="text-link download-official" ${attribute} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  let officialLinks = "";
+  if (lang === "zh") {
+    if (installer && primaryMirror && zipMirror) {
+      officialLinks = `<p class="download-official-row">GitHub 官方：${officialLink(installer, "安装器", "data-windows-installer-official")} · ${officialLink(platform.url, "便携 ZIP", `data-download-official="${name}"`)}</p>`;
+    } else if (installer && primaryMirror) {
+      officialLinks = officialLink(installer, "GitHub 官方下载（安装器）", "data-windows-installer-official");
+    } else if (installer && zipMirror) {
+      officialLinks = officialLink(platform.url, "GitHub 官方下载（便携 ZIP）", `data-download-official="${name}"`);
+    } else if (primaryMirror) {
+      officialLinks = officialLink(primaryOfficial, "GitHub 官方下载", `data-download-official="${name}"`);
+    }
+  }
   const note = installer ? copy.installNote.windows : (zip ? copy.installNote.zip : copy.installNote[name]);
   const instructions = note ? `<p class="download-option-note">${note}</p>` : "";
   const helpLink = `<a class="text-link download-help" href="${help}">${copy.install[name]}</a>`;
-  const backup = lang === "zh" && mirrors.length
-    ? `<details class="download-mirror"><summary>下载慢？备用下载</summary>${mirrors.map(({ tag, asset, url, size, digest }) => {
+  const checksumGroups = [];
+  if (lang === "zh" && mirrors.length) {
+    const byAsset = new Map();
+    for (const entry of mirrors) {
+      const group = byAsset.get(entry.asset) ?? { ...entry, extras: [] };
+      if (byAsset.has(entry.asset)) group.extras.push(entry.url);
+      else byAsset.set(entry.asset, group);
+    }
+    checksumGroups.push(...byAsset.values());
+  }
+  const checksums = checksumGroups.length
+    ? `<details class="download-mirror"><summary>校验信息（SHA-256）</summary>${checksumGroups.map(({ tag, asset, size, digest, extras }) => {
         const kind = { dmg: "macOS 磁盘映像", exe: "Windows 安装器", zip: "Windows 便携版", apk: "Android 安装包" }[asset.split(".").at(-1)];
-        return `<div><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${kind} · ${escapeHtml(tag)}</a>
-          <p>${escapeHtml(asset)} · ${(size / 1048576).toFixed(1)} MiB</p><p>SHA-256 <code>${digest}</code></p></div>`;
+        const extraLinks = extras.map((url, idx) =>
+          `<p><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">备用加速线路 ${idx + 1}</a></p>`
+        ).join("");
+        return `<div><p><strong>${kind} · ${escapeHtml(tag)}</strong></p>
+          <p>${escapeHtml(asset)} · ${(size / 1048576).toFixed(1)} MiB</p><p>SHA-256 <code>${digest}</code></p>${extraLinks}</div>`;
       }).join("")}</details>`
     : "";
-  return { badge, actions: [primary, instructions, additional, helpLink, backup].filter(Boolean).join("\n              ") };
+  return { badge, actions: [primary, instructions, additional, officialLinks, helpLink, checksums].filter(Boolean).join("\n              ") };
 }
 
 function analyticsConfig() {
@@ -431,7 +473,8 @@ export async function buildSite() {
 
   // dist/release-metadata.json:构建实际使用的解析结果,postbuild 的 --dist
   // 校验以这份为准,避免"构建用新版本、检查读本地旧元数据"的错位。
-  await writeFile(new URL("release-metadata.json", out), JSON.stringify(metadata, null, 2) + "\n");
+  const distMeta = mirrors.size ? { ...metadata, mirrors: Object.fromEntries(mirrors) } : metadata;
+  await writeFile(new URL("release-metadata.json", out), JSON.stringify(distMeta, null, 2) + "\n");
 
   const sitemapUrls = ["", "index.es.html", "guide.html", "guide.es.html"]
     .map(p => `  <url><loc>${escapeHtml(new URL(p, siteBase).href)}</loc></url>`)

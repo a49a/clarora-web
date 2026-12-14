@@ -86,4 +86,4 @@ Client releases do not automatically trigger this repository's Pages; trigger th
 
 ## Alternative downloads
 
-Add an entry to `download-mirrors.json` with `platform` (`macos`, `windows` or `android`), `tag`, `asset` and `url`. Use a project-managed, public HTTPS URL that directly serves the versioned file. Builds compare the mirror's size and SHA-256 with the official GitHub release asset. The Chinese download cards hide missing, outdated or invalid mirrors and retain the primary GitHub links. Update the list when the release changes.
+Add an entry to `download-mirrors.json` using either a `prefix` template or explicit `platform` (`macos`, `windows` or `android`), `tag`, `asset` and `url` fields. Builds compare each mirror's size and SHA-256 with the official GitHub release asset. When verified, Chinese download cards promote the Mainland China accelerated link to the primary button, keep the official GitHub link directly visible underneath, and fold size + SHA-256 details under a checksum toggle; missing, outdated or invalid mirrors automatically fall back to GitHub. Spanish cards always link directly to GitHub.

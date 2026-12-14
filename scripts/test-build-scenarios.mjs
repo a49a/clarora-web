@@ -178,16 +178,26 @@ async function main() {
       const result = spawnSync(process.execPath, ["--input-type=module", "-e", fixture], { cwd: dir, encoding: "utf8" });
       if (result.status !== 0) fail("备用下载构建", result.stderr);
       else {
+        const check = checkDist(dir);
         const cn = distIndex(dir);
         const es = await readFile(path.join(dir, "dist", "index.es.html"), "utf8");
         const robots = await readFile(path.join(dir, "dist", "robots.txt"), "utf8");
         const sitemap = await readFile(path.join(dir, "dist", "sitemap.xml"), "utf8");
-        if (valid.every(({ url }) => cn.split(url).length === 2 && !es.includes(url))
+        const promotedPrimary = cn.includes(`data-download="macos" data-download-source="mirror" href="${valid[0].url}"`)
+          && cn.includes(`data-download-official="macos" href="${mac.url}"`)
+          && cn.includes(`data-windows-installer data-download-source="mirror" href="${valid[1].url}"`)
+          && cn.includes(`data-windows-installer-official href="${installer}"`)
+          && cn.includes(`data-download="android" data-download-source="mirror" href="${valid[2].url}"`)
+          && cn.includes(`data-download-official="android" href="${android.url}"`)
+          && cn.includes("（大陆加速）") && cn.includes("<summary>校验信息（SHA-256）</summary>");
+        if (check.status === 0 && promotedPrimary
+          && valid.every(({ url }) => cn.split(url).length === 2 && !es.includes(url))
+          && !es.includes("data-download-official")
           && invalid.every(url => !cn.includes(url)) && cn.includes("SHA-256")
           && robots.includes("Sitemap:") && sitemap.includes("<urlset") && sitemap.includes("guide.es.html")
           && result.stderr.includes("备用文件与发行资产不一致") && !result.stderr.includes("unexpected fetch")) {
-          pass("仅在中文构建显示同版本、同大小、同摘要的 DMG、安装器及 APK（含 robots/sitemap）");
-        } else fail("备用包未按版本、协议、摘要或语言筛选", result.stderr);
+          pass("中文主按钮优先大陆加速、外露 GitHub 官方链接、折叠 SHA-256，西语保持官方直链");
+        } else fail("大陆加速主链/官方外露/校验折叠未按预期渲染", result.stderr + check.stderr);
       }
       // Verify prefix template mirror expansion matches all released desktop & mobile assets.
       await writeFile(path.join(dir, "download-mirrors.json"), JSON.stringify([{ prefix: "https://prefix.example.test/" }]));
@@ -229,9 +239,14 @@ async function main() {
       const prefixRun = spawnSync(process.execPath, ["--input-type=module", "-e", prefixFixture], { cwd: dir, encoding: "utf8" });
       if (prefixRun.status !== 0) fail("前缀镜像构建", prefixRun.stderr);
       else {
+        const check = checkDist(dir);
         const cn = distIndex(dir);
-        if (prefixExpected.every(url => cn.includes(url))) pass("前缀模板镜像自动展开 4 个平台资产并校验 SHA-256");
-        else fail("前缀模板镜像未全部渲染", prefixRun.stderr);
+        const windowsOfficialRow = cn.includes('class="download-official-row"')
+          && cn.includes(`data-windows-installer-official href="${installer}"`)
+          && cn.includes(`data-download-official="windows" href="${winUrl}"`);
+        if (check.status === 0 && windowsOfficialRow && prefixExpected.every(url => cn.includes(url))) {
+          pass("前缀模板镜像自动展开 4 个平台资产为主链、保留官方直链并校验 SHA-256");
+        } else fail("前缀模板镜像未全部渲染", prefixRun.stderr + check.stderr);
       }
     } finally { await rm(dir, { recursive: true, force: true }); }
   }

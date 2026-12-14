@@ -134,6 +134,11 @@ if (checkDist && fs.existsSync(distIndex)) {
   }
 
   const escapeUrl = url => url?.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const preferredUrl = (platformName, officialUrl, spanish) => {
+    if (spanish || !officialUrl) return officialUrl;
+    const asset = officialUrl.split("/").at(-1);
+    return distMeta.mirrors?.[platformName]?.find(item => item.asset === asset)?.url ?? officialUrl;
+  };
   for (const [name, p] of Object.entries(distMeta.platforms)) {
     if (p.family !== (name === "android" || name === "ios" ? "rn" : "main")) fail(`${name} family 与客户端类型不一致`);
     if (!/^\d+\.\d+\.\d+$/.test(p.version ?? "") || ![`v${p.version}`, `rn-v${p.version}`].includes(p.tag)
@@ -153,12 +158,17 @@ if (checkDist && fs.existsSync(distIndex)) {
         ? (spanish ? "Canal abierto" : "渠道已开放")
         : (spanish ? "Disponible" : "可下载");
       const installHref = `${guidePath}#install-${name}`;
-      const href = card.match(new RegExp(`data-download="${name}" href="([^"]+)"`))?.[1];
+      const href = card.match(new RegExp(`data-download="${name}"(?: data-download-source="mirror")? href="([^"]+)"`))?.[1];
       if (p.status === "released") {
         const version = `${p.version}${p.family === "rn" ? " RN" : ""}`;
-        if (!card.includes(`${version} ${availability}`) || href !== escapeUrl(p.url)
+        const expectedHref = preferredUrl(name, p.url, spanish);
+        const mirrored = !spanish && expectedHref !== p.url;
+        if (!card.includes(`${version} ${availability}`) || href !== escapeUrl(expectedHref)
           || !card.includes(`href="${installHref}"`) || (card.match(/class="button primary platform-download"/g) ?? []).length !== 1) {
           fail(`${file} 的 ${name} 下载动作、版本或安装帮助与发行状态不符`);
+        }
+        if (mirrored && (!card.includes(`data-download-official="${name}" href="${escapeUrl(p.url)}"`) || !card.includes("校验信息（SHA-256）"))) {
+          fail(`${file} 的 ${name} 启用大陆加速时缺少外露 GitHub 官方链接或折叠校验信息`);
         }
       } else if (href !== installHref || /data-umami-event|target="_blank"|platform-download/.test(card)) {
         fail(`${file} 的 ${name} 待发布卡片必须指向自己的安装说明`);
@@ -166,8 +176,13 @@ if (checkDist && fs.existsSync(distIndex)) {
     }
     const windows = distMeta.platforms.windows;
     const expectedInstaller = windows.asset_name?.endsWith(".zip") ? windows.installer_url : undefined;
-    const renderedInstaller = page.match(/data-windows-installer href="([^"]+)"/)?.[1];
-    if (renderedInstaller !== escapeUrl(expectedInstaller)) fail(`${file} 的 Windows 安装器与构建元数据不一致`);
+    const expectedInstallerHref = preferredUrl("windows", expectedInstaller, spanish);
+    const renderedInstaller = page.match(/data-windows-installer(?: data-download-source="mirror")? href="([^"]+)"/)?.[1];
+    if (renderedInstaller !== escapeUrl(expectedInstallerHref)) fail(`${file} 的 Windows 安装器与构建元数据不一致`);
+    if (!spanish && expectedInstaller && expectedInstallerHref !== expectedInstaller
+      && !page.includes(`data-windows-installer-official href="${escapeUrl(expectedInstaller)}"`)) {
+      fail(`${file} 的 Windows 安装器启用大陆加速时缺少外露 GitHub 官方链接`);
+    }
   }
   pass("dist 渲染校验通过(令牌已全部填充,与构建元数据一致)");
 } else if (!checkDist) {

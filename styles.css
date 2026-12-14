@@ -942,6 +942,12 @@ details p {
   .developer-guide .code-box { align-items: flex-start; flex-direction: column; }
 }
 
+.download-official-row {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .download-mirror {
   margin-top: 4px;
   font-size: 0.875rem;
