@@ -1,6 +1,7 @@
 import { mkdir, copyFile, cp, rm, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { verifiedMirrors } from "./download-mirrors.mjs";
+import { githubHeaders } from "./github-api.mjs";
 
 const siteBase = new URL("https://clarora.frostfall.cc/");
 const root = new URL("../", import.meta.url);
@@ -83,15 +84,25 @@ function mergeRemote(local, remote) {
 async function fetchMobileMetadata(local) {
   const reference = mobileIdentity(local.mobile_release);
   const unavailable = { ...reference, platforms: {} };
-  const headers = { "User-Agent": "clarora-web-build" };
+  const strict = Boolean(process.env.CI);
   try {
-    const response = await fetch(`https://api.github.com/repos/a49a/clarora/releases/tags/${reference.tag}`, { headers, signal: AbortSignal.timeout(10_000) });
-    if (!response.ok) return unavailable;
+    const response = await fetch(`https://api.github.com/repos/a49a/clarora/releases/tags/${reference.tag}`, { headers: githubHeaders(), signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) {
+      if (response.status === 404) {
+        if (strict) throw new ReleaseMetadataError(`RN 发布 ${reference.tag} 不存在 (GitHub API 404)`);
+        console.warn(`RN 发布 ${reference.tag} 不存在 (GitHub API 404)，移动平台按待发布渲染`);
+        return unavailable;
+      }
+      throw new Error("RN 发布读取失败: GitHub API " + response.status);
+    }
     const release = await response.json();
-    if (release.draft || release.prerelease) return unavailable;
+    if (release.draft || release.prerelease) {
+      console.warn(`RN 发布 ${reference.tag} 为${release.draft ? "草稿" : "预发布"}，移动平台按待发布渲染`);
+      return unavailable;
+    }
     if (release.tag_name !== reference.tag) throw new ReleaseMetadataError("RN 发布 tag 与指定来源不匹配");
-    const commitResponse = await fetch(`https://api.github.com/repos/a49a/clarora/commits/${reference.tag}`, { headers, signal: AbortSignal.timeout(10_000) });
-    if (!commitResponse.ok) return unavailable;
+    const commitResponse = await fetch(`https://api.github.com/repos/a49a/clarora/commits/${reference.tag}`, { headers: githubHeaders(), signal: AbortSignal.timeout(10_000) });
+    if (!commitResponse.ok) throw new Error("按 tag 解析 RN 提交失败: GitHub API " + commitResponse.status);
     const commit = await commitResponse.json();
     if (commit.sha !== reference.source_sha) throw new ReleaseMetadataError("RN 发布来源 SHA 与指定版本不匹配");
     const assetsBase = `${local.repository}/releases/download/${reference.tag}`;
@@ -108,24 +119,30 @@ async function fetchMobileMetadata(local) {
       const url = `${assetsBase}/release-metadata.json`;
       if (metadata.browser_download_url !== url) throw new ReleaseMetadataError("RN 发布元数据资产 URL 不匹配");
       const result = await fetch(url, { signal: AbortSignal.timeout(10_000) });
-      if (!result.ok) return { ...reference, platforms };
+      if (!result.ok) throw new Error("RN 发布元数据读取失败: HTTP " + result.status);
       const declared = await result.json();
       if (declared.tag !== reference.tag || declared.version !== reference.version || declared.source_sha !== reference.source_sha) {
         throw new ReleaseMetadataError("RN 发布元数据版本或来源不匹配");
       }
       if (declared.platforms?.ios?.status === "released" && iosChannel(declared.platforms.ios)) platforms.ios = declared.platforms.ios;
     }
+    if (local.platforms.android?.status === "released" && !platforms.android) {
+      console.warn(`RN 发布 ${reference.tag} 未包含 Android 发行资产 ${apkName}，Android 按待发布渲染`);
+    }
     return { ...reference, platforms };
   } catch (error) {
     if (error instanceof ReleaseMetadataError) throw error;
-    console.warn("RN 发布读取失败，移动平台按待发布渲染: " + error.message);
-    return unavailable;
+    // In CI a failed mobile metadata lookup must not silently hide a released
+    // Android build behind a planned card. Locally, let loadMetadata fall back
+    // to the local release-metadata.json snapshot as before.
+    if (strict) throw new ReleaseMetadataError("RN 发布读取失败: " + error.message);
+    throw new Error("RN 发布读取失败: " + error.message);
   }
 }
 
 async function fetchLatestMetadata(local) {
   const res = await fetch("https://api.github.com/repos/a49a/clarora/releases/latest", {
-    headers: { "User-Agent": "clarora-web-build" },
+    headers: githubHeaders(),
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error("GitHub API " + res.status);
@@ -142,7 +159,7 @@ async function fetchLatestMetadata(local) {
   // target_commitish 返回分支名不能当 SHA;改用 commits API 按 tag 解析真实提交,
   // 与新版本同步更新 source_sha,避免"新版本配旧来源"的溯源失真。
   const shaRes = await fetch("https://api.github.com/repos/a49a/clarora/commits/" + release.tag_name, {
-    headers: { "User-Agent": "clarora-web-build" },
+    headers: githubHeaders(),
     signal: AbortSignal.timeout(10_000),
   });
   if (!shaRes.ok) throw new Error("按 tag 解析提交失败: GitHub API " + shaRes.status);
@@ -230,7 +247,7 @@ const downloadCopy = {
     appStore: "前往 App Store",
     install: { macos: "macOS 安装说明", windows: "Windows 安装说明", android: "Android 安装说明", ios: "查看 iOS 分发说明" },
     unavailable: { macos: "查看 macOS 安装说明", windows: "查看 Windows 安装说明", android: "查看 Android 安装说明", ios: "查看 iOS 分发说明" },
-    installNote: { macos: "打开 DMG，拖入「应用程序」。", windows: "运行安装器，按提示安装。", zip: "完整解压 ZIP 后打开 Clarora。" },
+    installNote: { macos: "打开 DMG，拖入「应用程序」。", windows: "运行安装器，按提示安装。安装包未签名，可能触发 Windows SmartScreen 提示，请核对来源与 SHA-256 后选择「仍要运行」。", zip: "完整解压 ZIP 后打开 Clarora。" },
     analytics: "本站使用 Umami 统计页面访问和下载入口点击。",
     analyticsCloudflare: "本站使用 Cloudflare Web Analytics 统计页面访问（无 Cookie）。",
   },
@@ -248,7 +265,7 @@ const downloadCopy = {
     appStore: "Ir a App Store",
     install: { macos: "Instalación en macOS", windows: "Instalación en Windows", android: "Instalación en Android", ios: "Ver distribución de iOS" },
     unavailable: { macos: "Ver instalación en macOS", windows: "Ver instalación en Windows", android: "Ver instalación en Android", ios: "Ver distribución de iOS" },
-    installNote: { macos: "Abre el DMG y arrastra Clarora a Aplicaciones.", windows: "Ejecuta el instalador y sigue las instrucciones.", zip: "Descomprime el ZIP por completo y abre Clarora." },
+    installNote: { macos: "Abre el DMG y arrastra Clarora a Aplicaciones.", windows: "Ejecuta el instalador y sigue las instrucciones. El instalador no está firmado y puede mostrar un aviso de SmartScreen; verifica el origen y la suma SHA-256 antes de elegir «Ejecutar de todas formas».", zip: "Descomprime el ZIP por completo y abre Clarora." },
     analytics: "Este sitio usa Umami para contar visitas y clics en las descargas.",
     analyticsCloudflare: "Este sitio usa Cloudflare Web Analytics para contar visitas (sin cookies).",
   },
@@ -291,14 +308,14 @@ function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
   const primaryMirror = findMirror(primaryOfficial);
   const primaryUrl = primaryMirror?.url ?? primaryOfficial;
   const primaryLabel = primaryMirror
-    ? `${installer ? copy.installer : label}（大陆加速）`
+    ? `${installer ? copy.installer : label}（第三方大陆加速镜像）`
     : (installer ? copy.installer : label);
   const primary = installer
     ? link(primaryUrl, primaryLabel, "windows-installer", { installer: true, mirror: Boolean(primaryMirror) })
     : link(primaryUrl, primaryLabel, installerOnly ? "windows-installer" : name, { mirror: Boolean(primaryMirror) });
   const zipMirror = installer ? findMirror(platform.url) : undefined;
   const additional = installer
-    ? link(zipMirror?.url ?? platform.url, zipMirror ? `${copy.zip}（大陆加速）` : copy.zip, name, { secondary: true, mirror: Boolean(zipMirror) })
+    ? link(zipMirror?.url ?? platform.url, zipMirror ? `${copy.zip}（第三方大陆加速镜像）` : copy.zip, name, { secondary: true, mirror: Boolean(zipMirror) })
     : "";
   const officialLink = (url, text, attribute) =>
     `<a class="text-link download-official" ${attribute} href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
@@ -328,14 +345,14 @@ function renderDownload(name, platform, lang, trackDownloads, mirrors = []) {
     checksumGroups.push(...byAsset.values());
   }
   const checksums = checksumGroups.length
-    ? `<details class="download-mirror"><summary>校验信息（SHA-256）</summary>${checksumGroups.map(({ tag, asset, size, digest, extras }) => {
+    ? `<p class="download-mirror-note">加速按钮指向第三方镜像，并非 GitHub 官方源；请先核对下方 SHA-256 校验值，或改用上方的 GitHub 官方链接。</p><details class="download-mirror" open><summary>校验信息（SHA-256）</summary><div class="download-mirror-list">${checksumGroups.map(({ tag, asset, size, digest, extras }) => {
         const kind = { dmg: "macOS 磁盘映像", exe: "Windows 安装器", zip: "Windows 便携版", apk: "Android 安装包" }[asset.split(".").at(-1)];
         const extraLinks = extras.map((url, idx) =>
-          `<p><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">备用加速线路 ${idx + 1}</a></p>`
+          `<p><a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">备用加速线路 ${idx + 1}（第三方镜像）</a></p>`
         ).join("");
         return `<div><p><strong>${kind} · ${escapeHtml(tag)}</strong></p>
           <p>${escapeHtml(asset)} · ${(size / 1048576).toFixed(1)} MiB</p><p>SHA-256 <code>${digest}</code></p>${extraLinks}</div>`;
-      }).join("")}</details>`
+      }).join("")}</div></details>`
     : "";
   return { badge, actions: [primary, instructions, additional, officialLinks, helpLink, checksums].filter(Boolean).join("\n              ") };
 }
@@ -435,6 +452,19 @@ export async function buildSite() {
     latestUrl: metadata.latest_url, version: metadata.version, downloads}, null, 2) + ";\n";
   await writeFile(new URL("config.js", out), configJs);
 
+  const requirementEs = {
+    "安装器或便携 ZIP": "Instalador o ZIP portátil",
+    "需设备验证": "Requiere verificación en dispositivo",
+  };
+  function requirementsFor(name, lang) {
+    const platform = metadata.platforms[name] ?? {};
+    const parts = String(platform.requirements ?? "").split(",").map(part => part.trim()).filter(Boolean);
+    const translated = parts.map(part => lang === "es" ? (requirementEs[part] ?? part) : part);
+    if (name === "windows" && platform.arch && !translated.some(part => part.toLowerCase() === String(platform.arch).toLowerCase())) {
+      translated.splice(1, 0, String(platform.arch));
+    }
+    return translated.join(" · ");
+  }
   async function renderIndex(source) {
     const lang = source.endsWith(".es.html") ? "es" : "zh";
     let html = await readFile(new URL(source, root), "utf8");
@@ -443,14 +473,29 @@ export async function buildSite() {
       const { badge, actions } = renderDownload(name, platform, lang, analyticsState.hasUmami, mirrors.get(name));
       html = html.replaceAll(`__${prefix}_BADGE__`, () => escapeHtml(badge));
       html = html.replaceAll(`__${prefix}_ACTIONS__`, () => actions);
+      html = html.replaceAll(`__${prefix}_REQUIREMENTS__`, () => escapeHtml(requirementsFor(name, lang)));
     }
-    return html
+    const rendered = html
       .replaceAll("__REPOSITORY__", () => escapeHtml(metadata.repository))
       .replaceAll("__SITE_BASE__", siteBase.href)
       .replaceAll("__SITE_VERSION__", metadata.version)
       .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
       .replace("__UMAMI_SCRIPT__", () => analytics)
       .replace("__UMAMI_NOTICE__", () => analyticsNotice(lang));
+    const plain = value => value
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ").trim();
+    const faqSection = rendered.match(/<section class="faq[\s\S]*?<\/section>/)?.[0] ?? "";
+    const faq = [];
+    const pattern = /<details[^>]*>\s*<summary>([\s\S]*?)<span aria-hidden="true">\+<\/span>\s*<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g;
+    for (const match of faqSection.matchAll(pattern)) {
+      const question = plain(match[1]);
+      const answer = plain(match[2]);
+      if (question && answer) faq.push({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } });
+    }
+    const faqJson = faq.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq }).replace(/</g, "\\u003c")}</script>\n  ` : "";
+    return faqJson ? rendered.replace("</head>", () => `${faqJson}</head>`) : rendered;
   }
   for (const file of ["index.html", "index.es.html"]) {
     await writeFile(new URL(file, out), await renderIndex(file));
@@ -458,14 +503,21 @@ export async function buildSite() {
   for (const file of ["guide.html", "guide.es.html"]) {
     const lang = file.endsWith(".es.html") ? "es" : "zh";
     const mobileTag = metadata.mobile_release?.tag;
+    const mobileVersion = metadata.mobile_release?.version;
     const mobileRelease = mobileTag ? `${metadata.repository}/releases/tag/${mobileTag}` : `${metadata.repository}/releases`;
-    const handbook = (await readFile(new URL(file, root), "utf8"))
+    const source = await readFile(new URL(file, root), "utf8");
+    const topicCount = (source.match(/data-guide-chapter/g) ?? []).length;
+    const handbook = source
       .replaceAll("__SITE_BASE__", siteBase.href)
+      .replaceAll("__REPOSITORY__", () => escapeHtml(metadata.repository))
       .replaceAll("__SITE_VERSION__", escapeHtml(metadata.version))
       .replaceAll("__LATEST_URL__", () => escapeHtml(metadata.latest_url))
       .replaceAll("__MOBILE_RELEASE_URL__", () => escapeHtml(mobileRelease))
+      .replaceAll("__MOBILE_VERSION__", () => escapeHtml(mobileVersion ? `v${mobileVersion}` : "—"))
       .replaceAll("__GUIDE_VERSION__", escapeHtml(guide.version))
       .replaceAll("__GUIDE_REVIEWED__", escapeHtml(guide.reviewed))
+      .replaceAll("__GUIDE_TOPIC_COUNT__", String(topicCount))
+      .replaceAll("__CURRENT_YEAR__", String(new Date().getFullYear()))
       .replace("__UMAMI_SCRIPT__", () => analytics)
       .replace("__UMAMI_NOTICE__", () => analyticsNotice(lang));
     await writeFile(new URL(file, out), handbook);
@@ -476,12 +528,25 @@ export async function buildSite() {
   const distMeta = mirrors.size ? { ...metadata, mirrors: Object.fromEntries(mirrors) } : metadata;
   await writeFile(new URL("release-metadata.json", out), JSON.stringify(distMeta, null, 2) + "\n");
 
-  const sitemapUrls = ["", "index.es.html", "guide.html", "guide.es.html"]
-    .map(p => `  <url><loc>${escapeHtml(new URL(p, siteBase).href)}</loc></url>`)
-    .join("\n");
+  const sitemapPages = [
+    { zh: "", es: "index.es.html" },
+    { zh: "guide.html", es: "guide.es.html" },
+  ];
+  const sitemapUrls = sitemapPages.flatMap(({ zh, es }) =>
+    [zh, es].map(path => {
+      const alternates = [
+        ["zh-CN", zh],
+        ["es", es],
+        ["x-default", zh],
+      ].map(([hreflang, target]) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeHtml(new URL(target, siteBase).href)}" />`
+      ).join("\n");
+      return `  <url>\n    <loc>${escapeHtml(new URL(path, siteBase).href)}</loc>\n    <lastmod>${escapeHtml(guide.reviewed)}</lastmod>\n${alternates}\n  </url>`;
+    })
+  ).join("\n");
   await writeFile(
     new URL("sitemap.xml", out),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls}\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`,
   );
   await writeFile(
     new URL("robots.txt", out),

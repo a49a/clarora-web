@@ -33,6 +33,27 @@ document.querySelector("#demo [role=tablist]").addEventListener("keydown", event
 const year = document.querySelector("#year");
 year.textContent = new Date().getFullYear();
 
+const headerMore = document.querySelector(".header-more");
+if (headerMore) {
+  const summary = headerMore.querySelector("summary");
+  const closeHeaderMore = ({ focusSummary = false } = {}) => {
+    if (!headerMore.open) return;
+    headerMore.open = false;
+    if (focusSummary) summary?.focus();
+  };
+  document.addEventListener("pointerdown", event => {
+    if (!headerMore.contains(event.target)) closeHeaderMore();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeHeaderMore({ focusSummary: true });
+  });
+  headerMore.addEventListener("click", event => {
+    if (event.target.closest("a")) closeHeaderMore();
+  });
+  window.addEventListener("hashchange", () => closeHeaderMore());
+  window.addEventListener("pageshow", () => closeHeaderMore());
+}
+
 const languageSwitch = document.querySelector("[data-language-switch]");
 const alternatePage = languageSwitch?.getAttribute("href");
 

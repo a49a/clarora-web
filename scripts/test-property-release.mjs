@@ -541,6 +541,20 @@ async function validationMatrix() {
   {
     const dir = await makeWorkspace();
     try {
+      const result = checkDist(dir);
+      if (result.status === 0) throw new Error("checker exited zero");
+      if (!(result.stderr + result.stdout).includes("dist/index.html 缺失")) {
+        throw new Error("missing dist/index.html was not reported: " + (result.stderr || result.stdout));
+      }
+      pass("validation: missing dist index fails closed");
+    } catch (error) {
+      fail("validation: missing dist index", error.message);
+    } finally { await rm(dir, { recursive: true, force: true }); }
+  }
+
+  {
+    const dir = await makeWorkspace();
+    try {
       const spec = makeCase("dist-meta", { macos: "fixed", windows: "fixed" });
       const metadataFile = await writeScenarioMetadata(dir, spec);
       const build = runBuild(dir, metadataFile);

@@ -12,7 +12,6 @@ export const SITE_INPUTS = [
   "styles.css",
   "site.js",
   "site.es.js",
-  "config.js",
   "clarora-logo.svg",
   "favicon.svg",
   "favicon.png",

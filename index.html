@@ -14,11 +14,20 @@
       content="开源免费、无订阅。用自己的音视频和文稿逐句精听、盲听复读、闪卡复习与口语写作。"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clarora" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:image" content="__SITE_BASE__media/clarora-share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Clarora 逐句精听，左侧为音频盲听，右侧为视频双语字幕" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clarora — 开源免费的每日英语精听工作室" />
+    <meta
+      name="twitter:description"
+      content="开源免费、无订阅。用自己的音视频和文稿逐句精听、盲听复读、闪卡复习与口语写作。"
+    />
+    <meta name="twitter:image" content="__SITE_BASE__media/clarora-share.jpg" />
     <meta
       property="og:url"
       content="__SITE_BASE__"
@@ -37,9 +46,13 @@
     />
     <link rel="alternate" hreflang="zh-CN" href="__SITE_BASE__" />
     <link rel="alternate" hreflang="es" href="__SITE_BASE__index.es.html" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_BASE__" />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./site.js"></script>
     __UMAMI_SCRIPT__
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Clarora","applicationCategory":"EducationalApplication","operatingSystem":"macOS, Windows, Android, iOS","softwareVersion":"__SITE_VERSION__","description":"Clarora 开源免费的每日英语精听与学习工作室","url":"__SITE_BASE__","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -50,7 +63,7 @@
         <a href="#download">下载</a>
         <details class="header-more">
           <summary>更多</summary>
-          <div><a href="#features">学习功能</a><a href="#faq">常见问题</a></div>
+          <div><a href="#features">学习功能</a><a href="#bring-your-own">自备与能力</a><a href="#faq">常见问题</a></div>
         </details>
       </nav>
       <a class="locale-link" data-language-switch href="./index.es.html" hreflang="es" lang="es">Español</a>
@@ -61,12 +74,12 @@
         <div class="hero-copy">
           <p class="hero-label">开源免费 · 每日英语精听</p>
           <h1 id="hero-title">用自己的素材，<br /><em>逐句精听复读。</em></h1>
-          <p class="hero-description">导入音视频或播客，本地生成双语字幕，先盲听再对照，把听漏的句子一键存成闪卡。</p>
+          <p class="hero-description">导入你自己的音视频或播客，本地生成双语字幕，先盲听再对照，把听漏的句子一键存成闪卡。</p>
           <div class="hero-actions">
             <a class="button primary" href="#download">选择设备下载</a>
             <a class="text-link" href="./guide.html#quick-start">用样例完成第一次精听</a>
           </div>
-          <p class="hero-notes">开源免费 · 无需注册无会员 · 资料默认保存在本机</p>
+          <p class="hero-notes">开源免费 · 无需注册无会员 · 资料由你导入，保存在本机或你的存储</p>
         </div>
 
         <div class="app-window" id="demo" role="group" aria-label="Clarora 客户端演示">
@@ -107,25 +120,25 @@
           <div class="download-grid">
             <article class="download-card" id="download-macos">
               <h3>macOS</h3>
-              <p>macOS 14+ · Apple Silicon</p>
+              <p>__MACOS_REQUIREMENTS__</p>
               <span class="release-status" data-status="macos">__MACOS_BADGE__</span>
               __MACOS_ACTIONS__
             </article>
             <article class="download-card" id="download-windows">
               <h3>Windows</h3>
-              <p>Windows 10 1809+ · x64</p>
+              <p>__WINDOWS_REQUIREMENTS__</p>
               <span class="release-status" data-status="windows">__WINDOWS_BADGE__</span>
               __WINDOWS_ACTIONS__
             </article>
             <article class="download-card" id="download-android">
               <h3>Android</h3>
-              <p>Android 8+ · APK</p>
+              <p>__ANDROID_REQUIREMENTS__</p>
               <span class="release-status" data-status="android">__ANDROID_BADGE__</span>
               __ANDROID_ACTIONS__
             </article>
             <article class="download-card" id="download-ios">
               <h3>iOS</h3>
-              <p>TestFlight 或 App Store</p>
+              <p>__IOS_REQUIREMENTS__</p>
               <span class="release-status" data-status="ios">__IOS_BADGE__</span>
               __IOS_ACTIONS__
             </article>
@@ -196,6 +209,37 @@
         <p class="feature-scope">以上为 macOS、Windows 桌面主版本功能。<a href="./guide.html#install">查看平台与版本说明</a></p>
       </section>
 
+      <section class="ownership section wrap" id="bring-your-own" aria-labelledby="ownership-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WHAT YOU BRING · WHAT CLARORA PROVIDES</p>
+            <h2 id="ownership-title">你自备资料、模型与存储，<br />Clarora 提供客户端与学习流程。</h2>
+          </div>
+          <p>Clarora 不运营内容库、模型代理或官方云存储。下面分清哪些需要你准备，哪些由客户端本身完成。</p>
+        </div>
+        <div class="ownership-grid">
+          <article class="ownership-card ownership-bring">
+            <h3>需要你自备</h3>
+            <ul>
+              <li><strong>学习资料自己上传／导入：</strong>自己的音频、视频、播客、PDF/EPUB/TXT、字幕或词表。桌面端可导入本地文件，或按支持的方式下载单视频；官网只提供少量首次练习样例，不附带课程或版权素材。</li>
+              <li><strong>翻译与 AI 模型自备：</strong>字幕翻译、学习助手、写作/口语批改、图片转文字等需要你配置自己的 OpenAI 兼容 API（Base URL、模型 ID、API Key），或当前版本支持的模型账号授权。Clarora 不提供模型额度、API Key 或代理，费用和条款由你选择的模型服务商决定。</li>
+              <li><strong>云端存储自备：</strong>跨设备备份与同步需要你准备 S3 兼容对象存储（如 Cloudflare R2、MinIO）或阿里云 OSS 的 Bucket、Endpoint、区域与访问密钥。Clarora 不提供官方云空间、账号或后端服务器。</li>
+              <li><strong>其它可选条件：</strong>本地语音模型需在应用内联网下载并占用磁盘空间；在线视频下载依赖来源可用性，部分站点可能需要在浏览器登录后提供本机 Cookie。</li>
+            </ul>
+          </article>
+          <article class="ownership-card ownership-provide">
+            <h3>Clarora 客户端提供</h3>
+            <ul>
+              <li><strong>开源免费客户端：</strong>macOS / Windows 桌面主版本与 Android / iOS 移动客户端；无需 Clarora 账号或会员订阅，个人资料默认保存在本机。</li>
+              <li><strong>本地学习工作流：</strong>音视频逐句精听、盲听、多遍重复、A/B 与片段收藏、字幕导入与导出、句型搜索、SM-2 闪卡与导入、PDF/EPUB/TXT 阅读、口语与写作练习、学习助手、专注计时、统计与学习计划。</li>
+              <li><strong>本地语音与 AI 编排：</strong>提供 Whisper / SenseVoice 本地转写、Kokoro 本地语音合成及模型下载管理（模型权重需联网获取，不随安装包内置）；翻译、问答、OCR 和批改由客户端直接向你配置的服务发请求，不经过 Clarora 服务器。</li>
+              <li><strong>备份与同步客户端：</strong>本机 ZIP 导入导出、附件校验、版本化合并恢复，以及连接你自己对象存储的 S3/R2 增量同步与 OSS 兼容备份。数据保存在本机或你的存储桶；HTTPS 传输不等于端到端加密。</li>
+            </ul>
+          </article>
+        </div>
+        <p class="feature-scope">不确定某项能力在你的版本或平台上是否可用？<a href="./guide.html#bring-your-own">查看手册中的准备清单与平台差异</a></p>
+      </section>
+
       <section class="faq section wrap" id="faq" aria-labelledby="faq-title">
         <div>
           <h2 id="faq-title">资料与常见问题</h2>
@@ -204,11 +248,19 @@
         <div class="faq-items">
           <details open>
             <summary>
-              需要注册或开通会员吗？<span aria-hidden="true">+</span>
+              需要注册、开通会员或自备什么？<span aria-hidden="true">+</span>
             </summary>
             <p>
-              不需要 Clarora 账号，本地学习功能可以直接使用。AI
-              功能需要配置你自己的模型服务，相关费用由所选服务提供方决定。
+              不需要 Clarora 账号或订阅，本地学习功能可以直接使用。你需要自己上传／导入学习资料；字幕翻译与 AI 功能需要配置你自备的模型服务（费用由所选服务提供方决定）；跨设备云备份需要你自备 S3 兼容存储或阿里云 OSS。客户端本身提供的能力见<a href="#bring-your-own">谁提供什么</a>。
+            </p>
+          </details>
+          <details>
+            <summary>
+              Clarora 提供学习资料、翻译模型或云存储吗？<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              不提供。学习资料由你自己导入，翻译与 AI 任务使用你自备的模型服务，跨设备备份使用你自备的对象存储，相关费用和条款由你与服务商约定。Clarora
+              客户端提供本地精听、字幕处理、闪卡、阅读、口语写作工具、AI 请求编排、本地语音模型下载管理及备份同步客户端，不提供课程内容库、模型额度或官方云空间。
             </p>
           </details>
           <details>
@@ -222,7 +274,7 @@
               不同设备之间怎么同步？<span aria-hidden="true">+</span>
             </summary>
             <p>
-              在各设备配置相同的 S3 兼容存储或阿里云 OSS。手动备份可在另一台设备选版本恢复合并。桌面端使用 S3／R2 并启用修订同步后，删除记录会同步到其他设备。<a href="./guide.html#sync-deletions">查看换机与删除说明</a>。
+              在各设备配置相同的、由你自备的 S3 兼容存储或阿里云 OSS（Clarora 不提供官方云空间）。手动备份可在另一台设备选版本恢复合并。桌面端使用 S3／R2 并启用修订同步后，删除记录会同步到其他设备。<a href="./guide.html#sync-deletions">查看换机与删除说明</a>。
             </p>
           </details>
           <details>
@@ -230,8 +282,8 @@
               我的资料和密钥存在哪里？<span aria-hidden="true">+</span>
             </summary>
             <p>
-              学习资料保存在设备本地，备份时上传到你配置的对象存储。AI
-              请求会把相关内容发送至你选择的模型服务。密钥的存储方式取决于客户端与版本：较新桌面主版本默认使用本机数据库，可选开启系统凭证库保护；RN 参见平台说明。应用导出的资料备份不包含密钥；HTTPS 传输不等于端到端加密。
+              你导入的学习资料保存在设备本地，备份时上传到你自备的对象存储。AI
+              请求会把相关内容发送至你选择的模型服务，不经过 Clarora 服务器。密钥的存储方式取决于客户端与版本：较新桌面主版本默认使用本机数据库，可选开启系统凭证库保护；RN 参见平台说明。应用导出的资料备份不包含密钥；HTTPS 传输不等于端到端加密。
             </p>
           </details>
           <details>
@@ -315,7 +367,7 @@ npm run ios</code></pre>
 
       <section class="closing wrap">
         <h2>反馈问题或建议</h2>
-        <a class="text-link" href="https://github.com/a49a/clarora/issues">打开 GitHub Issues</a>
+        <a class="text-link" href="__REPOSITORY__/issues">打开 GitHub Issues</a>
       </section>
     </main>
     <footer class="footer wrap">
@@ -323,7 +375,7 @@ npm run ios</code></pre>
       <div>
         <a
           class="repo-link"
-          href="https://github.com/a49a/clarora"
+          href="__REPOSITORY__"
           target="_blank"
           rel="noopener noreferrer"
           >GitHub ↗</a

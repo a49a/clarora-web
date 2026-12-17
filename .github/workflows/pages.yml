@@ -21,6 +21,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       pages: read
@@ -31,14 +32,22 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          package-manager-cache: false
+          package-manager-cache: true
       - name: Check JavaScript
         run: npm run check
       - name: Build scenario matrix
         run: npm run test:build
+      - name: Restore mirror verification cache
+        uses: actions/cache@v4
+        with:
+          path: .clarora-web-mirror-cache.json
+          key: mirror-verify-${{ hashFiles('download-mirrors.json') }}-${{ github.run_id }}
+          restore-keys: |
+            mirror-verify-${{ hashFiles('download-mirrors.json') }}-
       - name: Build static site
         env:
           CLARORA_GITHUB_TOKEN: ${{ github.token }}
+          CLARORA_SKIP_MIRRORS: ${{ github.event_name == 'pull_request' && '1' || '' }}
           CLARORA_CF_ANALYTICS_TOKEN: ${{ github.event_name != 'pull_request' && vars.CLARORA_CF_ANALYTICS_TOKEN || '' }}
           CLARORA_UMAMI_WEBSITE_ID: ${{ github.event_name != 'pull_request' && vars.CLARORA_UMAMI_WEBSITE_ID || '' }}
           CLARORA_UMAMI_SCRIPT_URL: ${{ github.event_name != 'pull_request' && vars.CLARORA_UMAMI_SCRIPT_URL || '' }}
@@ -59,6 +68,7 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write

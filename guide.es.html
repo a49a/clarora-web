@@ -7,10 +7,18 @@
     <meta property="og:title" content="Guía de uso — Clarora" />
     <meta property="og:description" content="Guía paso a paso de Clarora: audio intensivo, video frase por frase, corrección de escritura, banco oral, tarjetas, lectura y copias de seguridad." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clarora" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:image" content="__SITE_BASE__media/clarora-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Escucha intensiva frase por frase en Clarora: escucha a ciegas de audio a la izquierda y subtítulos bilingües de video a la derecha" />
     <meta property="og:url" content="__SITE_BASE__guide.es.html" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Guía de uso — Clarora" />
     <meta name="twitter:description" content="Guía paso a paso de Clarora para crear tu flujo de estudio con tus propios audios, videos y textos." />
+    <meta name="twitter:image" content="__SITE_BASE__media/clarora-share.jpg" />
     <meta name="theme-color" content="#f7f8f2" />
     <link rel="canonical" href="__SITE_BASE__guide.es.html" />
     <title>Guía de uso — Clarora</title>
@@ -18,6 +26,7 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="alternate" hreflang="zh-CN" href="__SITE_BASE__guide.html" />
     <link rel="alternate" hreflang="es" href="__SITE_BASE__guide.es.html" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_BASE__guide.html" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./guide.css" />
     <script type="module" src="./guide.es.js"></script>
@@ -36,7 +45,7 @@
         <p class="eyebrow">GUÍA DE USUARIO DE CLARORA</p>
         <h1 id="guide-title">Pon Clarora <em>en marcha.</em></h1>
         <p class="guide-lead">Desde tu primer audio hasta construir tu propia biblioteca de estudio.<br />Cuatro pilares —audio, video, escritura y expresión oral— para encontrar lo que necesitas, completarlo paso a paso y volver a tu práctica diaria.</p>
-        <div class="guide-meta"><span>13 temas</span><span>Enfocada en escritorio · Diferencias RN señaladas</span><span>Revisada para v__GUIDE_VERSION__ · __GUIDE_REVIEWED__</span></div>
+        <div class="guide-meta"><span>__GUIDE_TOPIC_COUNT__ temas</span><span>Enfocada en escritorio · Diferencias RN señaladas</span><span>Revisada para v__GUIDE_VERSION__ · __GUIDE_REVIEWED__</span></div>
         <div class="guide-hero-actions"><a class="button primary" href="#quick-start">Completa tu primera escucha <span aria-hidden="true">↓</span></a><a class="text-link" href="./index.es.html#download">Ver descargas y versiones ↗</a></div>
         <div class="guide-version-note"><strong>Comprueba primero tu versión</strong><p>Esta guía ha sido revisada para <strong>v__GUIDE_VERSION__</strong>; la versión principal mostrada actualmente en la página de descargas es <strong>v__SITE_VERSION__</strong>. Los pasos siguientes corresponden a la versión principal de escritorio para macOS / Windows. Android e iOS se distribuyen aparte; consulta las notas de la versión RN correspondiente para verificar funciones y accesos.</p></div>
       </section>
@@ -66,7 +75,7 @@
           <div class="guide-search-tools" role="search" aria-label="Buscar en la guía de uso" hidden>
             <label for="guide-search">Buscar una acción o problema</label>
             <div class="guide-search-row"><input id="guide-search" type="search" placeholder="Prueba «3 veces», «copia de seguridad», «API Key»" autocomplete="off" /><button id="guide-clear" type="button" disabled>Limpiar</button></div>
-            <p id="guide-search-status" role="status" aria-live="polite">13 temas en total</p>
+            <p id="guide-search-status" role="status" aria-live="polite">__GUIDE_TOPIC_COUNT__ temas en total</p>
             <ul id="guide-search-results" class="guide-search-results" hidden></ul>
           </div>
           <div id="guide-no-results" class="guide-no-results" hidden><strong>No se encontraron resultados</strong><p>Prueba con palabras más cortas como «subtítulos», «bilibili», «modelo» o «copia», o limpia la búsqueda para navegar por el índice.</p></div>
@@ -75,6 +84,18 @@
             <p class="chapter-number">01 / PRIMEROS PASOS</p><h2 id="quick-start-title">Completa primero una práctica breve</h2>
             <p class="chapter-intro">¿A qué hora empieza realmente la charla? Escucha el audio de muestra sin subtítulos y úsalos después para comprobar tu respuesta. No necesitas configurar IA.</p>
             <p>¿Aún no tienes Clarora? <a href="./index.es.html#download">Elige tu dispositivo</a></p>
+            <div class="guide-callout" data-guide-result data-keywords="aportar propios subir importar materiales contenido traducción modelo propio API Key cuota nube almacenamiento objetos S3 OSS R2 Bucket oficial ofrece cliente ChatGPT">
+              <h3 id="bring-your-own">Antes de empezar: qué aportas tú y qué ofrece Clarora</h3>
+              <p>Clarora es un cliente de código abierto y gratuito: no ofrece una biblioteca de contenidos, cuotas de modelos, proxy ni almacenamiento en la nube oficial. Este reparto se aplica a todos los módulos; el audio y los subtítulos de muestra de la web solo sirven para probar el flujo inicial y los materiales reales los subes o importas tú.</p>
+              <div class="guide-table-wrap"><table><caption>Tú aportas materiales, modelo y almacenamiento; el cliente ofrece reproducción, flujo de estudio y gestión de solicitudes</caption><thead><tr><th scope="col">Elemento</th><th scope="col">Lo que debes aportar</th><th scope="col">Lo que ofrece el cliente Clarora</th></tr></thead><tbody>
+                <tr><th scope="row">Materiales de estudio</th><td>Audios, vídeos, pódcasts, PDF/EPUB/TXT, subtítulos y listas de vocabulario que subes o importas; en escritorio puedes descargar vídeos individuales cuando la función lo permite. La web solo ofrece unas pocas muestras para la primera práctica y no incluye cursos ni material con derechos de terceros.</td><td>Importación, reproducción y lectura en local; subtítulos frase por frase, escucha a ciegas y repeticiones, A/B, búsqueda de patrones, importación de subtítulos y exportación SRT, biblioteca PDF/EPUB/TXT e importación de vídeos por enlace según disponibilidad de la fuente.</td></tr>
+                <tr><th scope="row">Traducción y modelo de IA</th><td>Base URL, ID del modelo y API Key de una API compatible con OpenAI, o la cuenta de modelo autorizada que admita tu versión; tarifas, cuotas y condiciones dependen del proveedor que elijas. Clarora no ofrece cuotas de modelos ni proxy.</td><td>Traducción de subtítulos, asistente de estudio, corrección de escritura y expresión oral, puntos clave con IA y texto desde imagen: gestión de solicitudes, contexto citado, respuestas en streaming y guardado. Sin IA remota configurada siguen funcionando la importación, reproducción, repaso y la voz local.</td></tr>
+                <tr><th scope="row">Almacenamiento en la nube</th><td>Un almacenamiento de objetos compatible con S3 (como Cloudflare R2 o MinIO) o Alibaba Cloud OSS: Bucket, Endpoint, región y claves de acceso propios; Clarora no ofrece espacio, cuenta ni servidor oficial.</td><td>Exportación e importación ZIP local, verificación de adjuntos, copias en la nube por versiones y fusión al restaurar; sincronización de revisiones S3/R2 en escritorio y copias compatibles con OSS. El transporte usa HTTPS, sin cifrado de extremo a extremo.</td></tr>
+                <tr><th scope="row">Modelos locales de voz</th><td>Descargar los modelos con conexión y reservar espacio en disco; el instalador no incluye los pesos de Whisper, SenseVoice ni Kokoro.</td><td>Gestión de descargas dentro de la app, transcripción local Whisper / SenseVoice y síntesis local Kokoro; los paquetes de escritorio incluyen los binarios auxiliares y una compilación propia debe instalar los requisitos de la documentación.</td></tr>
+                <tr><th scope="row">Funciones de la app</th><td>No necesitas cuenta ni suscripción de Clarora.</td><td>Cliente de escritorio GPUI para macOS / Windows y apps móviles RN para Android / iOS; escucha de audio/vídeo, subtítulos, tarjetas, lectura de documentos, práctica oral y escrita, shadowing y OCR, enfoque, estadísticas y cliente de copias y sincronización.</td></tr>
+              </tbody></table></div>
+              <p>Las entradas y funciones varían según plataforma y versión; los capítulos siguientes indican las diferencias.</p>
+            </div>
             <div class="guide-jump-links">
               <a href="#quick-start-desktop">Practicar en el ordenador</a>
               <a href="#quick-start-android">Practicar en Android</a>
@@ -94,7 +115,7 @@
             </section>
             <section class="guide-task" data-guide-result aria-labelledby="quick-start-android">
               <h3 id="quick-start-android">Primera práctica en Android e importación de subtítulos</h3>
-              <p class="guide-platform">Android RN v0.2.1</p>
+              <p class="guide-platform">Android RN __MOBILE_VERSION__</p>
               <p>El MP3 contiene el audio y el SRT los subtítulos para comprobarlo.</p>
                 <ul class="starter-downloads">
                   <li><a href="./media/first-listen.mp3" download>Descargar audio de muestra MP3</a></li>
@@ -140,12 +161,13 @@
               <li><strong>Ejecuta solo descargas de origen verificado.</strong> Las compilaciones sin firmar pueden mostrar avisos del sistema. En macOS revisa el motivo del bloqueo en «Privacidad y seguridad»; en Windows comprueba primero el origen y la integridad del archivo antes de continuar.</li>
             </ol>
             <p class="guide-note"><strong>Compilaciones RN de escritorio:</strong> las versiones RN de escritorio para macOS y Windows están obsoletas; usa la versión principal de escritorio indicada arriba. Android e iOS RN siguen en mantenimiento.</p>
-            <p class="guide-note">La versión principal de escritorio y RN usan directorios de datos independientes y no comparten cambios automáticamente al instalar una nueva versión. Para migrar utiliza el <a href="#backup">flujo de copia / importación</a>. Si necesitas compilar desde el código fuente, consulta las <a href="https://github.com/a49a/clarora/blob/HEAD/clarora-gpui/README.md" target="_blank" rel="noopener noreferrer">notas de escritorio ↗</a> o las <a href="https://github.com/a49a/clarora/blob/HEAD/docs/platform-builds.md" target="_blank" rel="noopener noreferrer">notas de plataforma RN ↗</a>.</p>
+            <p class="guide-note">La versión principal de escritorio y RN usan directorios de datos independientes y no comparten cambios automáticamente al instalar una nueva versión. Para migrar utiliza el <a href="#backup">flujo de copia / importación</a>. Si necesitas compilar desde el código fuente, consulta las <a href="__REPOSITORY__/blob/HEAD/clarora-gpui/README.md" target="_blank" rel="noopener noreferrer">notas de escritorio ↗</a> o las <a href="__REPOSITORY__/blob/HEAD/docs/platform-builds.md" target="_blank" rel="noopener noreferrer">notas de plataforma RN ↗</a>.</p>
           </section>
 
           <section class="guide-chapter" id="ai-setup" data-guide-chapter data-keywords="ajustes IA AI API Key Base URL local modelo Whisper SenseVoice Kokoro sin conexión offline 401 404 OCR imagen a texto foto modelo visión 30MB" aria-labelledby="ai-setup-title">
             <p class="chapter-number">03 / CONFIGURAR IA</p><h2 id="ai-setup-title">Distingue entre modelos locales e IA remota</h2>
             <p class="chapter-intro">La lectura, reproducción y repaso de materiales ya importados funcionan sin conexión. Para transcribir subtítulos puedes elegir un modelo local; el chat, la traducción, la corrección de escritura y el OCR desde imágenes llaman al servicio de modelos que configures.</p>
+            <p class="guide-note"><strong>Modelo propio:</strong> Clarora no ofrece cuotas de traducción ni de chat, ni actúa como proxy de modelos. En «Ajustes → Servicio de IA» debes configurar tu propia API compatible con OpenAI (Base URL, ID del modelo y clave) o la cuenta de modelo autorizada que admita tu versión; el cliente prepara las solicitudes, muestra los resultados y guarda el historial. Las tarifas, cuotas y condiciones las fija el proveedor del modelo.</p>
             <h3>Configurar chat, traducción y corrección</h3>
             <ol class="guide-steps">
               <li><strong>Abre «Ajustes → Servicio de IA».</strong> Al usar un servicio personalizado, introduce el Base URL, el ID del modelo y la API Key de tu proveedor. Una dirección tipo <code>https://api.example.com/v1</code> es solo un ejemplo de formato y debes sustituirla por la de tu proveedor.</li>
@@ -411,6 +433,7 @@ review - repaso</code></pre></div>
 
           <section class="guide-chapter" id="backup" data-guide-chapter data-keywords="copia de seguridad respaldo sincronización S3 OSS nube cambio de equipo ZIP RN fusión claves migración" aria-labelledby="backup-title">
             <p class="chapter-number">12 / COPIA DE SEGURIDAD</p><h2 id="backup-title">Respalda tus datos y cambia de equipo con tranquilidad</h2>
+            <p class="guide-note"><strong>Almacenamiento en la nube propio:</strong> Clarora no ofrece espacio en la nube, cuenta ni servidor oficial. Las copias en la nube requieren tu propio Bucket, Endpoint, región y claves de un servicio compatible con S3 (como Cloudflare R2 o MinIO) o Alibaba Cloud OSS; una copia ZIP local no necesita configuración en la nube. El cliente se encarga de subir, verificar, versionar y fusionar al restaurar.</p>
             <h3>Haz primero una copia local en ZIP</h3>
             <ol class="guide-steps">
               <li><strong>Abre la sección de copias de seguridad en Ajustes.</strong> Exporta tus datos locales y guarda el archivo ZIP en un lugar seguro. Una copia completa incluye registros de estudio y sus adjuntos, no solo la base de datos.</li>
@@ -444,14 +467,14 @@ review - repaso</code></pre></div>
               <details data-guide-result><summary id="mic-no-input">El micrófono no graba sonido</summary><p>Comprueba en los ajustes del sistema que Clarora tenga permiso para usar el micrófono y que esté seleccionada la entrada correcta. Vuelve a abrir la app, graba unos segundos y escucha la grabación.</p></details>
               <details data-guide-result><summary id="macos-blocked">El Mac bloquea la primera apertura</summary><p>La versión de escritorio v__GUIDE_VERSION__ carece de notarización de Apple. Comprueba el origen de la descarga y su suma en la publicación de GitHub. Consulta el motivo del bloqueo en Privacidad y seguridad.</p></details>
             </div>
-            <p class="guide-note">Si el problema continúa, abre un reporte en <a href="https://github.com/a49a/clarora/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a> indicando versión del cliente, sistema operativo, pasos para reproducirlo y mensaje de error. Elimina claves y material privado de cualquier captura o registro.</p>
+            <p class="guide-note">Si el problema continúa, abre un reporte en <a href="__REPOSITORY__/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a> indicando versión del cliente, sistema operativo, pasos para reproducirlo y mensaje de error. Elimina claves y material privado de cualquier captura o registro.</p>
           </section>
           <p id="guide-copy-status" class="guide-sr-only" role="status" aria-live="polite"></p>
           <div class="guide-end"><p>Trae tu propio material y practica a tu ritmo.</p><a href="#guide-title">Volver arriba ↑</a></div>
         </div>
       </div>
     </main>
-    <footer class="footer wrap"><a class="brand" href="./index.es.html" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>Tu material, a tu ritmo.</p><div><a href="./index.es.html#download">Descargar cliente</a><a href="https://github.com/a49a/clarora" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© 2026 Clarora</span></div></footer>
+    <footer class="footer wrap"><a class="brand" href="./index.es.html" aria-label="Inicio de Clarora"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>Tu material, a tu ritmo.</p><div><a href="./index.es.html#download">Descargar cliente</a><a href="__REPOSITORY__" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© __CURRENT_YEAR__ Clarora</span></div></footer>
     __UMAMI_NOTICE__
   </body>
 </html>

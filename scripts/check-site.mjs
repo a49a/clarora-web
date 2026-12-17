@@ -43,6 +43,7 @@ for (const file of guides) {
   if (!source.includes("__GUIDE_VERSION__") || !source.includes("__GUIDE_REVIEWED__")) {
     fail(`${file} 缺少 guide-meta 构建令牌`);
   }
+  if (!source.includes("__MOBILE_VERSION__")) fail(`${file} 缺少移动端版本构建令牌`);
 }
 pass(`手册核对于 v${guide.version} (${guide.reviewed})`);
 
@@ -92,6 +93,20 @@ function checkPages(prefix = "") {
 }
 checkPages();
 
+// 4a) 自备与客户端能力说明: 首页与手册必须明确区分用户自备和客户端提供。
+for (const [file, phrases] of [
+  ["index.html", ["id=\"bring-your-own\"", "学习资料自己上传", "翻译与 AI 模型自备", "云端存储自备", "Clarora 客户端提供"]],
+  ["index.es.html", ["id=\"bring-your-own\"", "Tus materiales de estudio", "Tu modelo de traducción e IA", "Tu almacenamiento en la nube", "Lo que ofrece el cliente Clarora"]],
+  ["guide.html", ["id=\"bring-your-own\"", "开始前：分清「你自备」与「Clarora 提供」", "需要你自备", "Clarora 客户端提供"]],
+  ["guide.es.html", ["id=\"bring-your-own\"", "Antes de empezar: qué aportas tú y qué ofrece Clarora", "Lo que debes aportar", "Lo que ofrece el cliente Clarora"]],
+]) {
+  const source = read(file);
+  for (const phrase of phrases) {
+    if (!source.includes(phrase)) fail(`${file} 缺少自备/能力说明:${phrase}`);
+  }
+}
+pass("双语首页与手册均说明了用户自备项与客户端能力");
+
 // 4) Storage differs by client/version. Avoid an absolute cross-platform claim.
 if (/凭证只存本机应用数据库|凭证仅保存在本机应用数据库|凭证在 macOS \/ Windows 保存在系统凭证保险库/.test(html)) {
   fail("凭证表述过时:请说明客户端、版本及可选系统凭证库模式");
@@ -104,7 +119,9 @@ pass("凭证说明未保留过时的统一存储断言");
 const checkDist = process.argv.includes("--dist");
 const distIndex = path.join(root, "dist", "index.html");
 const distMetaFile = path.join(root, "dist", "release-metadata.json");
-if (checkDist && fs.existsSync(distIndex)) {
+if (checkDist && !fs.existsSync(distIndex)) {
+  fail("dist/index.html 缺失,请先运行 npm run build");
+} else if (checkDist) {
   let distMeta;
   if (fs.existsSync(distMetaFile)) {
     distMeta = JSON.parse(read(path.join("dist", "release-metadata.json")));
@@ -117,12 +134,45 @@ if (checkDist && fs.existsSync(distIndex)) {
   const rendered = read(path.join("dist", "index.html"));
   const shareImage = rendered.match(/property="og:image" content="https:\/\/clarora\.frostfall\.cc\/([^"]+)"/);
   if (!shareImage || !fs.existsSync(path.join(root, "dist", shareImage[1]))) fail("首页分享图缺失");
+  const shareImageUrl = "https://clarora.frostfall.cc/media/clarora-share.jpg";
+  const metaContent = (page, attr, name) =>
+    new RegExp(`<meta\\s+${attr}=["']${name}["']\\s+content="([^"]*)"`).exec(page)?.[1];
+  const alternateHref = (page, hreflang) =>
+    new RegExp(`<link[^>]+hreflang="${hreflang}"[^>]+href="([^"]+)"`).exec(page)?.[1];
   for (const [file, suffix] of [["index.html", ""], ["index.es.html", "index.es.html"], ["guide.html", "guide.html"], ["guide.es.html", "guide.es.html"]]) {
     const page = read("dist/" + file);
     const canonical = `https://clarora.frostfall.cc/${suffix}`;
     if (!new RegExp('<link\\s+rel="canonical"\\s+href="([^"]+)"').exec(page)?.includes(canonical)
       || !new RegExp('<meta\\s+property="og:url"\\s+content="([^"]+)"').exec(page)?.includes(canonical)
       || page.includes("https://a49a.github.io/clarora-web/")) fail(`${file} 的主域名元数据不一致`);
+    const spanish = file.includes(".es.");
+    const locale = spanish ? "es_ES" : "zh_CN";
+    const alternateLocale = spanish ? "zh_CN" : "es_ES";
+    const guidePage = file.includes("guide");
+    const zhHref = `https://clarora.frostfall.cc/${guidePage ? "guide.html" : ""}`;
+    const esHref = `https://clarora.frostfall.cc/${guidePage ? "guide.es.html" : "index.es.html"}`;
+    const metaOk = metaContent(page, "property", "og:site_name") === "Clarora"
+      && metaContent(page, "property", "og:locale") === locale
+      && metaContent(page, "property", "og:locale:alternate") === alternateLocale
+      && metaContent(page, "property", "og:image") === shareImageUrl
+      && metaContent(page, "property", "og:image:width") === "1200"
+      && metaContent(page, "property", "og:image:height") === "630"
+      && Boolean(metaContent(page, "property", "og:image:alt"))
+      && Boolean(metaContent(page, "property", "og:title"))
+      && Boolean(metaContent(page, "property", "og:description"))
+      && metaContent(page, "name", "twitter:card") === "summary_large_image"
+      && Boolean(metaContent(page, "name", "twitter:title"))
+      && Boolean(metaContent(page, "name", "twitter:description"))
+      && metaContent(page, "name", "twitter:image") === shareImageUrl
+      && alternateHref(page, "zh-CN") === zhHref
+      && alternateHref(page, "es") === esHref
+      && alternateHref(page, "x-default") === zhHref;
+    if (!metaOk) fail(`${file} 的 Open Graph / Twitter / hreflang 元数据不完整`);
+  }
+  const sitemap = read(path.join("dist", "sitemap.xml"));
+  if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
+    || !sitemap.includes("<lastmod>") || !sitemap.includes('hreflang="x-default"')) {
+    fail("sitemap.xml 缺少 lastmod 或语言替代链接");
   }
   checkPages("dist/");
   for (const file of guides) {
@@ -130,6 +180,9 @@ if (checkDist && fs.existsSync(distIndex)) {
     if (/__[A-Z_]+__/.test(handbook) || !handbook.includes(`v${distMeta.version}`)
       || !handbook.includes(`v${guide.version}`) || !handbook.includes(guide.reviewed)) {
       fail(`${file} 未使用本次构建的版本或核对信息`);
+    }
+    if (distMeta.mobile_release?.version && !handbook.includes(`Android RN v${distMeta.mobile_release.version}`)) {
+      fail(`${file} 未使用移动端发布版本 v${distMeta.mobile_release.version}`);
     }
   }
 
@@ -185,10 +238,8 @@ if (checkDist && fs.existsSync(distIndex)) {
     }
   }
   pass("dist 渲染校验通过(令牌已全部填充,与构建元数据一致)");
-} else if (!checkDist) {
-  console.log("ℹ 本次仅检查源码;构建产物渲染校验用 --dist 运行");
 } else {
-  console.log("ℹ dist 尚未构建");
+  console.log("ℹ 本次仅检查源码;构建产物渲染校验用 --dist 运行");
 }
 
 if (failures > 0) {

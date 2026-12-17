@@ -69,12 +69,23 @@ const assets = mode === "installer-only" ? [ALL[0], installer]
   : mode === "installer-and-zip" ? [...ALL, installer]
   : mode === "macos-only" ? ALL.slice(0, 1) : mode === "windows-only" ? ALL.slice(1) : mode === "none" ? [] : ALL;
 const commitsFail = process.env.FIX_COMMITS_FAIL === "1";
-globalThis.fetch = async url => {
+const mobileFail = process.env.FIX_MOBILE_FAIL === "1";
+globalThis.fetch = async (url, options = {}) => {
   const u = String(url);
-  if (u.endsWith("/release-metadata.json")) return {ok: true, json: async () => ({
+  if (u.startsWith("https://api.github.com/")) {
+    const headers = options.headers ?? {};
+    if (headers.Authorization !== "Bearer fixture-token" || headers.Accept !== "application/vnd.github+json" || !headers["User-Agent"]) {
+      throw new Error("GitHub API request missing authorization/accept/user-agent: " + u);
+    }
+  }
+  if (u.endsWith("/release-metadata.json")) {
+    if (options.headers?.Authorization) throw new Error("release metadata asset fetch must not send Authorization");
+    return {ok: true, json: async () => ({
     version: "9.9.9", tag: "v9.9.9", source_sha: mode === "bad-source" ? "1234567" : "9f8e7d6c5b4a3210fedcba9876543210fedcba98",
     platforms: {ios: {status: "released", channel: "testflight", url: "https://testflight.apple.com/join/AbCd1234"}},
   })};
+  }
+  if (mobileFail && u.includes("/releases/tags/v0.2.1")) return { ok: false, status: 500, json: async () => ({}) };
   if (u.includes("/releases/latest")) return { ok: true, status: 200, json: async () => ({
     tag_name: "v9.9.9", html_url: "https://github.com/a49a/clarora/releases/tag/v9.9.9",
     draft: false, prerelease: false, assets,
@@ -92,13 +103,13 @@ const ALL_ASSETS = [
   { name: "Clarora-windows-x64.zip", browser_download_url: "https://github.com/a49a/clarora/releases/download/v9.9.9/Clarora-windows-x64.zip" },
 ];
 
-function buildWithApiFixture(dir, mode, commitsFail = false) {
+function buildWithApiFixture(dir, mode, commitsFail = false, env = {}) {
   const assets = mode === "macos-only" ? ALL_ASSETS.slice(0, 1) : mode === "windows-only" ? ALL_ASSETS.slice(1) : mode === "none" ? [] : ALL_ASSETS;
   fs.writeFileSync(path.join(dir, "fixture-runner.mjs"), FIXTURE_RUNNER);
   return spawnSync(process.execPath, ["fixture-runner.mjs"], {
     cwd: dir,
     encoding: "utf8",
-    env: { ...process.env, FIX_ASSETS: mode, FIX_COMMITS_FAIL: commitsFail ? "1" : "0" },
+    env: { ...process.env, FIX_ASSETS: mode, FIX_COMMITS_FAIL: commitsFail ? "1" : "0", CLARORA_GITHUB_TOKEN: "fixture-token", ...env },
   });
 }
 
@@ -189,7 +200,8 @@ async function main() {
           && cn.includes(`data-windows-installer-official href="${installer}"`)
           && cn.includes(`data-download="android" data-download-source="mirror" href="${valid[2].url}"`)
           && cn.includes(`data-download-official="android" href="${android.url}"`)
-          && cn.includes("（大陆加速）") && cn.includes("<summary>校验信息（SHA-256）</summary>");
+          && cn.includes("（第三方大陆加速镜像）") && cn.includes("<summary>校验信息（SHA-256）</summary>")
+          && cn.includes("第三方镜像，并非 GitHub 官方源") && cn.includes("Windows SmartScreen");
         if (check.status === 0 && promotedPrimary
           && valid.every(({ url }) => cn.split(url).length === 2 && !es.includes(url))
           && !es.includes("data-download-official")
@@ -459,6 +471,31 @@ async function main() {
       build.status !== 0 && build.stderr.includes("发布元数据版本或来源不匹配")
         ? pass("发布元数据 SHA 不匹配时明确失败") : fail("发布元数据 SHA 不匹配未被拦截");
     } finally { await rm(dir, {recursive: true, force: true}); }
+  }
+
+  // Mobile metadata request failures must not silently downgrade released
+  // Android: local builds warn and fall back to the local snapshot; CI fails.
+  {
+    const dir = await makeWorkspace();
+    try {
+      const local = JSON.parse(await readFile(path.join(dir, "release-metadata.json"), "utf8"));
+      const repoMetadata = JSON.parse(await readFile(path.join(repo, "release-metadata.json"), "utf8"));
+      local.mobile_release = repoMetadata.mobile_release;
+      await writeFile(path.join(dir, "release-metadata.json"), JSON.stringify(local));
+
+      const localBuild = buildWithApiFixture(dir, "both", false, { CI: "", FIX_MOBILE_FAIL: "1" });
+      const localMeta = distMetadata(dir);
+      const localOk = localBuild.status === 0
+        && localBuild.stderr.includes("RN 发布读取失败") && localBuild.stderr.includes("使用本地 release-metadata.json")
+        && localMeta.platforms.android.status === "released";
+      localOk ? pass("移动端元数据失败:本地构建告警并回退本地快照")
+        : fail("移动端元数据失败:本地回退", `build=${localBuild.status} stderr=${localBuild.stderr}`);
+
+      const ciBuild = buildWithApiFixture(dir, "both", false, { CI: "true", FIX_MOBILE_FAIL: "1" });
+      const ciOk = ciBuild.status !== 0 && ciBuild.stderr.includes("RN 发布读取失败");
+      ciOk ? pass("移动端元数据失败:CI 构建明确失败,不静默降级")
+        : fail("移动端元数据失败:CI 应失败", `build=${ciBuild.status} stderr=${ciBuild.stderr}`);
+    } finally { await rm(dir, { recursive: true, force: true }); }
   }
 
   // 10. 开发预览:serve.mjs 走正式渲染,页面无令牌残留

@@ -7,7 +7,18 @@
     <meta property="og:title" content="使用手册 — Clarora" />
     <meta property="og:description" content="了解如何下载 Clarora、用自己的素材逐句精听，以及备份和恢复学习资料。" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clarora" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:image" content="__SITE_BASE__media/clarora-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Clarora 逐句精听，左侧为音频盲听，右侧为视频双语字幕" />
     <meta property="og:url" content="__SITE_BASE__guide.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="使用手册 — Clarora" />
+    <meta name="twitter:description" content="了解如何下载 Clarora、用自己的素材逐句精听，以及备份和恢复学习资料。" />
+    <meta name="twitter:image" content="__SITE_BASE__media/clarora-share.jpg" />
     <meta name="theme-color" content="#f7f8f2" />
     <link rel="canonical" href="__SITE_BASE__guide.html" />
     <title>使用手册 — Clarora</title>
@@ -16,6 +27,7 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="alternate" hreflang="zh-CN" href="__SITE_BASE__guide.html" />
     <link rel="alternate" hreflang="es" href="__SITE_BASE__guide.es.html" />
+    <link rel="alternate" hreflang="x-default" href="__SITE_BASE__guide.html" />
     <link rel="stylesheet" href="./guide.css" />
     <script type="module" src="./guide.js"></script>
     __UMAMI_SCRIPT__
@@ -33,7 +45,7 @@
         <p class="eyebrow">CLARORA USER GUIDE</p>
         <h1 id="guide-title">把 Clarora <em>用起来。</em></h1>
         <p class="guide-lead">从第一段音频开始，到形成自己的学习资料库。<br />音频、视频、写作、口语四条主线，找到你要做的事，按步骤完成，再回到每天的练习。</p>
-        <div class="guide-meta"><span>13 个主题</span><span>桌面主版本为主 · RN 差异单独说明</span><span>核对于 v__GUIDE_VERSION__ · __GUIDE_REVIEWED__</span></div>
+        <div class="guide-meta"><span>__GUIDE_TOPIC_COUNT__ 个主题</span><span>桌面主版本为主 · RN 差异单独说明</span><span>核对于 v__GUIDE_VERSION__ · __GUIDE_REVIEWED__</span></div>
         <div class="guide-hero-actions"><a class="button primary" href="#quick-start">完成第一次精听 <span aria-hidden="true">↓</span></a><a class="text-link" href="./index.html#download">查看下载与版本 ↗</a></div>
         <div class="guide-version-note"><strong>先确认你使用的版本</strong><p>本手册核对于 <strong>v__GUIDE_VERSION__</strong>，下载页当前展示的主版本为 <strong>v__SITE_VERSION__</strong>。以下操作以 macOS / Windows 桌面主版本为准。Android / iOS 独立发行，请按对应 RN 的版本说明核对功能和入口。</p></div>
       </section>
@@ -63,7 +75,7 @@
           <div class="guide-search-tools" role="search" aria-label="搜索使用手册" hidden>
             <label for="guide-search">查找操作或问题</label>
             <div class="guide-search-row"><input id="guide-search" type="search" placeholder="试试「重复三次」「备份」「API Key」" autocomplete="off" /><button id="guide-clear" type="button" disabled>清除</button></div>
-            <p id="guide-search-status" role="status" aria-live="polite">共 13 个主题</p>
+            <p id="guide-search-status" role="status" aria-live="polite">共 __GUIDE_TOPIC_COUNT__ 个主题</p>
             <ul id="guide-search-results" class="guide-search-results" hidden></ul>
           </div>
           <div id="guide-no-results" class="guide-no-results" hidden><strong>没有找到相关内容</strong><p>试试更短的关键词，例如「字幕」「B站」「模型」或「备份」，也可以清除搜索后按目录阅读。</p></div>
@@ -72,6 +84,18 @@
             <p class="chapter-number">01 / GET STARTED</p><h2 id="quick-start-title">先完成一次小练习</h2>
             <p class="chapter-intro">听出来，讲座究竟几点开始？用样例音频做一次盲听，再用字幕核对。这个练习无需配置 AI。</p>
             <p>还没有客户端？<a href="./index.html#download">选择设备下载</a></p>
+            <div class="guide-callout" data-guide-result data-keywords="自备 自己 上传 导入 资料 素材 翻译 模型 自备模型 API Key 额度 云存储 对象存储 S3 OSS R2 Bucket 官方 提供 能力 客户端 ChatGPT">
+              <h3 id="bring-your-own">开始前：分清「你自备」与「Clarora 提供」</h3>
+              <p>Clarora 是开源免费的客户端，不提供内容库、模型额度、代理服务或官方云存储。下面这些分工适用于所有模块；官网的样例音频与字幕只用于首次体验，正式学习资料由你上传／导入。</p>
+              <div class="guide-table-wrap"><table><caption>资料、模型和存储由你自备；客户端负责播放、学习流程与请求编排</caption><thead><tr><th scope="col">项目</th><th scope="col">需要你自备</th><th scope="col">Clarora 客户端提供</th></tr></thead><tbody>
+                <tr><th scope="row">学习资料</th><td>自己上传或导入的音频、视频、播客、PDF/EPUB/TXT、字幕和词表；桌面端可按支持的方式下载单视频。官网只提供少量首次练习样例，不附带课程或版权素材。</td><td>本地导入、播放与阅读；逐句字幕、盲听与多遍重复、A/B 精听、句型搜索、字幕导入与 SRT 导出、PDF/EPUB/TXT 书库，以及依赖来源可用性的视频链接导入。</td></tr>
+                <tr><th scope="row">翻译与 AI 模型</th><td>OpenAI 兼容 API 的 Base URL、模型 ID 和 API Key，或当前版本支持的模型账号授权；费用、额度与条款由你选择的提供方决定。Clarora 不提供模型额度或代理。</td><td>字幕翻译、学习助手、写作/口语批改、AI 重点和图转文字的请求编排、引用上下文、流式显示与结果保存；未配置远端 AI 时，本地导入、播放、复习和本地语音仍可使用。</td></tr>
+                <tr><th scope="row">云端存储</th><td>S3 兼容对象存储（如 Cloudflare R2、MinIO）或阿里云 OSS 的 Bucket、Endpoint、区域与访问密钥；Clarora 不提供官方云空间、账号或后端服务器。</td><td>本机 ZIP 导入导出、附件校验、版本化云备份与合并恢复；桌面端 S3/R2 修订同步与 OSS 兼容备份。云端传输使用 HTTPS，暂无端到端加密。</td></tr>
+                <tr><th scope="row">本地语音模型</th><td>联网下载模型并预留磁盘空间；安装包不内置 Whisper、SenseVoice 或 Kokoro 的模型权重。</td><td>应用内模型下载管理、本地 Whisper / SenseVoice 转写与 Kokoro 语音合成；桌面分发包提供对应辅助运行库，自行构建需按说明安装。</td></tr>
+                <tr><th scope="row">App 本身能力</th><td>无需 Clarora 账号或订阅。</td><td>macOS / Windows 桌面主版本与 Android / iOS 移动客户端；音视频精听、字幕、闪卡、文档阅读、口语写作、跟读/图转文字、专注统计，以及备份与同步客户端。</td></tr>
+              </tbody></table></div>
+              <p>平台与版本不同，入口和功能范围会有所差异；后续章节会按模块标注。</p>
+            </div>
             <div class="guide-jump-links">
               <a href="#quick-start-desktop">用电脑练</a>
               <a href="#quick-start-android">用 Android 练</a>
@@ -91,7 +115,7 @@
             </section>
             <section class="guide-task" data-guide-result aria-labelledby="quick-start-android">
               <h3 id="quick-start-android">Android 首次练习与导入字幕</h3>
-              <p class="guide-platform">Android RN v0.2.1</p>
+              <p class="guide-platform">Android RN __MOBILE_VERSION__</p>
               <p>先下载 MP3 音频和用来核对的 SRT 字幕。</p>
                 <ul class="starter-downloads">
                   <li><a href="./media/first-listen.mp3" download>下载样例音频 MP3</a></li>
@@ -137,12 +161,13 @@
               <li><strong>只运行自己确认来源的下载。</strong>未签名构建可能触发系统提示。macOS 可在系统「隐私与安全性」中查看拦截原因；Windows 先核对下载来源和文件完整性，再按系统提示处理。</li>
             </ol>
             <p class="guide-note"><strong>RN 桌面构建：</strong>RN 的 macOS / Windows 桌面构建已弃用，请选择上面的桌面主版本；Android / iOS RN 继续维护。</p>
-            <p class="guide-note">桌面主版本与 RN 的本机资料目录独立，不会因为安装新版自动双向共享。迁移请使用<a href="#backup">备份／导入流程</a>。需要从源码构建时，查看<a href="https://github.com/a49a/clarora/blob/HEAD/clarora-gpui/README.md" target="_blank" rel="noopener noreferrer">桌面说明 ↗</a>或<a href="https://github.com/a49a/clarora/blob/HEAD/docs/platform-builds.md" target="_blank" rel="noopener noreferrer">RN 平台说明 ↗</a>。</p>
+            <p class="guide-note">桌面主版本与 RN 的本机资料目录独立，不会因为安装新版自动双向共享。迁移请使用<a href="#backup">备份／导入流程</a>。需要从源码构建时，查看<a href="__REPOSITORY__/blob/HEAD/clarora-gpui/README.md" target="_blank" rel="noopener noreferrer">桌面说明 ↗</a>或<a href="__REPOSITORY__/blob/HEAD/docs/platform-builds.md" target="_blank" rel="noopener noreferrer">RN 平台说明 ↗</a>。</p>
           </section>
 
           <section class="guide-chapter" id="ai-setup" data-guide-chapter data-keywords="设置 AI API Key Base URL 本地 模型 Whisper SenseVoice Kokoro 离线 401 404 OCR 图转文字 图片转文字 拍照识字 视觉模型 30MB" aria-labelledby="ai-setup-title">
             <p class="chapter-number">03 / SET UP AI</p><h2 id="ai-setup-title">分清本地模型与远端 AI</h2>
             <p class="chapter-intro">已有资料的阅读、播放和复习可以离线使用。字幕转写可以选本地模型；聊天、中文翻译、写作批改和图转文字会调用你配置的模型服务。</p>
+            <p class="guide-note"><strong>模型由你自备：</strong>Clarora 不提供翻译或聊天模型额度，也不提供模型代理。你需要在「设置 → AI 服务」配置自己的 OpenAI 兼容 API（Base URL、模型 ID、Key），或使用当前版本支持的模型账号授权；客户端负责组装请求、展示结果和保存记录。费用、额度与服务条款由模型提供方决定。</p>
             <h3>配置聊天、翻译和批改</h3>
             <ol class="guide-steps">
               <li><strong>打开「设置 → AI 服务」。</strong>使用自定义 AI 服务时，填写服务商提供的 Base URL、模型 ID 和 API Key。地址格式例如 <code>https://api.example.com/v1</code>，这是格式示例，需要替换为你的服务地址。</li>
@@ -408,6 +433,7 @@ review - 复习</code></pre></div>
 
           <section class="guide-chapter" id="backup" data-guide-chapter data-keywords="备份 同步 S3 OSS 云 换机 ZIP RN 合并 密钥 迁移" aria-labelledby="backup-title">
             <p class="chapter-number">12 / KEEP YOUR LIBRARY</p><h2 id="backup-title">备份资料，再安心换设备</h2>
+            <p class="guide-note"><strong>云端存储由你自备：</strong>Clarora 不提供官方云空间、账号或后端服务器。云备份需要你自己的 S3 兼容存储（如 Cloudflare R2、MinIO）或阿里云 OSS 的 Bucket、Endpoint、区域与访问密钥；只做本机 ZIP 备份不需要配置云存储。客户端负责上传、校验、版本化恢复与合并。</p>
             <h3>先做一份本机 ZIP 备份</h3>
             <ol class="guide-steps">
               <li><strong>打开设置中的备份入口。</strong>选择导出本机资料，保存 ZIP 到你方便管理的位置。完整备份包含学习记录和对应附件，不只是一个数据库文件。</li>
@@ -441,14 +467,14 @@ review - 复习</code></pre></div>
               <details data-guide-result><summary id="mic-no-input">麦克风没有录到声音</summary><p>在系统设置里确认 Clarora 有麦克风权限，确认正确的输入设备已连接。重开应用后做一次短录音并回听。</p></details>
               <details data-guide-result><summary id="macos-blocked">Mac 首次打开被拦</summary><p>桌面 v__GUIDE_VERSION__ 未经 Apple 公证。先核对下载来自对应 GitHub 发行和文件校验值，再查看系统「隐私与安全性」内的拦截说明。</p></details>
             </div>
-            <p class="guide-note">仍有问题时，可在<a href="https://github.com/a49a/clarora/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>说明客户端版本、系统、操作步骤和错误信息。截图或日志中请去掉密钥与不希望公开的学习资料。</p>
+            <p class="guide-note">仍有问题时，可在<a href="__REPOSITORY__/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a>说明客户端版本、系统、操作步骤和错误信息。截图或日志中请去掉密钥与不希望公开的学习资料。</p>
           </section>
           <p id="guide-copy-status" class="guide-sr-only" role="status" aria-live="polite"></p>
           <div class="guide-end"><p>带上自己的内容，按自己的节奏练习。</p><a href="#guide-title">返回手册顶部 ↑</a></div>
         </div>
       </div>
     </main>
-    <footer class="footer wrap"><a class="brand" href="./index.html" aria-label="Clarora 首页"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>你的内容，你的节奏。</p><div><a href="./index.html#download">下载客户端</a><a href="https://github.com/a49a/clarora" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© 2026 Clarora</span></div></footer>
+    <footer class="footer wrap"><a class="brand" href="./index.html" aria-label="Clarora 首页"><img src="./clarora-logo.svg" width="140" height="30" alt="" /></a><p>你的内容，你的节奏。</p><div><a href="./index.html#download">下载客户端</a><a href="__REPOSITORY__" target="_blank" rel="noopener noreferrer">GitHub ↗</a><span>© __CURRENT_YEAR__ Clarora</span></div></footer>
     __UMAMI_NOTICE__
   </body>
 </html>

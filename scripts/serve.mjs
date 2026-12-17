@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
@@ -37,10 +38,41 @@ export function staticSiteServer({ prefix = "" } = {}) {
     }
     try {
       const data = await readFile(path.join(root, file));
-      res.writeHead(200, {
+      const headers = {
         "Content-Type": types[path.extname(file)] ?? "application/octet-stream",
         "Cache-Control": "no-store",
-      }).end(data);
+        "Accept-Ranges": "bytes",
+      };
+      const range = req.headers.range;
+      if (typeof range === "string") {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+        if (match) {
+          const size = data.length;
+          let start = match[1] === "" ? null : Number(match[1]);
+          let end = match[2] === "" ? null : Number(match[2]);
+          if (start === null && end !== null) {
+            start = Math.max(0, size - end);
+            end = size - 1;
+          } else if (start === null) {
+            start = 0;
+            end = size - 1;
+          } else if (end === null || end >= size) {
+            end = size - 1;
+          }
+          if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || start > end || start >= size) {
+            res.writeHead(416, { ...headers, "Content-Range": `bytes */${size}` }).end();
+            return;
+          }
+          const chunk = data.subarray(start, end + 1);
+          res.writeHead(206, {
+            ...headers,
+            "Content-Range": `bytes ${start}-${end}/${size}`,
+            "Content-Length": chunk.length,
+          }).end(chunk);
+          return;
+        }
+      }
+      res.writeHead(200, { ...headers, "Content-Length": data.length }).end(data);
     } catch (error) {
       if (error.code === "ENOENT") res.writeHead(404).end("Not found");
       else res.writeHead(500).end("Unable to serve file");
@@ -50,7 +82,10 @@ export function staticSiteServer({ prefix = "" } = {}) {
 
 // Preview serves the same generated files as GitHub Pages.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  process.env.CLARORA_SKIP_MIRRORS ??= "1";
+  const hasMirrorCache = existsSync(new URL("../.clarora-web-mirror-cache.json", import.meta.url));
+  if (!process.env.CLARORA_SKIP_MIRRORS && !process.env.CLARORA_PREVIEW_MIRRORS && !hasMirrorCache) {
+    process.env.CLARORA_SKIP_MIRRORS = "1";
+  }
   const { buildSite } = await import("./build.mjs");
   await buildSite();
   const server = staticSiteServer();

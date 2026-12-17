@@ -90,23 +90,23 @@ svg {
   display: flex;
   gap: 36px;
   font-size: 13px;
-  color: #5a685c;
+  color: #52624c;
 }
 .header nav a:hover,
 .text-link:hover {
-  color: #77944f;
+  color: #315b40;
 }
 .nav-cta {
   border: 1px solid #cbd4c3;
   padding: 12px 18px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 13px;
 }
 .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2.2px;
   font-weight: 650;
-  color: #5d6d55;
+  color: #52624c;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -232,11 +232,11 @@ svg {
   padding: 10px 0;
   background: none;
   font-size: 0.875rem;
-  color: #677560;
+  color: #55654f;
   white-space: nowrap;
 }
 .demo-tabs button[aria-selected="true"] {
-  color: #547246;
+  color: #3d5f37;
   font-weight: 600;
 }
 .demo-tabs button[aria-selected="true"]:after {
@@ -361,6 +361,68 @@ svg {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.ownership.section {
+  padding-block: 64px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.ownership .section-heading {
+  align-items: flex-start;
+  margin-bottom: 26px;
+}
+.ownership .section-heading > p {
+  max-width: 320px;
+}
+.ownership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ownership-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  background: #fffefa;
+}
+.ownership-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 1.125rem;
+}
+.ownership-card h3::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #77944f;
+}
+.ownership-bring h3::before {
+  background: #c98a5a;
+}
+.ownership-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 11px;
+}
+.ownership-card li {
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.9375rem;
+}
+.ownership-card li strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.ownership-provide {
+  background: #f3f6eb;
+  border-color: #d7e2c9;
+}
+.ownership .feature-scope {
+  margin-top: 16px;
+}
 
 .download-section {
   background: #edf1e5;
@@ -375,8 +437,8 @@ svg {
   color: #35513a;
 }
 .download-heading > p:last-child {
-  font-size: 12px;
-  color: #5f6d55;
+  font-size: 13px;
+  color: #52624c;
 }
 .download-grid {
   display: grid;
@@ -400,13 +462,13 @@ svg {
   font-weight: 550;
 }
 .download-card > p {
-  font-size: 12px;
-  color: #5f6d55;
+  font-size: 13px;
+  color: #52624c;
   margin-top: 8px;
 }
 .release-status {
   font-size: 12px;
-  color: #5f6d55;
+  color: #52624c;
   display: block;
   margin-top: 20px;
 }
@@ -447,7 +509,8 @@ pre {
   border: 1px solid #cedabc;
   background: transparent;
   border-radius: 4px;
-  font-size: 9px;
+  color: #3f5e34;
+  font-size: 12px;
   padding: 7px 10px;
   flex-shrink: 0;
 }
@@ -469,7 +532,7 @@ pre {
 .faq-items details:first-child {
   border-top: 1px solid var(--line);
 }
-summary {
+.faq-items summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -479,19 +542,19 @@ summary {
   padding: 21px 0;
   font-size: 13px;
 }
-summary::-webkit-details-marker {
+.faq-items summary::-webkit-details-marker {
   display: none;
 }
-summary > span {
+.faq-items summary > span {
   font-size: 17px;
   font-weight: 300;
-  color: #8c9e79;
+  color: #5d7350;
   transition: transform 0.2s;
 }
-details[open] summary > span {
+.faq-items details[open] summary > span {
   transform: rotate(45deg);
 }
-details p {
+.faq-items details p {
   font-size: 13px;
   color: var(--muted);
   padding: 0 25px 23px 0;
@@ -517,19 +580,19 @@ details p {
   width: 120px;
 }
 .footer > p {
-  font-size: 10px;
-  color: #5f6d55;
+  font-size: 12px;
+  color: #52624c;
 }
 .footer > div {
   display: flex;
   gap: 25px;
-  font-size: 10px;
-  color: #5f6d55;
+  font-size: 12px;
+  color: #52624c;
 }
 .analytics-notice {
   margin-block: 0 1.5rem;
   font-size: 0.8125rem;
-  color: #5f6d55;
+  color: #52624c;
 }
 .skip-link {
   position: fixed;
@@ -572,7 +635,7 @@ details p {
   }
   .header nav {
     gap: 17px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .header nav a:last-child {
     display: none;
@@ -582,7 +645,7 @@ details p {
   }
   .nav-cta {
     padding: 9px 11px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -606,6 +669,19 @@ details p {
   }
   .section {
     padding-block: 64px;
+  }
+  .ownership.section {
+    padding-block: 48px 16px;
+  }
+  .ownership .section-heading > p {
+    max-width: none;
+  }
+  .ownership-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ownership-card {
+    padding: 18px;
   }
   .section-heading {
     display: block;
@@ -651,23 +727,23 @@ details p {
   }
   .code-box button {
     padding: 7px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .faq {
     grid-template-columns: 1fr;
     gap: 29px;
   }
   .faq .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
   .faq h2 br {
     display: none;
   }
-  summary {
-    font-size: 12px;
+  .faq-items summary {
+    font-size: 13px;
   }
   .faq-items details p {
-    font-size: 12px;
+    font-size: 13px;
   }
   .closing {
     padding-block: 45px;
@@ -680,15 +756,15 @@ details p {
     gap: 20px;
   }
   .footer > p {
-    font-size: 9px;
+    font-size: 11px;
   }
   .footer > div {
     width: 100%;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 12px;
   }
   .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -960,5 +1036,14 @@ details p {
 }
 .download-mirror p {
   margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.download-mirror-note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #52624c;
+}
+.download-mirror code {
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
