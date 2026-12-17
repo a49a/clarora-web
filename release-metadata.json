@@ -1,25 +1,25 @@
 {
-  "version": "0.4.0",
-  "tag": "v0.4.0",
-  "source_sha": "1707724cf7d4fb33927811dbd442334cf232139d",
+  "version": "0.5.0",
+  "tag": "v0.5.0",
+  "source_sha": "13ed7228ff1c1e59e6b290bac46ead09d5a2cce9",
   "repository": "https://github.com/a49a/clarora",
-  "assets_base": "https://github.com/a49a/clarora/releases/download/v0.4.0",
-  "latest_url": "https://github.com/a49a/clarora/releases/tag/v0.4.0",
+  "assets_base": "https://github.com/a49a/clarora/releases/download/v0.5.0",
+  "latest_url": "https://github.com/a49a/clarora/releases/tag/v0.5.0",
   "platforms": {
     "macos": {
       "arch": "arm64",
       "asset_name": "Clarora-macos-arm64.dmg",
       "status": "released",
       "requirements": "macOS 14+,Apple Silicon",
-      "url": "https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-macos-arm64.dmg"
+      "url": "https://github.com/a49a/clarora/releases/download/v0.5.0/Clarora-macos-arm64.dmg"
     },
     "windows": {
       "arch": "x64",
       "asset_name": "Clarora-windows-x64.zip",
       "status": "released",
       "requirements": "Windows 10 1809+,安装器或便携 ZIP",
-      "url": "https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-windows-x64.zip",
-      "installer_url": "https://github.com/a49a/clarora/releases/download/v0.4.0/Clarora-windows-x64-setup-unsigned.exe"
+      "url": "https://github.com/a49a/clarora/releases/download/v0.5.0/Clarora-windows-x64.zip",
+      "installer_url": "https://github.com/a49a/clarora/releases/download/v0.5.0/Clarora-windows-x64-setup-unsigned.exe"
     },
     "android": {
       "asset_name": "Clarora-android.apk",
